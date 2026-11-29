@@ -29,7 +29,7 @@ used by the sketches added on 2026-11-20 (see [The 2D stage](stage-2d.md)).
 (Mathematics, Systems, Fields, Geometry, Rendering, Audio, Experiments). The categories in use: Fractals 43,
 Physics 32, Astronomy 17, Chaos 8, Biology 9, Optics 6, Waves 5, Topology 5, Graphs & Networks 5, Geometry 5,
 Functional Analysis 4, Surfaces 3, Shaders 3, Reaction-Diffusion 3, Particles 3, Knots 3, Fluid Flow 3,
-Chemistry 3, Algorithms 3, Splines 2, Procedural Textures 2, Number Theory 2, Emergence 2, Dynamical Systems
+Chemistry 3, Algorithms 3, Splines 2, Procedural Textures 3, Number Theory 2, Emergence 2, Dynamical Systems
 2, Algebraic Art 2, and one each for Waveforms, Voxels, Visualization, Vector Fields, Synthesis, Spectra, Ray
 Tracing, Probability, Optimization, Non-Euclidean, Meshes, Materials, Growth, Cellular Automata,
 Audio-Reactive Fractal, Audio-Reactive, 4D and 3D.
@@ -72,7 +72,7 @@ Audio-Reactive Fractal, Audio-Reactive, 4D and 3D.
 | Random numbers and seeds (`Math.random`, seeded generators) | many | [Random numbers, and seeds that make them repeatable](randomness.md) |
 | Sliders that rebuild the sketch (`rebuild: true`) | 9 | [Params: the sliders](params.md) |
 | Kuramoto–Sivashinsky solver (`src/lib/kuramotoSivashinsky.js`, `ksSpectral.js`) | 7 | *(planned: science)* |
-| Voronoi cells (`src/lib/voronoi.js`) | 2 | *(planned: math)* |
+| Voronoi cells (`src/lib/voronoi.js`, and per-pixel in shaders) | 5 | [Voronoi cells: everyone's nearest](voronoi.md) |
 | Live sound input (`ctx.audio`) | 8 | *(planned: audio)* |
 | Loading data files (`fetch`) | 16 | [Reading JavaScript 5: loading data (`fetch`, `Promise`, `await`)](js-promises-and-fetch.md) |
 | Map projections (Mollweide, gnomonic) | 2 | *(planned: maps and the sky)* |
@@ -373,3 +373,4 @@ day. "Walkthrough" links to the plain-English page where one exists.
 | 2026-11-21 | `soundsOfSpace.js` | Sounds of Space | 3d | Astronomy | [walkthrough](sketches/soundsOfSpace.md) |
 | 2026-11-23 | `blackHoleRipples.js` | Black Hole Ripples | 3d | Astronomy | [walkthrough](sketches/blackHoleRipples.md) |
 | 2026-11-27 | `emptyThrone.js` | The Empty Throne | 3d | Biology | [walkthrough](sketches/emptyThrone.md) |
+| 2026-11-29 | `fracturedAtlas.js` | The Fractured Atlas | shader | Procedural Textures | [walkthrough](sketches/fracturedAtlas.md) |

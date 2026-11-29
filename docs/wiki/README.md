@@ -110,8 +110,9 @@ equation](motion-and-latex.md).
 - [Noise: randomness that looks natural](noise.md)
 - [Random numbers, and seeds that make them repeatable](randomness.md)
 - [Sine and cosine: the wave-makers](sine-and-cosine.md)
+- [Voronoi cells: everyone's nearest](voronoi.md)
 - *(planned)* Blending and clamping, angles and radians, complex numbers, loops that refine a guess
-(Newton's method), vectors, escape-time fractals, Voronoi cells.
+(Newton's method), vectors, escape-time fractals.
 
 ## 10. Simulation *(planned)*
 Forces, particles, and stepping forward in time.
@@ -208,6 +209,7 @@ sketches, with which ones are done, is at the end of [Survey of the project](_su
 | [Sounds of Space](sketches/soundsOfSpace.md) | Pulsars clicking, the Sun ringing, black holes merging, and two black holes humming through hot gas, rebuilt from Chandra X-ray data the way NASA made its black hole sound |
 | [Black Hole Ripples](sketches/blackHoleRipples.md) | Seventeen black holes humming through hot gas, from real Chandra X-ray data, played the NASA way and pitched down a little |
 | [The Empty Throne](sketches/emptyThrone.md) | Humans are the asteroid: lift us off the big-animal niches and rats, pigs and crows evolve into new giants, no faster than fossils allow |
+| [The Fractured Atlas](sketches/fracturedAtlas.md) | A made-up planet's geology from one shader: drifting Voronoi plates, dark faults, forking cracks, pressure pulses and worn strata |
 
 ## 16. [Glossary](glossary.md)
 

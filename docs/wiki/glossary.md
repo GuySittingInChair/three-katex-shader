@@ -518,6 +518,8 @@ don't exist yet; until then the link goes to the closest page that does.
   have real part ½. → [Riemann Zeta Zero Hunter: in plain English](sketches/zetaZeroHunter.md)
 - **Riemann zeta function**: ζ(s) = 1 + 1/2ˢ + 1/3ˢ + …, extended to complex numbers s; its zeros are tied to
   how prime numbers are spread out. → [Riemann Zeta Zero Hunter: in plain English](sketches/zetaZeroHunter.md)
+- **ridged noise**: noise folded over at its middle value, so smooth hills become sharp crests; used for cracks and
+  mountain ridges. → [The Fractured Atlas: in plain English](sketches/fracturedAtlas.md)
 - **ring galaxy**: a galaxy with a bright ring, made when a smaller galaxy dropped straight through its disk,
   like a ripple from a stone in a pond. → [Galaxy motions and the shapes they leave](galaxy-motions.md)
 - **RK4 (Runge–Kutta)**: a careful way to step a simulation forward: four test measurements per step,
@@ -599,6 +601,8 @@ don't exist yet; until then the link goes to the closest page that does.
   update, dispose](frame-loop.md)
 - **stereographic projection**: a shadow map of a sphere, as if lit by a lamp at its pole; circles stay
   circles. → [Hopf Fibration: in plain English](sketches/hopfFibration.md)
+- **strata**: layers of rock; in a shader, a smooth height cut into flat steps so it reads as layers. → [The
+  Fractured Atlas: in plain English](sketches/fracturedAtlas.md)
 - **string**: text in quotes. → [Reading JavaScript 1: values, names and comments](js-values-and-variables.md)
 - **sunspot**: a dark patch on the Sun where a knot of magnetic field holds back heat, so it's cooler than the
   surface round it. → [The Sun's Eleven-Year Heartbeat: in plain English](sketches/sunCycle.md)
@@ -672,6 +676,8 @@ don't exist yet; until then the link goes to the closest page that does.
   questions](shaders.md)
 - **vignette**: darkening towards the edges of the picture. → [Caustics: in plain
   English](sketches/causticsLight.md)
+- **Voronoi cells**: the patches you get by giving every spot on a page to its nearest dot; their borders run
+  halfway between two dots. → [Voronoi cells: everyone's nearest](voronoi.md)
 - **vorticity**: how much a fluid is spinning at each point: its swirliness. → [Schlieren: Seeing Hot Air: in
   plain English](sketches/schlierenPlume.md)
 - **vUv**: a pixel's position on screen, two numbers from 0 to 1. → [Shaders: two questions](shaders.md)
