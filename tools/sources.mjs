@@ -37,6 +37,8 @@ const WIKI_PAGE_IDEA = {
 	'cosine-palette.md': 'colour', 'colour-scales.md': 'colour', 'rgb.md': 'colour', 'sine-and-cosine.md': 'trig', 'instancing.md': 'meshes',
 	'mesh-geometry-material.md': 'meshes', 'textures.md': 'meshes', 'lights.md': 'lighting', 'spatial-hash.md': 'spatialIndex',
 	'adaptive-landscape.md': 'evolution', 'galaxy-motions.md': 'galaxies', 'parallax-and-distance.md': 'distanceLadder',
+	'infinity.md': 'infinity', 'neural-networks.md': 'neural', 'permutations.md': 'permutations', 'rational-numbers.md': 'contfrac',
+	'ocean-waves.md': 'oceanWaves', 'agent-based-models.md': 'agents',
 };
 const ideaWikiPage = {};
 for (const [page, id] of Object.entries(WIKI_PAGE_IDEA)) (ideaWikiPage[id] ??= []).push(page);

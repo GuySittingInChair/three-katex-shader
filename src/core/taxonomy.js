@@ -6,11 +6,11 @@
 export const TAXONOMY = [
   {
     group: 'Mathematics',
-    categories: ['Fractals', 'Dynamical Systems', 'Chaos', 'Number Theory', 'Algebraic Art', 'Geometry', 'Topology', 'Functional Analysis'],
+    categories: ['Fractals', 'Dynamical Systems', 'Chaos', 'Number Theory', 'Logic', 'Algebraic Art', 'Geometry', 'Topology', 'Functional Analysis'],
   },
   {
     group: 'Systems',
-    categories: ['Chemistry', 'Biology', 'Cellular Automata', 'Reaction-Diffusion', 'Emergence', 'Growth', 'Physics', 'Astronomy', 'Optimization', 'Graphs & Networks', 'Algorithms'],
+    categories: ['Chemistry', 'Biology', 'Cellular Automata', 'Reaction-Diffusion', 'Emergence', 'Growth', 'Physics', 'Astronomy', 'Optimization', 'Machine Learning', 'Graphs & Networks', 'Algorithms'],
   },
   {
     group: 'Fields',

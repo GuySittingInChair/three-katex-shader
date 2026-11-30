@@ -169,7 +169,7 @@ export const FIELDS = [
 	] },
 	{ id: 'cs', name: 'Algorithms & computer science', concepts: [
 		{ id: 'recursion', name: 'Recursion', lvl: 'intro', needs: [], sig: ['recursion', 'recursive'], wp: 'Recursion (computer science)' },
-		{ id: 'graphs', name: 'Graphs and networks', lvl: 'intro', needs: [], sig: ['graph', 'network', 'networks', 'graph theory', 'nodes and edges', 'small world', 'connectome', 'power grid'], wp: 'Graph theory', links: [OCW.algo] },
+		{ id: 'graphs', name: 'Graphs and networks', lvl: 'intro', needs: [], sig: ['graph', 'networks', 'graph theory', 'nodes and edges', 'small world', 'connectome', 'power grid'], wp: 'Graph theory', links: [OCW.algo] },
 		{ id: 'search', name: 'Graph search and shortest paths', lvl: 'intro', needs: ['graphs'], sig: ['pathfinding', 'dijkstra', 'a star', 'a*', 'breadth first', 'shortest path', 'maze'], wp: 'Pathfinding', links: [['Red Blob Games: Introduction to A*', 'https://www.redblobgames.com/pathfinding/a-star/introduction.html']] },
 		{ id: 'automata', name: 'Cellular automata', lvl: 'intro', needs: [], sig: ['cellular automata', 'cellular automaton', 'game of life', 'conway', 'rule 110'], wp: 'Cellular automaton', links: [NOC('cellular-automata', 'Cellular automata')] },
 		{ id: 'agents', name: 'Agent-based models and emergence', lvl: 'mid', needs: ['vectors'], sig: ['agent based', 'agents', 'boids', 'flocking', 'swarm', 'emergence', 'murmuration', 'slime mould', 'physarum'], wp: 'Agent-based model', links: [['Craig Reynolds: Boids', 'https://www.red3d.com/cwr/boids/'], NOC('autonomous-agents', 'Autonomous agents')] },
@@ -196,7 +196,7 @@ export const FIELDS = [
 		{ id: 'newton', name: "Newton's laws and gravity", lvl: 'school', needs: ['vectors'], sig: ['gravity', 'newton', 'forces', 'ballistics', 'projectile', 'momentum'], wp: "Newton's laws of motion", links: [NOC('forces', 'Forces')] },
 		{ id: 'orbits', name: "Orbits and Kepler's laws", lvl: 'intro', needs: ['newton', 'parametric'], sig: ['orbits', 'orbital', 'orbiting', 'kepler', 'orbital resonance', 'elliptical orbit', 'tidal forces', 'roche limit', 'tides'], wp: "Kepler's laws of planetary motion" },
 		{ id: 'rotatingFrames', name: 'Rotating frames (Coriolis)', lvl: 'mid', needs: ['newton', 'rotation'], sig: ['coriolis', 'rotating frame', 'foucault', 'centrifugal'], wp: 'Coriolis force' },
-		{ id: 'optics', name: 'Optics: refraction and reflection', lvl: 'intro', needs: ['trig', 'vectors'], sig: ['optics', 'refraction', 'snell', 'prism', 'dispersion', 'caustics', 'mirage', 'schlieren', 'lens'], wp: 'Optics' },
+		{ id: 'optics', name: 'Optics: refraction and reflection', lvl: 'intro', needs: ['trig', 'vectors'], sig: ['optics', 'refraction', 'snell', 'prism', 'caustics', 'mirage', 'schlieren', 'lens'], wp: 'Optics' },
 		{ id: 'interference', name: 'Wave interference and diffraction', lvl: 'intro', needs: ['waveEq'], sig: ['interference', 'diffraction', 'double slit', 'thin film', 'iridescence'], wp: 'Wave interference' },
 		{ id: 'sound', name: 'Sound and acoustics', lvl: 'intro', needs: ['oscillator'], sig: ['acoustics', 'sound', 'doppler', 'sonification', 'waveform'], wp: 'Acoustics' },
 		{ id: 'thermo', name: 'Thermodynamics and statistical mechanics', lvl: 'mid', needs: ['distributions'], sig: ['thermodynamics', 'statistical mechanics', 'entropy', 'ising', 'phase transition', 'maxwell', 'landauer', 'boltzmann'], wp: 'Statistical mechanics' },
@@ -228,7 +228,7 @@ export const FIELDS = [
 		{ id: 'sampling', name: 'Sampling and aliasing', lvl: 'mid', needs: ['trig'], sig: ['sampling', 'aliasing', 'nyquist', 'sample rate'], wp: 'Nyquist–Shannon sampling theorem' },
 		{ id: 'synthesis', name: 'Sound synthesis', lvl: 'intro', needs: ['oscillator'], sig: ['synthesis', 'synth', 'oscillator', 'fm synthesis', 'additive synthesis'], wp: 'Synthesizer' },
 		{ id: 'spectrum', name: 'Spectra and audio analysis', lvl: 'mid', needs: ['fft'], sig: ['spectrum', 'audio reactive', 'spectrogram', 'frequency analysis'], wp: 'Spectral density' },
-		{ id: 'filters', name: 'Filters and convolution', lvl: 'mid', needs: ['fft'], sig: ['filter', 'convolution', 'low pass', 'blur', 'matched filter'], wp: 'Convolution' },
+		{ id: 'filters', name: 'Filters and convolution', lvl: 'mid', needs: ['fft'], sig: ['filter', 'convolution', 'low pass', 'gaussian blur', 'matched filter'], wp: 'Convolution' },
 		{ id: 'musicMath', name: 'The mathematics of music', lvl: 'school', needs: ['trig'], sig: ['music', 'harmony', 'rhythm', 'musical scale', 'tuning'], wp: 'Music and mathematics' },
 	] },
 ];

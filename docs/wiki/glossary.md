@@ -20,7 +20,7 @@ don't exist yet; until then the link goes to the closest page that does.
 - **additive blending**: overlapping light adds up and gets brighter, like overlapping torch beams. → [Colour
   2: blending, adding, dimming and gain](colour-blending-and-gain.md)
 - **agent-based model**: a simulation of many simple individuals (agents), each following its own rules, to
-  see what the crowd does. → [Slime Mould Rail Planner: in plain English](sketches/physarumRail.md)
+  see what the crowd does. → [Agent-based models: simple rules, surprising crowds](agent-based-models.md)
 - **aggregation**: things clumping together and sticking. → [Diffusion-Limited Aggregation: in plain
   English](sketches/diffusionLimitedAggregation.md)
 - **alpha**: a colour's fourth number, how solid it is: 1 solid, 0 invisible. → [Colour 1: RGB, three
@@ -72,6 +72,9 @@ don't exist yet; until then the link goes to the closest page that does.
   Diagram: in plain English](sketches/bifurcationDiagram.md)
 - **camera**: the viewpoint the 3D scene is photographed from. → [Drawing in 3D 1: the scene and the
   camera](scene-and-camera.md)
+- **Cantor's diagonal argument**: the proof that no list can hold every endless string of 0s and 1s: flip the
+  list's diagonal digits and you get a string it missed. → [Cantor's Diagonal: in plain
+  English](sketches/cantorDiagonal.md)
 - **CanvasTexture**: a picture drawn on a hidden flat canvas, then used in the scene. → [Textures: pictures a
   shader can look things up in](textures.md)
 - **Carrington rotation**: one turn of the Sun as seen from the Earth, 27.3 days, numbered since 1853; also
@@ -120,9 +123,13 @@ don't exist yet; until then the link goes to the closest page that does.
   names and comments](js-values-and-variables.md)
 - **constraint propagation**: after making one decision, crossing off options elsewhere that no longer fit,
   and following on from those. → [Wave Function Collapse: in plain English](sketches/waveFunctionCollapse.md)
+- **continued fraction**: a number written as a whole number plus 1 over (a whole number plus 1 over …); cutting
+  it short gives the number's best fractions. → [Fractions and best approximations](rational-numbers.md)
 - **control point**: a point that pulls a curve towards it. A Bézier curve starts on the first control point
   and ends on the last, but usually misses the ones in between. → [De Casteljau Bézier: in plain
   English](sketches/bezierDeCasteljau.md)
+- **convergent**: one of a number's best fractions, found by cutting its continued fraction short; 22/7 and
+  355/113 are convergents of π. → [Fractions and best approximations](rational-numbers.md)
 - **Coriolis effect**: in a turning frame (like the spinning Earth), the apparent sideways push on anything
   moving. → [Lagrange Point Parking: in plain English](sketches/lagrangeParking.md)
 - **cosine palette**: the one-line rainbow recipe: red, green and blue each rise and fall, out of step. →
@@ -142,6 +149,10 @@ don't exist yet; until then the link goes to the closest page that does.
   [Force-Directed Graph: in plain English](sketches/forceDirectedGraph.md)
 - **DataTexture**: a grid of numbers made in code and handed to a shader as a picture. → [Textures: pictures a
   shader can look things up in](textures.md)
+- **decision boundary**: the line where a classifier changes its answer from one class to the other. → [Neural
+  Spirals: in plain English](sketches/neuralSpirals.md)
+- **deep-water wave**: a wave on water deeper than about half its wavelength, where the bottom doesn't matter
+  and the speed depends only on the wavelength. → [Ocean waves: why the water goes round](ocean-waves.md)
 - **delta (`ctx.delta`)**: seconds since the last frame, about 0.017. → [The frame loop: setup, update,
   dispose](frame-loop.md)
 - **density**: how much mass is packed into each unit of volume (water: 1,000 kg per cubic metre). → [Roche
@@ -152,9 +163,10 @@ don't exist yet; until then the link goes to the closest page that does.
   [Belousov–Zhabotinsky: in plain English](sketches/belousovZhabotinsky.md)
 - **Dijkstra's algorithm**: a shortest-route search that always explores the nearest unexplored place next,
   spreading out in rings. → [Pathfinding Race: in plain English](sketches/pathfindingRace.md)
-- **dispersion**: light of different colours bending by different amounts, because the refractive index
-  depends on wavelength; it is what makes a prism's rainbow. → [Prism Dispersion: in plain
-  English](sketches/prismDispersion.md)
+- **dispersion**: waves of different wavelengths travelling at different speeds. For light in glass it bends
+  colours by different amounts, making a prism's rainbow (→ [Prism Dispersion: in plain
+  English](sketches/prismDispersion.md)); on deep water, longer waves travel faster (→ [Ocean waves: why the
+  water goes round](ocean-waves.md)).
 - **dispose**: the clean-up step when you leave a sketch. → [The frame loop: setup, update,
   dispose](frame-loop.md)
 - **diverging scale**: a colour scale with two colours meeting at a pale middle, for "above or below average".
@@ -209,6 +221,8 @@ don't exist yet; until then the link goes to the closest page that does.
   shader](glsl-basics.md)
 - **force-directed layout**: drawing a network by letting dots repel and links pull like springs. →
   [Force-Directed Graph: in plain English](sketches/forceDirectedGraph.md)
+- **Ford circle**: a circle standing on the number line at a fraction p/q, 1/q² across; no two overlap. → [Ford
+  Circles: in plain English](sketches/fordCircles.md)
 - **Foucault pendulum**: a long pendulum whose swing slowly turns as the Earth turns beneath it, once a day at
   the poles; first shown in Paris in 1851. → [Foucault's Pendulum: in plain
   English](sketches/foucaultPendulum.md)
@@ -249,6 +263,8 @@ don't exist yet; until then the link goes to the closest page that does.
   landscapes](adaptive-landscape.md)
 - **geometry**: an object's shape, as corners and triangles. → [Drawing in 3D 2: mesh, geometry and
   material](mesh-geometry-material.md)
+- **Gerstner wave**: a model of a sea wave in which every bit of water goes round a circle that shrinks with
+  depth (Gerstner, 1802). → [Ocean waves: why the water goes round](ocean-waves.md)
 - **glider**: a five-square pattern in the Game of Life that crawls diagonally forever. → [Conway's Game of
   Life: in plain English](sketches/gameOfLife.md)
 - **glow**: blurring the brightest parts of the picture and adding them back, so bright things shine. → [Glow:
@@ -256,6 +272,10 @@ don't exist yet; until then the link goes to the closest page that does.
 - **GLSL**: the language shaders are written in. → [GLSL basics: reading a shader](glsl-basics.md)
 - **golden angle**: about 137.5°, the turn that spaces sunflower seeds; used so loops never repeat exactly. →
   [Belousov–Zhabotinsky: in plain English](sketches/belousovZhabotinsky.md)
+- **golden ratio**: (1 + √5) ÷ 2 = 1.618…, the number whose continued fraction is all 1s, so fractions
+  approximate it worst of all. → [Fractions and best approximations](rational-numbers.md)
+- **gradient descent**: improving a formula by nudging each adjustable number a small step in whichever
+  direction lowers its error. → [Neural networks: a formula that tunes itself](neural-networks.md)
 - **graph (network)**: dots joined by links, like a metro map. → [Force-Directed Graph: in plain
   English](sketches/forceDirectedGraph.md)
 - **gravitational wave**: a ripple in space itself, stretching and squeezing it, sent out by heavy objects
@@ -341,6 +361,8 @@ don't exist yet; until then the link goes to the closest page that does.
   in plain English](sketches/intercept.md)
 - **leaky integrate-and-fire**: a neuron as a leaky bucket that fires when it overflows. → [Fly Connectome: in
   plain English](sketches/flyConnectome.md)
+- **learning rate**: how big each gradient-descent nudge is; too small and learning crawls, too big and it
+  overshoots. → [Neural networks: a formula that tunes itself](neural-networks.md)
 - **lerp / mix**: blend between two values by a fraction from 0 to 1. → [Colour 2: blending, adding, dimming
   and gain](colour-blending-and-gain.md)
 - **lesion**: damage to part of a brain. → [Fly Connectome: in plain English](sketches/flyConnectome.md)
@@ -359,6 +381,8 @@ don't exist yet; until then the link goes to the closest page that does.
   in plain English](sketches/bifurcationDiagram.md)
 - **loop (`for`)**: repeat a block of code a set number of times. → [Reading JavaScript 3: decisions (`if`)
   and loops (`for`)](js-decisions-and-loops.md)
+- **loss**: one number saying how wrong a model's answers are on its examples; training tries to make it small.
+  → [Neural networks: a formula that tunes itself](neural-networks.md)
 - **LZ77**: a compression method that replaces a repeated chunk with 'go back d, copy n'; the idea inside zip
   files and PNG images. → [She Sells Sea Shells, Compressed: in plain English](sketches/huffmanSeaShells.md)
 - **Mach cone**: the cone of piled-up sound trailing behind something faster than sound; its edge passing you
@@ -397,6 +421,8 @@ don't exist yet; until then the link goes to the closest page that does.
 - **Möbius transformation**: a map of the complex plane of the form f(z) = (az + b)/(cz + d); it turns circles
   and lines into circles and lines. → [Stereographic Projection: in plain
   English](sketches/stereographicMobius.md)
+- **neural network**: a formula built from layers of simple units with many adjustable numbers, tuned on
+  examples by gradient descent. → [Neural networks: a formula that tunes itself](neural-networks.md)
 - **neuron**: a nerve cell, which collects signals and fires when they add up past a threshold. → [Fly
   Connectome: in plain English](sketches/flyConnectome.md)
 - **Newton's method**: a way to solve an equation that can't be rearranged: guess, see how wrong the guess is,
@@ -441,6 +467,8 @@ don't exist yet; until then the link goes to the closest page that does.
   English](sketches/keplersPizza.md)
 - **periodogram**: a test of which rhythm fits a record best: try every possible period and score each one. →
   [The Sun's Eleven-Year Heartbeat: in plain English](sketches/sunCycle.md)
+- **permutation**: one way of putting a set of things in order, or the rearrangement that produces it; n things
+  have n! of them. → [Permutations: every way to put things in order](permutations.md)
 - **perspective camera**: a camera where far things look smaller, like real life. → [Drawing in 3D 1: the
   scene and the camera](scene-and-camera.md)
 - **phase**: how far through a loop we are, from 0 to 1. → [Motion and the live equation](motion-and-latex.md)
@@ -520,8 +548,12 @@ don't exist yet; until then the link goes to the closest page that does.
   how prime numbers are spread out. → [Riemann Zeta Zero Hunter: in plain English](sketches/zetaZeroHunter.md)
 - **ridged noise**: noise folded over at its middle value, so smooth hills become sharp crests; used for cracks and
   mountain ridges. → [The Fractured Atlas: in plain English](sketches/fracturedAtlas.md)
+- **riffle shuffle**: cutting a deck in two and letting the halves fall together, interleaved, keeping each
+  half's own order. → [Seven Shuffles: in plain English](sketches/sevenShuffles.md)
 - **ring galaxy**: a galaxy with a bright ring, made when a smaller galaxy dropped straight through its disk,
   like a ripple from a stone in a pond. → [Galaxy motions and the shapes they leave](galaxy-motions.md)
+- **rising sequence**: a run of cards 1, 2, 3, … that appear left to right in order, perhaps with other cards
+  between them. → [Permutations: every way to put things in order](permutations.md)
 - **RK4 (Runge–Kutta)**: a careful way to step a simulation forward: four test measurements per step,
   averaged. → [Black Hole Lensing: in plain English](sketches/blackHoleLensing.md)
 - **Roche limit**: the distance inside which a planet's tides pull a moon held together only by its own
@@ -541,6 +573,8 @@ don't exist yet; until then the link goes to the closest page that does.
   make a second. → [Sounds of Space: in plain English](sketches/soundsOfSpace.md)
 - **scene**: the 3D world holding every object, light and camera. → [Drawing in 3D 1: the scene and the
   camera](scene-and-camera.md)
+- **Schelling model**: Thomas Schelling's simulation in which mildly choosy households sort a town into separate
+  districts (1971). → [Schelling's Neighbourhood: in plain English](sketches/schellingSegregation.md)
 - **schlieren**: a way of photographing invisible changes in air (heat, shock waves) by catching the tiny
   bending of light on a knife edge. → [Schlieren: Seeing Hot Air: in plain
   English](sketches/schlierenPlume.md)
@@ -648,6 +682,8 @@ don't exist yet; until then the link goes to the closest page that does.
   [Boy's Surface: in plain English](sketches/boysSurface.md)
 - **total internal reflection**: light inside glass or water meeting the surface too steeply to get out, and
   reflecting back completely instead. → [Prism Dispersion: in plain English](sketches/prismDispersion.md)
+- **total variation distance**: how far one set of chances is from another: 0 if identical, 1 if you could
+  always tell them apart. → [Seven Shuffles: in plain English](sketches/sevenShuffles.md)
 - **transit**: a planet passing in front of its star as seen from Earth, dimming it slightly; the most common
   way exoplanets are found. → [Six Thousand Worlds: in plain English](sketches/exoplanets.md)
 - **tropism**: a plant bending towards something, such as the light or the ground. → [L-System Botanical
@@ -656,6 +692,8 @@ don't exist yet; until then the link goes to the closest page that does.
   → [L-System Botanical Garden: in plain English](sketches/lSystemGarden.md)
 - **typed array (`Float32Array`)**: a long list holding only numbers, packed for speed. → [Reading JavaScript
   4: lists (arrays) and labelled boxes (objects)](js-arrays-and-objects.md)
+- **uncountable**: too many to be put in a numbered list, even an endless one; the numbers between 0 and 1 are
+  uncountable. → [Infinity: why some are bigger than others](infinity.md)
 - **uniform**: a number handed from JavaScript to a shader, the same for every pixel. → [Uniforms: knobs
   passed in from JavaScript](uniforms.md)
 - **update**: the step that runs on every frame. → [The frame loop: setup, update, dispose](frame-loop.md)

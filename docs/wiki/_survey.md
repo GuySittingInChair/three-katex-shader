@@ -17,22 +17,22 @@ There are two **modes**, which decide how a sketch draws:
 
 | Mode | How many | What it means |
 |---|---|---|
-| `shader` | 88 | One flat picture filling the screen. A small program, the shader, picks the colour of every pixel. |
-| `3d` | 105 | A 3D scene with objects, a camera and often lights. Usually you can drag to look around. |
+| `shader` | 89 | One flat picture filling the screen. A small program, the shader, picks the colour of every pixel. |
+| `3d` | 112 | A 3D scene with objects, a camera and often lights. Usually you can drag to look around. |
 
 A `2d` mode is reserved in `src/core/SketchRunner.js`, but no sketch uses it. Flat drawing happens in three
 other ways: `shader` mode; drawing onto a hidden 2D canvas that is then used as a picture ("canvas textures",
-12 sketches); and the 2D stage (`src/lib/stage2d.js`, 22 sketches), a full-screen 2D canvas with a soft glow,
-used by the sketches added on 2026-11-20 (see [The 2D stage](stage-2d.md)).
+12 sketches); and the 2D stage (`src/lib/stage2d.js`, 29 sketches), a full-screen 2D canvas with a soft glow,
+used by most sketches added since 2026-11-20 (see [The 2D stage](stage-2d.md)).
 
 **Categories.** Each sketch names one category, and `src/core/taxonomy.js` sorts categories into seven groups
 (Mathematics, Systems, Fields, Geometry, Rendering, Audio, Experiments). The categories in use: Fractals 43,
-Physics 32, Astronomy 17, Chaos 8, Biology 9, Optics 6, Waves 5, Topology 5, Graphs & Networks 5, Geometry 5,
-Functional Analysis 4, Surfaces 3, Shaders 3, Reaction-Diffusion 3, Particles 3, Knots 3, Fluid Flow 3,
-Chemistry 3, Algorithms 3, Splines 2, Procedural Textures 3, Number Theory 2, Emergence 2, Dynamical Systems
-2, Algebraic Art 2, and one each for Waveforms, Voxels, Visualization, Vector Fields, Synthesis, Spectra, Ray
-Tracing, Probability, Optimization, Non-Euclidean, Meshes, Materials, Growth, Cellular Automata,
-Audio-Reactive Fractal, Audio-Reactive, 4D and 3D.
+Physics 32, Astronomy 18, Biology 9, Chaos 8, Optics 6, Waves 6, Geometry 5, Graphs & Networks 5, Topology 5,
+Functional Analysis 4, Algorithms 3, Chemistry 3, Emergence 3, Fluid Flow 3, Knots 3, Number Theory 3, Particles
+3, Procedural Textures 3, Reaction-Diffusion 3, Shaders 3, Surfaces 3, Algebraic Art 2, Dynamical Systems 2,
+Probability 2, Splines 2, and one each for 3D, 4D, Audio-Reactive, Audio-Reactive Fractal, Cellular Automata,
+Growth, Logic, Machine Learning, Materials, Meshes, Non-Euclidean, Optimization, Ray Tracing, Spectra,
+Synthesis, Vector Fields, Visualization, Voxels and Waveforms.
 
 ## Techniques used in more than one sketch
 
@@ -88,6 +88,11 @@ The full catalogue, idea by idea with the subject each belongs to and where it i
 [Where the ideas come from](_sources.md) by `node tools/sources.mjs` (from `tools/sources/concepts.mjs`); it
 also lists the well-known code snippets the sketches reuse and who made them. Re-run it after adding sketches.
 
+- **Logic, algebra and numbers (added 2026-11-30):** Cantor's diagonal argument and the sizes of infinity,
+  permutations and the riffle shuffle (Bayer and Diaconis's seven shuffles), Ford circles, continued fractions
+  and best approximations.
+- **Machine learning, earth science and society (added 2026-11-30):** a neural network trained live by gradient
+  descent, deep-water ocean waves (Gerstner), Schelling's segregation model.
 - **Fractals:** Julia and Mandelbrot sets, Newton's fractal, Kali-style folding fractals (the `kali*`
   sketches), Radian628's integral-warped fractals (the `radian628*` sketches), the Mandelbulb, Mandelbox,
   Menger sponge, Kleinian and pseudo-Kleinian sets, iterated function systems, the dragon curve.
@@ -378,3 +383,9 @@ day. "Walkthrough" links to the plain-English page where one exists.
 | 2026-11-23 | `blackHoleRipples.js` | Black Hole Ripples | 3d | Astronomy | [walkthrough](sketches/blackHoleRipples.md) |
 | 2026-11-27 | `emptyThrone.js` | The Empty Throne | 3d | Biology | [walkthrough](sketches/emptyThrone.md) |
 | 2026-11-29 | `fracturedAtlas.js` | The Fractured Atlas | shader | Procedural Textures | [walkthrough](sketches/fracturedAtlas.md) |
+| 2026-11-30 | `sevenShuffles.js` | Seven Shuffles | 3d | Probability | [walkthrough](sketches/sevenShuffles.md) |
+| 2026-11-30 | `cantorDiagonal.js` | Cantor's Diagonal | 3d | Logic | [walkthrough](sketches/cantorDiagonal.md) |
+| 2026-11-30 | `neuralSpirals.js` | Neural Spirals | 3d | Machine Learning | [walkthrough](sketches/neuralSpirals.md) |
+| 2026-11-30 | `fordCircles.js` | Ford Circles | 3d | Number Theory | [walkthrough](sketches/fordCircles.md) |
+| 2026-11-30 | `oceanWaves.js` | Ocean Waves, Side On | 3d | Waves | [walkthrough](sketches/oceanWaves.md) |
+| 2026-11-30 | `schellingSegregation.js` | Schelling's Neighbourhood | 3d | Emergence | [walkthrough](sketches/schellingSegregation.md) |

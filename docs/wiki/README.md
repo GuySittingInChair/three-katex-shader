@@ -15,7 +15,7 @@ project's code and explains them one at a time.
 - A **walkthrough** is a wiki page that tours one sketch: what you see, the idea behind it, and its most
   important lines of code.
 - The buttons along the bottom of a sketch open **panels**. **Explain** shows that sketch's walkthrough, if it
-  has one yet (62 sketches do), and the expert notes. **Code** shows the sketch's code; in its **Read** view,
+  has one yet (73 sketches do), and the expert notes. **Code** shows the sketch's code; in its **Read** view,
   underlined words are links to these pages, and lines a wiki page explains are marked with a link back to
   that explanation. **Params** holds the sliders.
 - **Claude** is the AI that writes and maintains this project and this wiki.
@@ -111,6 +111,10 @@ equation](motion-and-latex.md).
 - [Random numbers, and seeds that make them repeatable](randomness.md)
 - [Sine and cosine: the wave-makers](sine-and-cosine.md)
 - [Voronoi cells: everyone's nearest](voronoi.md)
+- [Infinity: why some are bigger than others](infinity.md)
+- [Permutations: every way to put things in order](permutations.md)
+- [Fractions and best approximations](rational-numbers.md)
+- [Neural networks: a formula that tunes itself](neural-networks.md)
 - *(planned)* Blending and clamping, angles and radians, complex numbers, loops that refine a guess
 (Newton's method), vectors, escape-time fractals.
 
@@ -125,6 +129,8 @@ Map projections (Mollweide, gnomonic), sky coordinates, degrees and ℓ.
 - [Galaxy motions and the shapes they leave](galaxy-motions.md): where galaxies are heading, the film of the
   nearby universe, and the collisions behind ring and shell galaxies
 - [Adaptive landscapes](adaptive-landscape.md): evolution as a slow walk uphill on a map of ways to live
+- [Ocean waves: why the water goes round](ocean-waves.md): circles under every wave, and why long waves are faster
+- [Agent-based models: simple rules, surprising crowds](agent-based-models.md): crowds doing what no rule says
 
 Planned, one page per topic: the cosmic microwave background, spherical harmonics, power spectra, Cepheids,
 supernovae, rotation curves, exoplanets, gravitational waves and more. The full list is in [Survey of the
@@ -138,7 +144,7 @@ project](_survey.md).
 How to read the captions, symbol by symbol. For now, see `docs/guide.md` sections 3 and 4.
 
 ## 15. Sketch walkthroughs
-62 of the 190 sketches have one so far, and more are being written, with astronomy first. The full list of
+73 of the 201 sketches have one so far, and more are being written, with astronomy first. The full list of
 sketches, with which ones are done, is at the end of [Survey of the project](_survey.md).
 
 | Sketch | What it is |
@@ -210,6 +216,12 @@ sketches, with which ones are done, is at the end of [Survey of the project](_su
 | [Black Hole Ripples](sketches/blackHoleRipples.md) | Seventeen black holes humming through hot gas, from real Chandra X-ray data, played the NASA way and pitched down a little |
 | [The Empty Throne](sketches/emptyThrone.md) | Humans are the asteroid: lift us off the big-animal niches and rats, pigs and crows evolve into new giants, no faster than fossils allow |
 | [The Fractured Atlas](sketches/fracturedAtlas.md) | A made-up planet's geology from one shader: drifting Voronoi plates, dark faults, forking cracks, pressure pulses and worn strata |
+| [Seven Shuffles](sketches/sevenShuffles.md) | A deck riffle-shuffled ten times, with the exact distance from random after each: seven is enough |
+| [Cantor's Diagonal](sketches/cantorDiagonal.md) | A list of every endless 0-1 string, and the string down its diagonal it always misses |
+| [Neural Spirals](sketches/neuralSpirals.md) | A neural network of 337 numbers learning, live, to tell two spirals apart |
+| [Ford Circles](sketches/fordCircles.md) | A circle above every fraction, zoomed ten million times; the big ones are the best fractions |
+| [Ocean Waves, Side On](sketches/oceanWaves.md) | The sea cut open: water going round in circles, long waves outrunning short ones, a duck going nowhere |
+| [Schelling's Neighbourhood](sketches/schellingSegregation.md) | Households content as a third-minority still sort a town into districts |
 
 ## 16. [Glossary](glossary.md)
 
