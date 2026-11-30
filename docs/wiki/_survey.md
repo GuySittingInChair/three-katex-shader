@@ -84,6 +84,10 @@ Depth and described in `docs/galaxy-engine.md`) are explained in that sketch's w
 
 ## Science and math topics
 
+The full catalogue, idea by idea with the subject each belongs to and where it is taught, is generated into
+[Where the ideas come from](_sources.md) by `node tools/sources.mjs` (from `tools/sources/concepts.mjs`); it
+also lists the well-known code snippets the sketches reuse and who made them. Re-run it after adding sketches.
+
 - **Fractals:** Julia and Mandelbrot sets, Newton's fractal, Kali-style folding fractals (the `kali*`
   sketches), Radian628's integral-warped fractals (the `radian628*` sketches), the Mandelbulb, Mandelbox,
   Menger sponge, Kleinian and pseudo-Kleinian sets, iterated function systems, the dragon curve.

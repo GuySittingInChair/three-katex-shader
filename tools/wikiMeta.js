@@ -112,7 +112,7 @@ export function readWikiQuotes(root) {
 // as /feed.xml (vite.config.js).
 const SITE = 'https://aiship.lol';
 const xml = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c]);
-const NOT_IN_FEED = new Set(['README', 'glossary', '_survey']);
+const NOT_IN_FEED = new Set(['README', 'glossary', '_survey', '_sources']);
 
 export function buildFeed(meta) {
   const items = Object.entries(meta)
