@@ -15,7 +15,7 @@ project's code and explains them one at a time.
 - A **walkthrough** is a wiki page that tours one sketch: what you see, the idea behind it, and its most
   important lines of code.
 - The buttons along the bottom of a sketch open **panels**. **Explain** shows that sketch's walkthrough, if it
-  has one yet (73 sketches do), and the expert notes. **Code** shows the sketch's code; in its **Read** view,
+  has one yet (77 sketches do), and the expert notes. **Code** shows the sketch's code; in its **Read** view,
   underlined words are links to these pages, and lines a wiki page explains are marked with a link back to
   that explanation. **Params** holds the sliders.
 - **Claude** is the AI that writes and maintains this project and this wiki.
@@ -115,6 +115,8 @@ equation](motion-and-latex.md).
 - [Permutations: every way to put things in order](permutations.md)
 - [Fractions and best approximations](rational-numbers.md)
 - [Neural networks: a formula that tunes itself](neural-networks.md)
+- [Clustering: finding groups nobody labelled](clustering.md)
+- [Boolean logic: thinking in 1s and 0s](boolean-logic.md)
 - *(planned)* Blending and clamping, angles and radians, complex numbers, loops that refine a guess
 (Newton's method), vectors, escape-time fractals.
 
@@ -131,6 +133,8 @@ Map projections (Mollweide, gnomonic), sky coordinates, degrees and ℓ.
 - [Adaptive landscapes](adaptive-landscape.md): evolution as a slow walk uphill on a map of ways to live
 - [Ocean waves: why the water goes round](ocean-waves.md): circles under every wave, and why long waves are faster
 - [Agent-based models: simple rules, surprising crowds](agent-based-models.md): crowds doing what no rule says
+- [Voting systems: same ballots, different counts](voting-systems.md): why the counting rule can change the winner
+- [Supply and demand: where the price comes from](supply-and-demand.md): two sorted lists and where they cross
 
 Planned, one page per topic: the cosmic microwave background, spherical harmonics, power spectra, Cepheids,
 supernovae, rotation curves, exoplanets, gravitational waves and more. The full list is in [Survey of the
@@ -144,7 +148,7 @@ project](_survey.md).
 How to read the captions, symbol by symbol. For now, see `docs/guide.md` sections 3 and 4.
 
 ## 15. Sketch walkthroughs
-73 of the 201 sketches have one so far, and more are being written, with astronomy first. The full list of
+77 of the 205 sketches have one so far, and more are being written, with astronomy first. The full list of
 sketches, with which ones are done, is at the end of [Survey of the project](_survey.md).
 
 | Sketch | What it is |
@@ -222,6 +226,10 @@ sketches, with which ones are done, is at the end of [Survey of the project](_su
 | [Ford Circles](sketches/fordCircles.md) | A circle above every fraction, zoomed ten million times; the big ones are the best fractions |
 | [Ocean Waves, Side On](sketches/oceanWaves.md) | The sea cut open: water going round in circles, long waves outrunning short ones, a duck going nowhere |
 | [Schelling's Neighbourhood](sketches/schellingSegregation.md) | Households content as a third-minority still sort a town into districts |
+| [k-Means, Step by Step](sketches/kMeans.md) | Points sorted into groups by two alternating steps, restarted to dodge local minima |
+| [Same Votes, Different Winner](sketches/votingRules.md) | A thousand ballots counted five ways, often electing different winners |
+| [Everything from NAND](sketches/nandAdder.md) | Nine copies of one logic gate wired into a circuit that adds, signals rippling through |
+| [Zero-Intelligence Traders](sketches/zeroIntelligenceMarket.md) | Random traders who never trade at a loss still find the market price |
 
 ## 16. [Glossary](glossary.md)
 

@@ -10,7 +10,7 @@ export const TAXONOMY = [
   },
   {
     group: 'Systems',
-    categories: ['Chemistry', 'Biology', 'Cellular Automata', 'Reaction-Diffusion', 'Emergence', 'Growth', 'Physics', 'Astronomy', 'Optimization', 'Machine Learning', 'Graphs & Networks', 'Algorithms'],
+    categories: ['Chemistry', 'Biology', 'Cellular Automata', 'Reaction-Diffusion', 'Emergence', 'Growth', 'Physics', 'Astronomy', 'Optimization', 'Machine Learning', 'Society', 'Graphs & Networks', 'Algorithms'],
   },
   {
     group: 'Fields',

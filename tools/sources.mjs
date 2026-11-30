@@ -39,6 +39,7 @@ const WIKI_PAGE_IDEA = {
 	'adaptive-landscape.md': 'evolution', 'galaxy-motions.md': 'galaxies', 'parallax-and-distance.md': 'distanceLadder',
 	'infinity.md': 'infinity', 'neural-networks.md': 'neural', 'permutations.md': 'permutations', 'rational-numbers.md': 'contfrac',
 	'ocean-waves.md': 'oceanWaves', 'agent-based-models.md': 'agents',
+	'clustering.md': 'clustering', 'voting-systems.md': 'voting', 'boolean-logic.md': 'boolean', 'supply-and-demand.md': 'markets',
 };
 const ideaWikiPage = {};
 for (const [page, id] of Object.entries(WIKI_PAGE_IDEA)) (ideaWikiPage[id] ??= []).push(page);

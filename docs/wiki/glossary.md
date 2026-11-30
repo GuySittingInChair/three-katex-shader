@@ -29,6 +29,8 @@ don't exist yet; until then the link goes to the closest page that does.
   the distance to the stars](parallax-and-distance.md)
 - **array**: a numbered list of values, written `[ ]`, counting from 0. → [Reading JavaScript 4: lists
   (arrays) and labelled boxes (objects)](js-arrays-and-objects.md)
+- **Arrow's impossibility theorem**: no voting rule based on rankings can satisfy a short list of fairness
+  conditions all at once (Arrow, 1951). → [Voting systems: same ballots, different counts](voting-systems.md)
 - **async / await**: marks a recipe that can pause to wait for a download without freezing the page. →
   [Reading JavaScript 5: loading data (`fetch`, `Promise`, `await`)](js-promises-and-fetch.md)
 - **attribute**: a list holding one value per corner of a shape (position, colour). → [Drawing in 3D 2: mesh,
@@ -48,6 +50,8 @@ don't exist yet; until then the link goes to the closest page that does.
   English](sketches/darkSaturn.md)
 - **boids**: Craig Reynolds's simulated birds (1987): separation, alignment and cohesion with nearby
   neighbours make a flock. → [Hawks and Boids: in plain English](sketches/hawksAndBoids.md)
+- **Borda count**: a voting rule giving points for every place on every ballot (4, 3, 2, 1, 0 for five
+  candidates). → [Voting systems: same ballots, different counts](voting-systems.md)
 - **Born rule**: in quantum mechanics, the chance of finding a particle somewhere is the square of its wave's
   size there. → [Double Slit, With Eraser: in plain English](sketches/doubleSlitEraser.md)
 - **bounded confidence**: being swayed only by people whose opinion is already close to yours (Hegselmann and
@@ -91,6 +95,8 @@ don't exist yet; until then the link goes to the closest page that does.
   [Conway's Game of Life: in plain English](sketches/gameOfLife.md)
 - **centrifugal effect**: in a turning frame, the apparent outward push felt by everything, like on a
   roundabout. → [Lagrange Point Parking: in plain English](sketches/lagrangeParking.md)
+- **centroid**: the average position of a group of points, its balance point. → [Clustering: finding groups
+  nobody labelled](clustering.md)
 - **Chandra**: NASA's X-ray space telescope, in orbit since 1999; it photographs X-rays from hot gas and other
   violent places. → [Sounds of Space: in plain English](sketches/soundsOfSpace.md)
 - **chaos**: behaviour that never settles and where tiny changes lead to completely different results. →
@@ -99,6 +105,8 @@ don't exist yet; until then the link goes to the closest page that does.
   shader](glsl-basics.md)
 - **Clifford torus**: the perfectly balanced doughnut in the Hopf fibration, where every pair of its circles
   links once. → [Hopf Fibration: in plain English](sketches/hopfFibration.md)
+- **clustering**: sorting things into groups of similar things when nobody has said what the groups are. →
+  [Clustering: finding groups nobody labelled](clustering.md)
 - **clustering coefficient**: how often two of someone's friends are also friends with each other, averaged
   over a network. → [Six Degrees of Poop: in plain English](sketches/smallWorld.md)
 - **code notes**: the hand-written explanations, line by line, that make a sketch's code and equation
@@ -115,6 +123,8 @@ don't exist yet; until then the link goes to the closest page that does.
   [Audio-Reactive Julia Set: in plain English](sketches/audioReactiveJulia.md) (math page *(planned)*)
 - **compression**: storing information in fewer bits by squeezing out repetition and predictability. → [She
   Sells Sea Shells, Compressed: in plain English](sketches/huffmanSeaShells.md)
+- **Condorcet winner**: the candidate who would beat every other one in a head-to-head vote; sometimes there
+  isn't one. → [Voting systems: same ballots, different counts](voting-systems.md)
 - **confusion effect**: a predator facing a crowd of identical prey struggles to pick and keep one target, so prey
   in dense groups are safer. → [Hawks and Boids: in plain English](sketches/hawksAndBoids.md)
 - **connectome**: a wiring diagram of a brain: every neuron and who it talks to. → [Fly Connectome: in plain
@@ -177,10 +187,14 @@ don't exist yet; until then the link goes to the closest page that does.
   a passing siren's pitch. → [Black Hole Lensing: in plain English](sketches/blackHoleLensing.md)
 - **dot product**: multiply two arrows' matching parts and add: big and positive when they point the same way,
   negative when opposite. → [Hawks and Boids: in plain English](sketches/hawksAndBoids.md)
+- **double auction**: a market where anyone may shout a bid to buy or an ask to sell, and a trade happens when
+  they meet. → [Zero-Intelligence Traders: in plain English](sketches/zeroIntelligenceMarket.md)
 - **eccentricity**: how stretched an oval orbit is: 0 is a circle, near 1 a very long thin oval. → [Kepler's
   Pizza: in plain English](sketches/keplersPizza.md)
 - **ecological incumbency**: whoever already holds a way of life keeps it, because newcomers must out-compete an
   animal already good at the job. → [The Empty Throne: in plain English](sketches/emptyThrone.md)
+- **economic surplus**: the total gain from trades: what each unit was worth to its buyer minus what it cost its
+  seller. → [Supply and demand: where the price comes from](supply-and-demand.md)
 - **edge (graph)**: a link between two dots in a network. → [Force-Directed Graph: in plain
   English](sketches/forceDirectedGraph.md)
 - **ellipse**: an oval: the shape of every planet's orbit, with the star at one of two special points inside
@@ -191,6 +205,8 @@ don't exist yet; until then the link goes to the closest page that does.
   says it never decreases overall. → [Maxwell's Demon: in plain English](sketches/maxwellsDemon.md)
 - **epicycle**: a circle riding on the rim of another circle; Ptolemy used them for planets, Fourier showed
   any closed drawing is made of them. → [Fourier Epicycles: in plain English](sketches/fourierEpicycles.md)
+- **equilibrium price**: the price at which the quantity buyers want equals the quantity sellers offer; where
+  supply meets demand. → [Supply and demand: where the price comes from](supply-and-demand.md)
 - **escape time**: how many rounds of a rule a point survives before flying off; it colours most fractals. →
   [Audio-Reactive Julia Set: in plain English](sketches/audioReactiveJulia.md)
 - **Euler's method**: the simplest way to step a simulation forward: new value = old value + speed × time
@@ -243,6 +259,8 @@ don't exist yet; until then the link goes to the closest page that does.
   Boom: in plain English](sketches/sonicBoom.md)
 - **Fresnel effect**: surfaces seen edge-on reflect more than surfaces seen face-on, like a lake at a low
   angle. → [Iridescent Sphere: in plain English](sketches/iridescentSphere.md)
+- **full adder**: a small circuit that adds three bits (two digits and a carry) and gives a sum bit and a carry
+  out. → [Everything from NAND: in plain English](sketches/nandAdder.md)
 - **function**: a named, reusable recipe with inputs and a result. → [Reading JavaScript 2: functions and
   arrows (`=>`)](js-functions.md)
 - **gain**: multiplying brightness up, like a microphone's gain knob. → [Colour 2: blending, adding, dimming
@@ -286,6 +304,8 @@ don't exist yet; until then the link goes to the closest page that does.
   → [Six Thousand Worlds: in plain English](sketches/exoplanets.md)
 - **hash**: a scrambler that turns a position into a random-looking but repeatable number. → [Noise:
   randomness that looks natural](noise.md)
+- **hazard (logic)**: a brief wrong output from a circuit while its signals are still arriving at different
+  times. → [Everything from NAND: in plain English](sketches/nandAdder.md)
 - **helicoid**: the spiral-staircase soap film you'd get on a twisted wire. → [Helicoid ↔ Catenoid: in plain
   English](sketches/helicoidCatenoid.md)
 - **helioseismology**: studying the inside of the Sun from the sound waves ringing through it, seen as its
@@ -317,6 +337,8 @@ don't exist yet; until then the link goes to the closest page that does.
   belief sweeps a crowd. → [Hawks and Boids: in plain English](sketches/hawksAndBoids.md)
 - **instancing**: drawing many copies of one shape in a single go. → [Drawing in 3D 6: many copies of one
   shape (instancing)](instancing.md)
+- **instant-runoff voting**: a voting rule that repeatedly drops the candidate with fewest first choices until
+  someone has a majority. → [Voting systems: same ballots, different counts](voting-systems.md)
 - **integral**: in calculus, a running total; the integral of a wave is another, shifted wave. → [Radian628
   Integral-Warped GLSL Fractal: in plain English](sketches/different-this-time.md) (math page *(planned)*)
 - **interference**: waves adding up where they agree and cancelling where they don't. → [Caustics: in plain
@@ -330,6 +352,8 @@ don't exist yet; until then the link goes to the closest page that does.
 - **Julia set**: under the rule "square it, add c", the points that never fly off fill a shape (the *filled*
   Julia set); the Julia set is that shape's edge, where the fine lace is. → [Audio-Reactive Julia Set: in
   plain English](sketches/audioReactiveJulia.md)
+- **k-means**: a clustering method: points join their nearest centre, centres move to the middle of their
+  points, repeat. → [Clustering: finding groups nobody labelled](clustering.md)
 - **kaleidoscope fold**: cutting the picture into wedges and folding them all onto one. → [Radian628 — Abyssal
   Bloom: in plain English](sketches/chatgpt-quantum.md)
 - **kelvin**: the temperature scale that starts at absolute zero: 0 K = −273.15 °C, and 293 K is 20 °C. →
@@ -370,6 +394,8 @@ don't exist yet; until then the link goes to the closest page that does.
   hemisphere (sky and ground). → [Drawing in 3D 4: lights](lights.md)
 - **lines (fat lines)**: lines with a fixed width in pixels, from `src/lib/fatLines.js`. → [Drawing in 3D 3:
   lines and points](lines-and-points.md)
+- **local minimum**: a spot that is lower than everywhere nearby, but not the lowest overall; step-by-step
+  methods can get stuck in one. → [k-Means, Step by Step: in plain English](sketches/kMeans.md)
 - **locality**: things close together in one arrangement staying close in another, such as points near each
   other along a curve staying near each other in the square. → [Hilbert's Infinite Noodle: in plain
   English](sketches/hilbertNoodle.md)
@@ -377,6 +403,8 @@ don't exist yet; until then the link goes to the closest page that does.
   so tiny and huge things fit on one chart. → [Six Thousand Worlds: in plain English](sketches/exoplanets.md)
 - **logarithmic spiral**: a spiral that looks the same at every size, like a snail shell. → [Radian628 —
   Abyssal Bloom: in plain English](sketches/chatgpt-quantum.md)
+- **logic gate**: a tiny circuit that takes bits in and gives a bit out by a fixed rule, such as AND, OR or NOT.
+  → [Boolean logic: thinking in 1s and 0s](boolean-logic.md)
 - **logistic map**: the simplest rule for a population that grows but crowds itself. → [Bifurcation Diagram:
   in plain English](sketches/bifurcationDiagram.md)
 - **loop (`for`)**: repeat a block of code a set number of times. → [Reading JavaScript 3: decisions (`if`)
@@ -421,6 +449,8 @@ don't exist yet; until then the link goes to the closest page that does.
 - **Möbius transformation**: a map of the complex plane of the form f(z) = (az + b)/(cz + d); it turns circles
   and lines into circles and lines. → [Stereographic Projection: in plain
   English](sketches/stereographicMobius.md)
+- **NAND gate**: a logic gate whose output is 0 only when both inputs are 1; every other gate can be built from
+  it. → [Boolean logic: thinking in 1s and 0s](boolean-logic.md)
 - **neural network**: a formula built from layers of simple units with many adjustable numbers, tuned on
   examples by gradient descent. → [Neural networks: a formula that tunes itself](neural-networks.md)
 - **neuron**: a nerve cell, which collects signals and fires when they add up past a threshold. → [Fly
@@ -479,6 +509,8 @@ don't exist yet; until then the link goes to the closest page that does.
 - **ping-pong**: drawing back and forth between two hidden pictures, one simulation tick each time. →
   [Simulating on the graphics chip: render targets and ping-pong](render-targets.md)
 - **pixel**: one tiny dot of the screen. → [Shaders: two questions](shaders.md)
+- **plurality voting**: the candidate with the most first choices wins, even without a majority ("first past the
+  post"). → [Voting systems: same ballots, different counts](voting-systems.md)
 - **Poincaré disk**: a round map of hyperbolic space where things shrink towards a rim that's infinitely far
   away. → [Hyperbolic Tiling: in plain English](sketches/hyperbolicTiling.md)
 - **point source**: something so far away or small it shows as a dot, like a star or a distant galaxy, rather
@@ -642,6 +674,8 @@ don't exist yet; until then the link goes to the closest page that does.
   surface round it. → [The Sun's Eleven-Year Heartbeat: in plain English](sketches/sunCycle.md)
 - **sunspot number**: the standard count of sunspots: 10 × groups + single spots (Wolf's count, 1848), kept
   monthly since 1749. → [The Sun's Eleven-Year Heartbeat: in plain English](sketches/sunCycle.md)
+- **supply and demand**: how many people want to buy, and to sell, at each price; the price settles where the
+  two match. → [Supply and demand: where the price comes from](supply-and-demand.md)
 - **surface**: a shape with no thickness, like a soap film or a sheet. → [Boy's Surface: in plain
   English](sketches/boysSurface.md)
 - **swing equation**: a simple model of a power grid: each machine's spin speeds up or slows down depending on
@@ -688,6 +722,8 @@ don't exist yet; until then the link goes to the closest page that does.
   way exoplanets are found. → [Six Thousand Worlds: in plain English](sketches/exoplanets.md)
 - **tropism**: a plant bending towards something, such as the light or the ground. → [L-System Botanical
   Garden: in plain English](sketches/lSystemGarden.md)
+- **truth table**: a table listing a logic gate's or circuit's output for every possible combination of inputs.
+  → [Boolean logic: thinking in 1s and 0s](boolean-logic.md)
 - **turtle graphics**: drawing with an imaginary pen (the turtle) that only knows how to go forward and turn.
   → [L-System Botanical Garden: in plain English](sketches/lSystemGarden.md)
 - **typed array (`Float32Array`)**: a long list holding only numbers, packed for speed. → [Reading JavaScript

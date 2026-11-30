@@ -80,7 +80,7 @@ export const FIELDS = [
 	] },
 	{ id: 'pde', name: 'Partial differential equations & pattern formation', concepts: [
 		{ id: 'diffusion', name: 'Diffusion and the heat equation', lvl: 'mid', needs: ['multivar', 'odes'], sig: ['diffusion', 'heat equation', 'heat flow', 'cooling'], wp: 'Heat equation' },
-		{ id: 'waveEq', name: 'The wave equation', lvl: 'mid', needs: ['multivar', 'oscillator'], sig: ['wave equation', 'waves', 'ripple', 'membrane', 'standing waves', 'nodal lines', 'bessel'], wp: 'Wave equation' },
+		{ id: 'waveEq', name: 'The wave equation', lvl: 'mid', needs: ['multivar', 'oscillator'], sig: ['wave equation', 'waves', 'water ripples', 'membrane', 'standing waves', 'nodal lines', 'bessel'], wp: 'Wave equation' },
 		{ id: 'reactionDiffusion', name: 'Reaction–diffusion and Turing patterns', lvl: 'upper', needs: ['diffusion', 'phaseSpace'], sig: ['reaction diffusion', 'turing', 'gray scott', 'brusselator', 'oregonator', 'excitable media', 'liesegang', 'pattern formation'], wp: 'Reaction–diffusion system', links: [['Karl Sims: Reaction-Diffusion Tutorial', 'https://www.karlsims.com/rd.html']] },
 		{ id: 'fluids', name: 'Fluid dynamics (Navier–Stokes)', lvl: 'upper', needs: ['multivar', 'diffusion'], sig: ['navier stokes', 'fluid', 'fluids', 'vortex', 'vorticity', 'reynolds number', 'convection', 'buoyancy'], wp: 'Navier–Stokes equations', links: [['Jos Stam: Real-Time Fluid Dynamics for Games (2003)', 'https://www.dgp.toronto.edu/public_user/stam/reality/Research/pdf/GDC03.pdf']] },
 		{ id: 'ks', name: 'The Kuramoto–Sivashinsky equation', lvl: 'grad', needs: ['diffusion', 'chaos', 'spectral'], sig: ['kuramoto sivashinsky', 'flame front'], wp: 'Kuramoto–Sivashinsky equation' },
@@ -339,7 +339,7 @@ const MORE = {
 		{ id: 'decay', name: 'Radioactive decay and nuclear physics', lvl: 'intro', needs: ['distributions'], sig: ['radioactive', 'half life', 'nuclear decay', 'fission', 'fusion'], wp: 'Radioactive decay' },
 		{ id: 'spin', name: 'Spin and entanglement', lvl: 'grad', needs: ['quantum'], sig: ['quantum spin', 'spin half', 'entanglement', 'bell inequality', 'qubit', 'bloch sphere'], wp: 'Quantum entanglement' },
 		{ id: 'particlePhysics', name: 'Particle physics', lvl: 'grad', needs: ['quantum', 'specialRel'], sig: ['particle physics', 'quark', 'quarks', 'feynman diagram', 'standard model', 'higgs'], wp: 'Particle physics' },
-		{ id: 'circuits', name: 'Electric circuits', lvl: 'school', needs: [], sig: ['circuit', 'circuits', 'resistor', 'capacitor', 'ohm'], wp: 'Electrical network' },
+		{ id: 'circuits', name: 'Electric circuits', lvl: 'school', needs: [], sig: ['electric circuit', 'electrical circuit', 'resistor', 'capacitor', "ohm's law"], wp: 'Electrical network' },
 	],
 	astro: [
 		{ id: 'spectroscopy', name: 'Spectroscopy and spectral lines', lvl: 'mid', needs: ['quantum', 'optics'], sig: ['spectroscopy', 'spectral lines', 'absorption lines', 'emission lines', 'blackbody'], wp: 'Astronomical spectroscopy' },
