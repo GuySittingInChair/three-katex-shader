@@ -79,7 +79,7 @@ export const FIELDS = [
 		{ id: 'ergodic', name: 'Ergodic theory and quasi-periodicity', lvl: 'grad', needs: ['chaos', 'measure'], sig: ['ergodic', 'ergodicity', 'mixing map'], wp: 'Ergodic theory' },
 	] },
 	{ id: 'pde', name: 'Partial differential equations & pattern formation', concepts: [
-		{ id: 'diffusion', name: 'Diffusion and the heat equation', lvl: 'mid', needs: ['multivar', 'odes'], sig: ['diffusion', 'heat equation', 'heat flow', 'cooling'], wp: 'Heat equation' },
+		{ id: 'diffusion', name: 'Diffusion and the heat equation', lvl: 'mid', needs: ['multivar', 'odes'], sig: ['diffusion', 'heat equation', 'heat flow'], wp: 'Heat equation' },
 		{ id: 'waveEq', name: 'The wave equation', lvl: 'mid', needs: ['multivar', 'oscillator'], sig: ['wave equation', 'waves', 'water ripples', 'membrane', 'standing waves', 'nodal lines', 'bessel'], wp: 'Wave equation' },
 		{ id: 'reactionDiffusion', name: 'Reaction–diffusion and Turing patterns', lvl: 'upper', needs: ['diffusion', 'phaseSpace'], sig: ['reaction diffusion', 'turing', 'gray scott', 'brusselator', 'oregonator', 'excitable media', 'liesegang', 'pattern formation'], wp: 'Reaction–diffusion system', links: [['Karl Sims: Reaction-Diffusion Tutorial', 'https://www.karlsims.com/rd.html']] },
 		{ id: 'fluids', name: 'Fluid dynamics (Navier–Stokes)', lvl: 'upper', needs: ['multivar', 'diffusion'], sig: ['navier stokes', 'fluid', 'fluids', 'vortex', 'vorticity', 'reynolds number', 'convection', 'buoyancy'], wp: 'Navier–Stokes equations', links: [['Jos Stam: Real-Time Fluid Dynamics for Games (2003)', 'https://www.dgp.toronto.edu/public_user/stam/reality/Research/pdf/GDC03.pdf']] },
@@ -196,7 +196,7 @@ export const FIELDS = [
 		{ id: 'newton', name: "Newton's laws and gravity", lvl: 'school', needs: ['vectors'], sig: ['gravity', 'newton', 'forces', 'ballistics', 'projectile', 'momentum'], wp: "Newton's laws of motion", links: [NOC('forces', 'Forces')] },
 		{ id: 'orbits', name: "Orbits and Kepler's laws", lvl: 'intro', needs: ['newton', 'parametric'], sig: ['orbits', 'orbital', 'orbiting', 'kepler', 'orbital resonance', 'elliptical orbit', 'tidal forces', 'roche limit', 'tides'], wp: "Kepler's laws of planetary motion" },
 		{ id: 'rotatingFrames', name: 'Rotating frames (Coriolis)', lvl: 'mid', needs: ['newton', 'rotation'], sig: ['coriolis', 'rotating frame', 'foucault', 'centrifugal'], wp: 'Coriolis force' },
-		{ id: 'optics', name: 'Optics: refraction and reflection', lvl: 'intro', needs: ['trig', 'vectors'], sig: ['optics', 'refraction', 'snell', 'prism', 'caustics', 'mirage', 'schlieren', 'lens'], wp: 'Optics' },
+		{ id: 'optics', name: 'Optics: refraction and reflection', lvl: 'intro', needs: ['trig', 'vectors'], sig: ['optics', 'refraction', 'snell', 'caustics', 'mirage', 'schlieren', 'lens'], wp: 'Optics' },
 		{ id: 'interference', name: 'Wave interference and diffraction', lvl: 'intro', needs: ['waveEq'], sig: ['interference', 'diffraction', 'double slit', 'thin film', 'iridescence'], wp: 'Wave interference' },
 		{ id: 'sound', name: 'Sound and acoustics', lvl: 'intro', needs: ['oscillator'], sig: ['acoustics', 'sound', 'doppler', 'sonification', 'waveform'], wp: 'Acoustics' },
 		{ id: 'thermo', name: 'Thermodynamics and statistical mechanics', lvl: 'mid', needs: ['distributions'], sig: ['thermodynamics', 'statistical mechanics', 'entropy', 'ising', 'phase transition', 'maxwell', 'landauer', 'boltzmann'], wp: 'Statistical mechanics' },

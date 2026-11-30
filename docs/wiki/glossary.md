@@ -23,6 +23,10 @@ don't exist yet; until then the link goes to the closest page that does.
   see what the crowd does. → [Agent-based models: simple rules, surprising crowds](agent-based-models.md)
 - **aggregation**: things clumping together and sticking. → [Diffusion-Limited Aggregation: in plain
   English](sketches/diffusionLimitedAggregation.md)
+- **albedo**: the share of sunlight a surface or planet reflects straight back; fresh snow about 0.8, ocean
+  about 0.06, Earth as a whole about 0.3. → [Climate: the energy balance](climate-energy-balance.md)
+- **aliasing**: something fast, recorded in snapshots too far apart, showing up disguised as something slower or
+  backwards. → [Sampling and aliasing: what snapshots miss](sampling-and-aliasing.md)
 - **alpha**: a colour's fourth number, how solid it is: 1 solid, 0 invisible. → [Colour 1: RGB, three
   numbers](rgb.md)
 - **arcsecond**: a 3,600th of a degree; a milliarcsecond (mas) is a thousandth of that. → [Parallax: measuring
@@ -91,6 +95,8 @@ don't exist yet; until then the link goes to the closest page that does.
   in plain English](sketches/helicoidCatenoid.md)
 - **caustic**: bright lines of light focused by a curved surface, like sunlight on a pool floor. → [Caustics:
   in plain English](sketches/causticsLight.md)
+- **Cayley graph**: a picture of a group: a dot for every element, an arrow for every generator. → [Groups: the
+  mathematics of symmetry](groups.md)
 - **cellular automaton**: a grid of squares that each update by a simple rule about their neighbours. →
   [Conway's Game of Life: in plain English](sketches/gameOfLife.md)
 - **centrifugal effect**: in a turning frame, the apparent outward push felt by everything, like on a
@@ -219,6 +225,8 @@ don't exist yet; until then the link goes to the closest page that does.
   in plain English](sketches/belousovZhabotinsky.md)
 - **exoplanet**: a planet orbiting a star other than the Sun. The first were confirmed in 1992; over 6,000 are
   known now. → [Six Thousand Worlds: in plain English](sketches/exoplanets.md)
+- **exploration and exploitation**: the trade-off between trying something new that might be better and doing
+  what is known to work. → [Reinforcement learning: learning from rewards](reinforcement-learning.md)
 - **exposure map**: how long each spot of the sky was really watched in an observation, so gaps between camera
   chips don't look like dark sky. → [Sounds of Space: in plain English](sketches/soundsOfSpace.md)
 - **extra dimensions**: directions of space beyond the three we know; physicists study what gravity would do
@@ -274,6 +282,8 @@ don't exist yet; until then the link goes to the closest page that does.
   English](sketches/sillyWalksEvolved.md)
 - **general relativity**: Einstein's theory of gravity, in which mass bends space and time, and so bends
   light. → [Black Hole Lensing: in plain English](sketches/blackHoleLensing.md)
+- **generator**: one of a few moves in a group that, combined, make every other move. → [Groups: the mathematics
+  of symmetry](groups.md)
 - **genetic algorithm**: evolution by natural selection on a computer: test many candidates, keep the best,
   copy them with small random changes, repeat. → [Silly Walks, Evolved: in plain
   English](sketches/sillyWalksEvolved.md)
@@ -298,6 +308,10 @@ don't exist yet; until then the link goes to the closest page that does.
   English](sketches/forceDirectedGraph.md)
 - **gravitational wave**: a ripple in space itself, stretching and squeezing it, sent out by heavy objects
   such as merging black holes. → [Sounds of Space: in plain English](sketches/soundsOfSpace.md)
+- **greenhouse effect**: gases in the air absorbing some of the heat a planet radiates and sending part of it
+  back down, warming the surface. → [Climate: the energy balance](climate-energy-balance.md)
+- **group**: a set of moves that can be combined (giving another move in the set), with a do-nothing move and an
+  undo for every move. → [Groups: the mathematics of symmetry](groups.md)
 - **growth factor**: one number saying how far gravity has pulled the universe's lumps along since the
   beginning: 0 at the start, 1 today. → [Galaxy motions and the shapes they leave](galaxy-motions.md)
 - **habitable zone**: the band round a star where a planet like Earth could keep liquid water on its surface.
@@ -328,6 +342,8 @@ don't exist yet; until then the link goes to the closest page that does.
   ahead is their sum. → [Double Slit, With Eraser: in plain English](sketches/doubleSlitEraser.md)
 - **hyperbolic geometry**: a world with more room the further out you go, like a crinkly lettuce leaf. →
   [Hyperbolic Tiling: in plain English](sketches/hyperbolicTiling.md)
+- **hysteresis**: when where a system ends up depends on the path it took, so undoing a change doesn't undo its
+  effect. → [Climate: the energy balance](climate-energy-balance.md)
 - **if / else, `? :`**: choose what to do depending on a question. → [Reading JavaScript 3: decisions (`if`)
   and loops (`for`)](js-decisions-and-loops.md)
 - **infinity (point at)**: in the complex plane drawn on a sphere, the single extra point where everything far
@@ -469,6 +485,8 @@ don't exist yet; until then the link goes to the closest page that does.
   material](mesh-geometry-material.md)
 - **normalise**: shrink or stretch an arrow to length 1, keeping only its direction. → [Audio-Reactive Mesh:
   in plain English](sketches/audioReactiveMesh.md)
+- **Nyquist limit**: half the sampling rate: the fastest repeating change that snapshots can record faithfully.
+  → [Sampling and aliasing: what snapshots miss](sampling-and-aliasing.md)
 - **object**: a set of labelled values, written `{ }`. → [Reading JavaScript 4: lists (arrays) and labelled
   boxes (objects)](js-arrays-and-objects.md)
 - **octave**: one layer of fbm noise, twice the detail of the last (as an octave doubles a note's pitch). →
@@ -537,6 +555,8 @@ don't exist yet; until then the link goes to the closest page that does.
   they measure. → [Black Hole Ripples: in plain English](sketches/blackHoleRipples.md)
 - **pulsar**: a spinning neutron star, about 20 km across, sweeping a beam of radio waves past us once per
   turn, like a lighthouse. → [Sounds of Space: in plain English](sketches/soundsOfSpace.md)
+- **Q-learning**: a reinforcement-learning method keeping a table of how good each action is in each state,
+  nudged after every step. → [Reinforcement learning: learning from rewards](reinforcement-learning.md)
 - **quantum eraser**: an experiment where which-path information is recorded and then erased; sorting the
   particles by the eraser's answer brings back interference stripes. → [Double Slit, With Eraser: in plain
   English](sketches/doubleSlitEraser.md)
@@ -569,8 +589,14 @@ don't exist yet; until then the link goes to the closest page that does.
 - **refractive index**: how much a material slows light: light travels n times slower than in empty space (air
   about 1.0003, water 1.33, glass about 1.5). → [Prism Dispersion: in plain
   English](sketches/prismDispersion.md)
+- **reinforcement learning**: learning what to do from rewards and penalties alone, by trial and error. →
+  [Reinforcement learning: learning from rewards](reinforcement-learning.md)
+- **relation**: a combination of a group's generators that does nothing overall, like doing a quarter turn four
+  times. → [Groups: the mathematics of symmetry](groups.md)
 - **render target**: a hidden picture a shader can draw into instead of the screen. → [Simulating on the
   graphics chip: render targets and ping-pong](render-targets.md)
+- **reward**: the score a reinforcement learner receives after an action: positive for good, negative for bad. →
+  [Reinforcement learning: learning from rewards](reinforcement-learning.md)
 - **Reynolds number**: tells you whether a swimmer lives in "honey world" (under 1) or "splashy world"
   (large). → [Anti-Aircraft Contraception: in plain English](sketches/antiAircraftContraception.md)
 - **RGB**: a colour as three numbers: red, green and blue. → [Colour 1: RGB, three numbers](rgb.md)
@@ -603,6 +629,8 @@ don't exist yet; until then the link goes to the closest page that does.
   English](sketches/enneperSurface.md)
 - **sample (sound)**: one number in a digital sound: the wave's height at one instant; 22,050 or more of them
   make a second. → [Sounds of Space: in plain English](sketches/soundsOfSpace.md)
+- **sampling rate**: how many snapshots or measurements are taken each second: frames for video, samples for
+  sound. → [Sampling and aliasing: what snapshots miss](sampling-and-aliasing.md)
 - **scene**: the 3D world holding every object, light and camera. → [Drawing in 3D 1: the scene and the
   camera](scene-and-camera.md)
 - **Schelling model**: Thomas Schelling's simulation in which mildly choosy households sort a town into separate
@@ -665,6 +693,8 @@ don't exist yet; until then the link goes to the closest page that does.
   air, over 1,000 km/s in a cluster's gas). → [Sounds of Space: in plain English](sketches/soundsOfSpace.md)
 - **state**: the things `setup` built, handed back to `update` on every frame. → [The frame loop: setup,
   update, dispose](frame-loop.md)
+- **Stefan–Boltzmann law**: a warm body radiates heat in proportion to the fourth power of its temperature:
+  twice as hot (in kelvin), sixteen times the heat. → [Climate: the energy balance](climate-energy-balance.md)
 - **stereographic projection**: a shadow map of a sphere, as if lit by a lamp at its pole; circles stay
   circles. → [Hopf Fibration: in plain English](sketches/hopfFibration.md)
 - **strata**: layers of rock; in a shader, a smooth height cut into flat steps so it reads as layers. → [The
@@ -708,6 +738,8 @@ don't exist yet; until then the link goes to the closest page that does.
   side. → [Roche Limit Shredder: in plain English](sketches/rocheShredder.md)
 - **tiling**: covering a floor (or a stranger space) with shapes, no gaps and no overlaps. → [Hyperbolic
   Tiling: in plain English](sketches/hyperbolicTiling.md)
+- **tipping point**: a threshold past which a system falls into a different state, often one that is hard to
+  come back from. → [Climate: the energy balance](climate-energy-balance.md)
 - **tone map**: squeezing very bright colours back into what a screen can show, like a camera does. →
   [Radian628 — Abyssal Bloom: in plain English](sketches/chatgpt-quantum.md)
 - **topological neighbours**: a fixed number of nearest others count as neighbours, however far away (real

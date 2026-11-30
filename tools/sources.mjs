@@ -40,6 +40,7 @@ const WIKI_PAGE_IDEA = {
 	'infinity.md': 'infinity', 'neural-networks.md': 'neural', 'permutations.md': 'permutations', 'rational-numbers.md': 'contfrac',
 	'ocean-waves.md': 'oceanWaves', 'agent-based-models.md': 'agents',
 	'clustering.md': 'clustering', 'voting-systems.md': 'voting', 'boolean-logic.md': 'boolean', 'supply-and-demand.md': 'markets',
+	'reinforcement-learning.md': 'reinforcement', 'climate-energy-balance.md': 'climate', 'groups.md': 'groups', 'sampling-and-aliasing.md': 'sampling',
 };
 const ideaWikiPage = {};
 for (const [page, id] of Object.entries(WIKI_PAGE_IDEA)) (ideaWikiPage[id] ??= []).push(page);

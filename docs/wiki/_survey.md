@@ -18,19 +18,19 @@ There are two **modes**, which decide how a sketch draws:
 | Mode | How many | What it means |
 |---|---|---|
 | `shader` | 89 | One flat picture filling the screen. A small program, the shader, picks the colour of every pixel. |
-| `3d` | 116 | A 3D scene with objects, a camera and often lights. Usually you can drag to look around. |
+| `3d` | 120 | A 3D scene with objects, a camera and often lights. Usually you can drag to look around. |
 
 A `2d` mode is reserved in `src/core/SketchRunner.js`, but no sketch uses it. Flat drawing happens in three
 other ways: `shader` mode; drawing onto a hidden 2D canvas that is then used as a picture ("canvas textures",
-12 sketches); and the 2D stage (`src/lib/stage2d.js`, 33 sketches), a full-screen 2D canvas with a soft glow,
+12 sketches); and the 2D stage (`src/lib/stage2d.js`, 37 sketches), a full-screen 2D canvas with a soft glow,
 used by most sketches added since 2026-11-20 (see [The 2D stage](stage-2d.md)).
 
 **Categories.** Each sketch names one category, and `src/core/taxonomy.js` sorts categories into seven groups
 (Mathematics, Systems, Fields, Geometry, Rendering, Audio, Experiments). The categories in use: Fractals 43,
-Physics 32, Astronomy 18, Biology 9, Chaos 8, Optics 6, Waves 6, Geometry 5, Graphs & Networks 5, Topology 5,
-Functional Analysis 4, Algorithms 3, Chemistry 3, Emergence 3, Fluid Flow 3, Knots 3, Number Theory 3, Particles
-3, Procedural Textures 3, Reaction-Diffusion 3, Shaders 3, Surfaces 3, Algebraic Art 2, Dynamical Systems 2,
-Logic 2, Machine Learning 2, Probability 2, Society 2, Splines 2, and one each for 3D, 4D, Audio-Reactive,
+Physics 33, Astronomy 18, Biology 9, Chaos 8, Waves 7, Optics 6, Geometry 5, Graphs & Networks 5, Topology 5,
+Functional Analysis 4, Algebraic Art 3, Algorithms 3, Chemistry 3, Emergence 3, Fluid Flow 3, Knots 3, Machine
+Learning 3, Number Theory 3, Particles 3, Procedural Textures 3, Reaction-Diffusion 3, Shaders 3, Surfaces 3,
+Dynamical Systems 2, Logic 2, Probability 2, Society 2, Splines 2, and one each for 3D, 4D, Audio-Reactive,
 Audio-Reactive Fractal, Cellular Automata, Growth, Materials, Meshes, Non-Euclidean, Optimization, Ray Tracing,
 Spectra, Synthesis, Vector Fields, Visualization, Voxels and Waveforms.
 
@@ -95,6 +95,8 @@ also lists the well-known code snippets the sketches reuse and who made them. Re
   descent, k-means clustering, deep-water ocean waves (Gerstner), Schelling's segregation model, five voting rules
   on the same ballots, and zero-intelligence traders in a double auction (Gode and Sunder).
 - **Computing:** a full adder built from NAND gates, with gate delays and hazards.
+- **More added 2026-11-30:** Q-learning in a maze, a Budyko–Sellers energy-balance climate with a snowball tipping
+  point, Cayley graphs of four groups (A₅ as a truncated icosahedron), and the wagon-wheel effect (aliasing).
 - **Fractals:** Julia and Mandelbrot sets, Newton's fractal, Kali-style folding fractals (the `kali*`
   sketches), Radian628's integral-warped fractals (the `radian628*` sketches), the Mandelbulb, Mandelbox,
   Menger sponge, Kleinian and pseudo-Kleinian sets, iterated function systems, the dragon curve.
@@ -395,3 +397,7 @@ day. "Walkthrough" links to the plain-English page where one exists.
 | 2026-11-30 | `votingRules.js` | Same Votes, Different Winner | 3d | Society | [walkthrough](sketches/votingRules.md) |
 | 2026-11-30 | `nandAdder.js` | Everything from NAND | 3d | Logic | [walkthrough](sketches/nandAdder.md) |
 | 2026-11-30 | `zeroIntelligenceMarket.js` | Zero-Intelligence Traders | 3d | Society | [walkthrough](sketches/zeroIntelligenceMarket.md) |
+| 2026-11-30 | `qLearning.js` | Learning by Trial | 3d | Machine Learning | [walkthrough](sketches/qLearning.md) |
+| 2026-11-30 | `snowballEarth.js` | Snowball Earth | 3d | Physics | [walkthrough](sketches/snowballEarth.md) |
+| 2026-11-30 | `cayleyGraphs.js` | Cayley Graphs | 3d | Algebraic Art | [walkthrough](sketches/cayleyGraphs.md) |
+| 2026-11-30 | `wagonWheel.js` | The Wagon-Wheel Effect | 3d | Waves | [walkthrough](sketches/wagonWheel.md) |
