@@ -15,7 +15,7 @@ project's code and explains them one at a time.
 - A **walkthrough** is a wiki page that tours one sketch: what you see, the idea behind it, and its most
   important lines of code.
 - The buttons along the bottom of a sketch open **panels**. **Explain** shows that sketch's walkthrough, if it
-  has one yet (81 sketches do), and the expert notes. **Code** shows the sketch's code; in its **Read** view,
+  has one yet (84 sketches do), and the expert notes. **Code** shows the sketch's code; in its **Read** view,
   underlined words are links to these pages, and lines a wiki page explains are marked with a link back to
   that explanation. **Params** holds the sliders.
 - **Claude** is the AI that writes and maintains this project and this wiki.
@@ -74,7 +74,7 @@ There's also an expert guide, `docs/guide.md`, written for programmers. It shows
 
 ## 4. Drawing in 2D
 
-- [The 2D stage: drawing flat pictures with a glow](stage-2d.md) (23 sketches)
+- [The 2D stage: drawing flat pictures with a glow](stage-2d.md) (38 sketches)
 - *(planned)* Flat `shader` pictures and their coordinates; drawing on a hidden canvas (`CanvasTexture`, 12
   sketches).
 
@@ -120,6 +120,7 @@ equation](motion-and-latex.md).
 - [Groups: the mathematics of symmetry](groups.md)
 - [Reinforcement learning: learning from rewards](reinforcement-learning.md)
 - [Sampling and aliasing: what snapshots miss](sampling-and-aliasing.md)
+- [Binomial coefficients and Pascal's triangle](binomial-coefficients.md)
 - *(planned)* Blending and clamping, angles and radians, complex numbers, loops that refine a guess
 (Newton's method), vectors, escape-time fractals.
 
@@ -234,6 +235,7 @@ sketches, with which ones are done, is at the end of [Survey of the project](_su
 | [Cantor's Diagonal](sketches/cantorDiagonal.md) | A list of every endless 0-1 string, and the string down its diagonal it always misses |
 | [Neural Spirals](sketches/neuralSpirals.md) | A neural network of 337 numbers learning, live, to tell two spirals apart |
 | [Ford Circles](sketches/fordCircles.md) | A circle above every fraction, zoomed ten million times; the big ones are the best fractions |
+| [Pascal's Triangle](sketches/pascalTriangle.md) | Each number the sum of the two above: routes, powers of 2, Fibonacci, prime rows and Sierpiński's triangle |
 | [Ocean Waves, Side On](sketches/oceanWaves.md) | The sea cut open: water going round in circles, long waves outrunning short ones, a duck going nowhere |
 | [Schelling's Neighbourhood](sketches/schellingSegregation.md) | Households content as a third-minority still sort a town into districts |
 | [k-Means, Step by Step](sketches/kMeans.md) | Points sorted into groups by two alternating steps, restarted to dodge local minima |

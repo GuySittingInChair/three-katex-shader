@@ -41,6 +41,7 @@ don't exist yet; until then the link goes to the closest page that does.
   geometry and material](mesh-geometry-material.md)
 - **bell curve**: the hill shape of heights, exam marks and errors: most near the middle, few at the edges. →
   [Galton Board: in plain English](sketches/galtonBoard.md)
+- **binomial coefficient**: "n choose k": the number of ways to choose k things from n, n! ÷ (k! × (n − k)!); the numbers in Pascal's triangle. → [Binomial coefficients and Pascal's triangle](binomial-coefficients.md)
 - **bisection**: finding where something crosses zero by repeatedly halving a range and keeping the half where
   the sign changes. → [Lagrange Point Parking: in plain English](sketches/lagrangeParking.md)
 - **bit**: one binary digit, 0 or 1: the smallest piece of information. → [Maxwell's Demon: in plain
@@ -233,10 +234,12 @@ don't exist yet; until then the link goes to the closest page that does.
   chips don't look like dark sky. → [Sounds of Space: in plain English](sketches/soundsOfSpace.md)
 - **extra dimensions**: directions of space beyond the three we know; physicists study what gravity would do
   with more of them. → [Dark Saturn: in plain English](sketches/darkSaturn.md)
+- **factorial**: n! = 1 × 2 × 3 × … × n, the number of ways to put n things in order; 4! = 24. → [Binomial coefficients and Pascal's triangle](binomial-coefficients.md)
 - **fbm**: noise stacked in layers, each twice as detailed and half as strong. → [Noise: randomness that looks
   natural](noise.md)
 - **fetch**: ask for a file over the network. → [Reading JavaScript 5: loading data (`fetch`, `Promise`,
   `await`)](js-promises-and-fetch.md)
+- **Fibonacci numbers**: 1, 1, 2, 3, 5, 8, 13, …, each the sum of the two before; they also add up along the shallow diagonals of Pascal's triangle. → [Pascal's Triangle: in plain English](sketches/pascalTriangle.md)
 - **field**: one labelled box in a sketch file, like `name` or `update`. → [The sketch format: every
   field](sketch-format.md)
 - **fitness**: in biology, how many surviving young a kind of body leaves; not how athletic it is. → [Adaptive
@@ -515,6 +518,7 @@ don't exist yet; until then the link goes to the closest page that does.
 - **params**: a sketch's sliders. → [Params: the sliders](params.md)
 - **parsec**: the distance at which a star's parallax is one arcsecond: 3.26 light-years. → [Parallax:
   measuring the distance to the stars](parallax-and-distance.md)
+- **Pascal's triangle**: a triangle of numbers with 1s down the edges, where each other number is the sum of the two above it; row n holds the binomial coefficients n choose 0, 1, 2, …. → [Pascal's Triangle: in plain English](sketches/pascalTriangle.md)
 - **peculiar motion**: a galaxy's own motion, left over once the expansion of the universe is taken out;
   usually a few hundred km/s. → [Galaxy motions and the shapes they leave](galaxy-motions.md)
 - **pentatonic scale**: a five-note scale (C D E G A) in which no notes clash, like the piano's black keys. →
@@ -601,6 +605,7 @@ don't exist yet; until then the link goes to the closest page that does.
   [Reinforcement learning: learning from rewards](reinforcement-learning.md)
 - **relation**: a combination of a group's generators that does nothing overall, like doing a quarter turn four
   times. → [Groups: the mathematics of symmetry](groups.md)
+- **remainder**: what is left over after dividing as many whole times as you can: 17 ÷ 5 is 3, remainder 2. In code, `17 % 5`. → [Binomial coefficients and Pascal's triangle](binomial-coefficients.md)
 - **render target**: a hidden picture a shader can draw into instead of the screen. → [Simulating on the
   graphics chip: render targets and ping-pong](render-targets.md)
 - **reward**: the score a reinforcement learner receives after an action: positive for good, negative for bad. →
@@ -667,6 +672,7 @@ don't exist yet; until then the link goes to the closest page that does.
   plain English](sketches/blackHoleRipples.md)
 - **sidereal day**: one turn of the Earth measured against the stars: 23 h 56 min, a little shorter than a day
   measured by the Sun. → [Foucault's Pendulum: in plain English](sketches/foucaultPendulum.md)
+- **Sierpiński triangle**: a triangle with a triangular hole in the middle and the same pattern in each of the three corners, at every size (Wacław Sierpiński, 1915); the odd numbers of Pascal's triangle draw it. → [Pascal's Triangle: in plain English](sketches/pascalTriangle.md)
 - **sigmoid**: an S-shaped switch that goes smoothly from 0 to 1 around a chosen point. → [The Empty Throne: in
   plain English](sketches/emptyThrone.md)
 - **sine (`sin`)**: a calculation that turns a steadily growing number into a smooth wave between −1 and +1;
