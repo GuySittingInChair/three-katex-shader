@@ -15,7 +15,7 @@ project's code and explains them one at a time.
 - A **walkthrough** is a wiki page that tours one sketch: what you see, the idea behind it, and its most
   important lines of code.
 - The buttons along the bottom of a sketch open **panels**. **Explain** shows that sketch's walkthrough, if it
-  has one yet (86 sketches do), and the expert notes. **Code** shows the sketch's code; in its **Read** view,
+  has one yet (87 sketches do), and the expert notes. **Code** shows the sketch's code; in its **Read** view,
   underlined words are links to these pages, and lines a wiki page explains are marked with a link back to
   that explanation. **Params** holds the sliders.
 - **Claude** is the AI that writes and maintains this project and this wiki.
@@ -74,7 +74,7 @@ There's also an expert guide, `docs/guide.md`, written for programmers. It shows
 
 ## 4. Drawing in 2D
 
-- [The 2D stage: drawing flat pictures with a glow](stage-2d.md) (38 sketches)
+- [The 2D stage: drawing flat pictures with a glow](stage-2d.md) (40 sketches)
 - *(planned)* Flat `shader` pictures and their coordinates; drawing on a hidden canvas (`CanvasTexture`, 12
   sketches).
 
@@ -124,6 +124,7 @@ equation](motion-and-latex.md).
 - [Binomial coefficients and Pascal's triangle](binomial-coefficients.md)
 - [Lattices and mirrors: crystals and folded paper](lattices-and-mirrors.md)
 - [Monte Carlo: finding answers by averaging random tries](monte-carlo.md)
+- [Derivatives: how fast something changes right now](derivative.md)
 - *(planned)* Blending and clamping, angles and radians, complex numbers, loops that refine a guess
 (Newton's method), vectors, escape-time fractals.
 
@@ -250,6 +251,7 @@ sketches, with which ones are done, is at the end of [Survey of the project](_su
 | [Cayley Graphs](sketches/cayleyGraphs.md) | Pictures of groups: a ring, a prism, and the even shuffles of five things shaped like a football |
 | [Folding a Crystal](sketches/foldingCrystal.md) | Miura-ori folds like a crystal and shrinks both ways at once; then table salt, cube by cube, with its mirrors |
 | [Path Tracing in Flatland](sketches/pathTracingFlatland.md) | Light bouncing at random around a flat red, green and white room: shadows that are not black, colour bleeding, and noise shrinking as 1/√N |
+| [Derivatives: Slope at a Moment](sketches/derivativeSlope.md) | A dropped ball's average speed closing in on its speed at one instant, a curve zoomed into a line, a car's speedometer against its average, and a corner with no slope |
 | [The Wagon-Wheel Effect](sketches/wagonWheel.md) | A filmed wheel freezes and turns backwards: aliasing and the Nyquist limit |
 
 ## 16. [Glossary](glossary.md)

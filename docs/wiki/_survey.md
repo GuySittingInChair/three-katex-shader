@@ -18,11 +18,11 @@ There are two **modes**, which decide how a sketch draws:
 | Mode | How many | What it means |
 |---|---|---|
 | `shader` | 89 | One flat picture filling the screen. A small program, the shader, picks the colour of every pixel. |
-| `3d` | 123 | A 3D scene with objects, a camera and often lights. Usually you can drag to look around. |
+| `3d` | 124 | A 3D scene with objects, a camera and often lights. Usually you can drag to look around. |
 
 A `2d` mode is reserved in `src/core/SketchRunner.js`, but no sketch uses it. Flat drawing happens in three
 other ways: `shader` mode; drawing onto a hidden 2D canvas that is then used as a picture ("canvas textures",
-12 sketches); and the 2D stage (`src/lib/stage2d.js`, 38 sketches), a full-screen 2D canvas with a soft glow,
+12 sketches); and the 2D stage (`src/lib/stage2d.js`, 40 sketches), a full-screen 2D canvas with a soft glow,
 used by most sketches added since 2026-11-20 (see [The 2D stage](stage-2d.md)).
 
 **Categories.** Each sketch names one category, and `src/core/taxonomy.js` sorts categories into seven groups
@@ -31,7 +31,7 @@ Physics 33, Astronomy 18, Biology 9, Chaos 8, Waves 7, Optics 6, Geometry 5, Gra
 Functional Analysis 4, Algebraic Art 3, Algorithms 3, Chemistry 3, Emergence 3, Fluid Flow 3, Knots 3, Machine
 Learning 3, Number Theory 3, Particles 3, Procedural Textures 3, Reaction-Diffusion 3, Shaders 3, Surfaces 3,
 Dynamical Systems 2, Logic 2, Probability 2, Society 2, Splines 2, and one each for 3D, 4D, Audio-Reactive,
-Audio-Reactive Fractal, Cellular Automata, Growth, Materials, Meshes, Non-Euclidean, Optimization, Ray Tracing,
+Audio-Reactive Fractal, Calculus, Cellular Automata, Growth, Materials, Meshes, Non-Euclidean, Optimization, Ray Tracing,
 Spectra, Synthesis, Vector Fields, Visualization, Voxels and Waveforms.
 
 ## Techniques used in more than one sketch
@@ -58,7 +58,7 @@ Spectra, Synthesis, Vector Fields, Visualization, Voxels and Waveforms.
 | Orbit camera you can drag (`controls: 'orbit'`) | 61 | [Drawing in 3D 5: how the camera moves](camera-and-controls.md) |
 | Textures: pictures a shader looks things up in | many | [Textures: pictures a shader can look things up in](textures.md) |
 | Drawing on a hidden 2D canvas (`CanvasTexture`) | 12 | *(planned: drawing in 2D)* |
-| The 2D stage: a glowing full-screen canvas (`src/lib/stage2d.js`) | 39 | [The 2D stage](stage-2d.md) |
+| The 2D stage: a glowing full-screen canvas (`src/lib/stage2d.js`) | 40 | [The 2D stage](stage-2d.md) |
 | Sound made in code (`sound: 'live'`, `src/lib/spaceSound.js`) | 5 (Sounds of Space, Black Hole Ripples, Dark Saturn, Lighthouses of the Galaxy, The First Chirp) | [Sketch sound](sketch-sound.md) |
 | Grids of numbers stored as a picture (`DataTexture`) | 15 | [Textures: pictures a shader can look things up in](textures.md) |
 | Finding neighbours with buckets (spatial hash) | 1 (Hawks and Boids) | [Spatial hashing: finding neighbours fast](spatial-hash.md) |
@@ -97,6 +97,10 @@ also lists the well-known code snippets the sketches reuse and who made them. Re
 - **Folding and crystals (added 2026-12-01, a subject-map bridge):** Miura-ori's crease pattern, rigid folding,
   Kawasaki's and Maekawa's theorems, auxetic shrinking (area = cos θ), and the rock-salt lattice with its 48
   symmetries and 9 mirror planes.
+- **Calculus (added 2026-12-01):** the derivative as a rate of change: average speed over a shrinking gap
+  closing in on 9.8 m/s for a dropped ball, zooming a curve into its tangent, the slope drawn as its own graph
+  (sin → cos), a car's speedometer against its average (22.5 against 15 m/s), logistic growth fastest at half
+  full, and the corner of |x| where no derivative exists.
 - **Counting (added 2026-12-01):** Pascal's triangle and binomial coefficients: routes on a grid, row sums 2ⁿ,
   Fibonacci along the shallow diagonals, prime rows, and remainders drawing Sierpiński's triangle.
 - **Logic, algebra and numbers (added 2026-11-30):** Cantor's diagonal argument and the sizes of infinity,
@@ -410,6 +414,7 @@ day. "Walkthrough" links to the plain-English page where one exists.
 | 2026-12-01 | `pascalTriangle.js` | Pascal's Triangle | 3d | Number Theory | [walkthrough](sketches/pascalTriangle.md) |
 | 2026-12-01 | `foldingCrystal.js` | Folding a Crystal | 3d | Geometry | [walkthrough](sketches/foldingCrystal.md) |
 | 2026-12-01 | `pathTracingFlatland.js` | Path Tracing in Flatland | 3d | Ray Tracing | [walkthrough](sketches/pathTracingFlatland.md) |
+| 2026-12-01 | `derivativeSlope.js` | Derivatives: Slope at a Moment | 3d | Calculus | [walkthrough](sketches/derivativeSlope.md) |
 | 2026-11-30 | `oceanWaves.js` | Ocean Waves, Side On | 3d | Waves | [walkthrough](sketches/oceanWaves.md) |
 | 2026-11-30 | `schellingSegregation.js` | Schelling's Neighbourhood | 3d | Emergence | [walkthrough](sketches/schellingSegregation.md) |
 | 2026-11-30 | `kMeans.js` | k-Means, Step by Step | 3d | Machine Learning | [walkthrough](sketches/kMeans.md) |

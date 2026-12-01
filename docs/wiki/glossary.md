@@ -179,6 +179,7 @@ don't exist yet; until then the link goes to the closest page that does.
   dispose](frame-loop.md)
 - **density**: how much mass is packed into each unit of volume (water: 1,000 kg per cubic metre). → [Roche
   Limit Shredder: in plain English](sketches/rocheShredder.md)
+- **derivative**: how fast something is changing at one instant; the slope of the tangent line to its graph. Written f′(x) or df/dx. → [Derivatives: how fast something changes right now](derivative.md)
 - **destructuring**: taking several named values out of an object in one line, `const { a, b } = …`. →
   [Reading JavaScript 4: lists (arrays) and labelled boxes (objects)](js-arrays-and-objects.md)
 - **diffusion**: spreading out from where there is more to where there is less, like ink in water. →
@@ -429,6 +430,7 @@ don't exist yet; until then the link goes to the closest page that does.
 - **lesion**: damage to part of a brain. → [Fly Connectome: in plain English](sketches/flyConnectome.md)
 - **light**: makes solid objects look solid; directional (Sun), ambient (glow), point (bulb), spot (torch),
   hemisphere (sky and ground). → [Drawing in 3D 4: lights](lights.md)
+- **limit**: the number that a list of answers settles on as something shrinks towards nothing; the derivative is the limit of average rates as the gap shrinks. → [Derivatives: how fast something changes right now](derivative.md)
 - **lines (fat lines)**: lines with a fixed width in pixels, from `src/lib/fatLines.js`. → [Drawing in 3D 3:
   lines and points](lines-and-points.md)
 - **local minimum**: a spot that is lower than everywhere nearby, but not the lowest overall; step-by-step
@@ -442,6 +444,7 @@ don't exist yet; until then the link goes to the closest page that does.
   Abyssal Bloom: in plain English](sketches/chatgpt-quantum.md)
 - **logic gate**: a tiny circuit that takes bits in and gives a bit out by a fixed rule, such as AND, OR or NOT.
   → [Boolean logic: thinking in 1s and 0s](boolean-logic.md)
+- **logistic growth**: growth that is fast while there is plenty of room and slows to a stop as the room runs out, tracing an S-shaped curve; it is fastest when half full. → [Derivatives: how fast something changes right now](derivative.md)
 - **logistic map**: the simplest rule for a population that grows but crowds itself. → [Bifurcation Diagram:
   in plain English](sketches/bifurcationDiagram.md)
 - **loop (`for`)**: repeat a block of code a set number of times. → [Reading JavaScript 3: decisions (`if`)
@@ -488,6 +491,7 @@ don't exist yet; until then the link goes to the closest page that does.
 - **matt surface**: a surface that scatters light in every direction, like chalk or paper (as opposed to a mirror, which sends it one way); also called diffuse. → [Path tracing: light that bounces](path-tracing.md)
 - **Monte Carlo method**: finding an answer by averaging many random tries; the typical error shrinks like 1 ÷ √N, so four times the tries halves it. → [Monte Carlo: finding answers by averaging random tries](monte-carlo.md)
 - **Monte Carlo sample**: one random try in a Monte Carlo method (in path tracing, one random path of light); the average of many samples is the estimate. → [Monte Carlo: finding answers by averaging random tries](monte-carlo.md)
+- **model**: a made-up but realistic recipe (a formula) for how something behaves, used to explore it; not a measurement. → [Derivatives: Slope at a Moment: in plain English](sketches/derivativeSlope.md)
 - **motion**: the sketch's "time in, numbers out" recipe that drives the animation and the equation. → [Motion
   and the live equation](motion-and-latex.md)
 - **Möbius transformation**: a map of the complex plane of the form f(z) = (az + b)/(cz + d); it turns circles
@@ -603,6 +607,7 @@ don't exist yet; until then the link goes to the closest page that does.
   and seeds that make them repeatable](randomness.md)
 - **random walk**: moving by random steps, like a stumbling drunk. → [Diffusion-Limited Aggregation: in plain
   English](sketches/diffusionLimitedAggregation.md)
+- **rate of change**: how fast something is changing: the change divided by the time it took. The average over a stretch, or the instant rate (the derivative) at one moment. → [Derivatives: how fast something changes right now](derivative.md)
 - **ray tracing**: working out a picture by following individual rays of light step by step through a scene. →
   [Mirage: in plain English](sketches/mirage.md). Path tracing is a kind of ray tracing. → [Path tracing: light that bounces](path-tracing.md)
 - **reaction–diffusion**: chemicals that react where they are and spread to their neighbours, making waves and
@@ -672,6 +677,7 @@ don't exist yet; until then the link goes to the closest page that does.
 - **schlieren**: a way of photographing invisible changes in air (heat, shock waves) by catching the tiny
   bending of light on a knife edge. → [Schlieren: Seeing Hot Air: in plain
   English](sketches/schlierenPlume.md)
+- **secant**: a straight line joining two points of a curve; its slope is the average rate of change between them. → [Derivatives: how fast something changes right now](derivative.md)
 - **second law of thermodynamics**: left alone, the total entropy of a system never decreases: heat flows from
   hot to cold, not back. → [Maxwell's Demon: in plain English](sketches/maxwellsDemon.md)
 - **seed**: a starting number that makes "random" results come out the same every time. → [Random numbers, and
@@ -704,6 +710,7 @@ don't exist yet; until then the link goes to the closest page that does.
 - **slime mould**: a single-celled creature that crawls as a network of tubes; Physarum polycephalum can link
   food sources with efficient networks. → [Slime Mould Rail Planner: in plain
   English](sketches/physarumRail.md)
+- **slope**: how steep a line is: how far it rises for each step along, "rise over run". On a distance-against-time graph it is a speed. → [Derivatives: how fast something changes right now](derivative.md)
 - **small world**: a network where friend groups are tight but any two members are linked by a short chain; a
   few random shortcuts are enough to make one. → [Six Degrees of Poop: in plain
   English](sketches/smallWorld.md)
@@ -754,6 +761,7 @@ don't exist yet; until then the link goes to the closest page that does.
 - **synthesiser**: a machine (here, code) that makes musical tones electronically. → [Generative Synth: in
   plain English](sketches/generativeSynth.md)
 - **tags**: keywords the gallery search looks through. → [The sketch format: every field](sketch-format.md)
+- **tangent**: the straight line that touches a curve at one point and has the same slope as the curve has there; its slope is the derivative. → [Derivatives: how fast something changes right now](derivative.md)
 - **technosignature**: any sign of technology we could detect from far away: a signal, a shadow, waste heat, odd chemistry. → [Technosignatures and the Kardashev scale](technosignatures.md)
 - **temperature**: for a gas, a measure of the average energy of motion of its molecules. → [Maxwell's Demon:
   in plain English](sketches/maxwellsDemon.md)
