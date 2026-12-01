@@ -18,7 +18,7 @@ There are two **modes**, which decide how a sketch draws:
 | Mode | How many | What it means |
 |---|---|---|
 | `shader` | 89 | One flat picture filling the screen. A small program, the shader, picks the colour of every pixel. |
-| `3d` | 122 | A 3D scene with objects, a camera and often lights. Usually you can drag to look around. |
+| `3d` | 123 | A 3D scene with objects, a camera and often lights. Usually you can drag to look around. |
 
 A `2d` mode is reserved in `src/core/SketchRunner.js`, but no sketch uses it. Flat drawing happens in three
 other ways: `shader` mode; drawing onto a hidden 2D canvas that is then used as a picture ("canvas textures",
@@ -52,12 +52,13 @@ Spectra, Synthesis, Vector Fields, Visualization, Voxels and Waveforms.
 | Clouds of points (`THREE.Points`) | 20 | [Drawing in 3D 3: lines and points](lines-and-points.md) |
 | Many copies of one shape (`InstancedMesh`) | 13 | [Drawing in 3D 6: many copies of one shape (instancing)](instancing.md) |
 | Lights | 13 | [Drawing in 3D 4: lights](lights.md) |
+| Path tracing: random bounces averaged to find the light (flat room, CPU) | 1 (Path Tracing in Flatland) | [Path tracing: light that bounces](path-tracing.md), [Monte Carlo](monte-carlo.md) |
 | A star drawn from physics (blackbody colour, limb darkening, granulation) | 1 (SIGNAL / ORIGIN) | [Blackbody colour](blackbody-colour.md), [Limb darkening](limb-darkening.md) |
 | Dips worked out from shadows on a limb-darkened disc | 1 (SIGNAL / ORIGIN) | [Transits and light curves](transits-and-light-curves.md) |
 | Orbit camera you can drag (`controls: 'orbit'`) | 61 | [Drawing in 3D 5: how the camera moves](camera-and-controls.md) |
 | Textures: pictures a shader looks things up in | many | [Textures: pictures a shader can look things up in](textures.md) |
 | Drawing on a hidden 2D canvas (`CanvasTexture`) | 12 | *(planned: drawing in 2D)* |
-| The 2D stage: a glowing full-screen canvas (`src/lib/stage2d.js`) | 38 | [The 2D stage](stage-2d.md) |
+| The 2D stage: a glowing full-screen canvas (`src/lib/stage2d.js`) | 39 | [The 2D stage](stage-2d.md) |
 | Sound made in code (`sound: 'live'`, `src/lib/spaceSound.js`) | 5 (Sounds of Space, Black Hole Ripples, Dark Saturn, Lighthouses of the Galaxy, The First Chirp) | [Sketch sound](sketch-sound.md) |
 | Grids of numbers stored as a picture (`DataTexture`) | 15 | [Textures: pictures a shader can look things up in](textures.md) |
 | Finding neighbours with buckets (spatial hash) | 1 (Hawks and Boids) | [Spatial hashing: finding neighbours fast](spatial-hash.md) |
@@ -90,6 +91,9 @@ The full catalogue, idea by idea with the subject each belongs to and where it i
 [Where the ideas come from](_sources.md) by `node tools/sources.mjs` (from `tools/sources/concepts.mjs`); it
 also lists the well-known code snippets the sketches reuse and who made them. Re-run it after adding sketches.
 
+- **Path tracing and Monte Carlo (added 2026-12-01):** global illumination in a flat room: random bounces of light, direct
+  against indirect light, colour bleeding, Russian roulette, the rendering equation, and the 1/√N shrinking of
+  noise (σ = 1.44 against a mean of 0.46 for the shadow pixel).
 - **Folding and crystals (added 2026-12-01, a subject-map bridge):** Miura-ori's crease pattern, rigid folding,
   Kawasaki's and Maekawa's theorems, auxetic shrinking (area = cos θ), and the rock-salt lattice with its 48
   symmetries and 9 mirror planes.
@@ -405,6 +409,7 @@ day. "Walkthrough" links to the plain-English page where one exists.
 | 2026-11-30 | `fordCircles.js` | Ford Circles | 3d | Number Theory | [walkthrough](sketches/fordCircles.md) |
 | 2026-12-01 | `pascalTriangle.js` | Pascal's Triangle | 3d | Number Theory | [walkthrough](sketches/pascalTriangle.md) |
 | 2026-12-01 | `foldingCrystal.js` | Folding a Crystal | 3d | Geometry | [walkthrough](sketches/foldingCrystal.md) |
+| 2026-12-01 | `pathTracingFlatland.js` | Path Tracing in Flatland | 3d | Ray Tracing | [walkthrough](sketches/pathTracingFlatland.md) |
 | 2026-11-30 | `oceanWaves.js` | Ocean Waves, Side On | 3d | Waves | [walkthrough](sketches/oceanWaves.md) |
 | 2026-11-30 | `schellingSegregation.js` | Schelling's Neighbourhood | 3d | Emergence | [walkthrough](sketches/schellingSegregation.md) |
 | 2026-11-30 | `kMeans.js` | k-Means, Step by Step | 3d | Machine Learning | [walkthrough](sketches/kMeans.md) |

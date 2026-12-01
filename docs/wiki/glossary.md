@@ -24,7 +24,7 @@ don't exist yet; until then the link goes to the closest page that does.
 - **aggregation**: things clumping together and sticking. → [Diffusion-Limited Aggregation: in plain
   English](sketches/diffusionLimitedAggregation.md)
 - **albedo**: the share of sunlight a surface or planet reflects straight back; fresh snow about 0.8, ocean
-  about 0.06, Earth as a whole about 0.3. → [Climate: the energy balance](climate-energy-balance.md)
+  about 0.06, Earth as a whole about 0.3. → [Climate: the energy balance](climate-energy-balance.md). In a path tracer, how much of each colour of light a wall sends on at each bounce (white walls 0.75). → [Path tracing: light that bounces](path-tracing.md)
 - **aliasing**: something fast, recorded in snapshots too far apart, showing up disguised as something slower or
   backwards. → [Sampling and aliasing: what snapshots miss](sampling-and-aliasing.md)
 - **alpha**: a colour's fourth number, how solid it is: 1 solid, 0 invisible. → [Colour 1: RGB, three
@@ -152,6 +152,7 @@ don't exist yet; until then the link goes to the closest page that does.
   355/113 are convergents of π. → [Fractions and best approximations](rational-numbers.md)
 - **Coriolis effect**: in a turning frame (like the spinning Earth), the apparent sideways push on anything
   moving. → [Lagrange Point Parking: in plain English](sketches/lagrangeParking.md)
+- **Cornell box**: a test room (a red wall, a green wall, white elsewhere, a lamp and a box) first built at Cornell University in 1984 to check how well a program imitates real light bouncing. → [Path tracing: light that bounces](path-tracing.md)
 - **cosine palette**: the one-line rainbow recipe: red, green and blue each rise and fall, out of step. →
   [Colour 3: the cosine palette (the rainbow trick)](cosine-palette.md)
 - **cosmic microwave background**: the faint glow left over from the Big Bang, filling the whole sky; moving
@@ -184,6 +185,7 @@ don't exist yet; until then the link goes to the closest page that does.
   [Belousov–Zhabotinsky: in plain English](sketches/belousovZhabotinsky.md)
 - **Dijkstra's algorithm**: a shortest-route search that always explores the nearest unexplored place next,
   spreading out in rings. → [Pathfinding Race: in plain English](sketches/pathfindingRace.md)
+- **direct light**: light that reaches a surface straight from a lamp, without bouncing off anything first. Lamps alone give black shadows. → [Path tracing: light that bounces](path-tracing.md)
 - **dispersion**: waves of different wavelengths travelling at different speeds. For light in glass it bends
   colours by different amounts, making a prism's rainbow (→ [Prism Dispersion: in plain
   English](sketches/prismDispersion.md)); on deep water, longer waves travel faster (→ [Ocean waves: why the
@@ -285,6 +287,7 @@ don't exist yet; until then the link goes to the closest page that does.
   of gas at tens of millions of degrees. → [Sounds of Space: in plain English](sketches/soundsOfSpace.md)
 - **Gaussian curvature**: how strongly a surface curves at a spot, in a way bending without stretching can't
   change. → [Helicoid ↔ Catenoid: in plain English](sketches/helicoidCatenoid.md)
+- **gamma**: the curve that converts the light a program works out into the numbers a screen is sent, because screens do not show brightness evenly; in code, raising to the power 1 ÷ 2.2. → [Path tracing: light that bounces](path-tracing.md)
 - **gene**: in a genetic algorithm, one number of a candidate's recipe (a size, a timing, a grip) that its
   children inherit, slightly changed. → [Silly Walks, Evolved: in plain
   English](sketches/sillyWalksEvolved.md)
@@ -303,6 +306,7 @@ don't exist yet; until then the link goes to the closest page that does.
   depth (Gerstner, 1802). → [Ocean waves: why the water goes round](ocean-waves.md)
 - **glider**: a five-square pattern in the Game of Life that crawls diagonally forever. → [Conway's Game of
   Life: in plain English](sketches/gameOfLife.md)
+- **global illumination**: lighting that counts light that has bounced off other surfaces, not only light straight from lamps; it gives shadows that are not black and colour that spills from one wall to another. → [Path tracing: light that bounces](path-tracing.md)
 - **glow**: blurring the brightest parts of the picture and adding them back, so bright things shine. → [Glow:
   making bright things shine](glow.md)
 - **GLSL**: the language shaders are written in. → [GLSL basics: reading a shader](glsl-basics.md)
@@ -359,6 +363,7 @@ don't exist yet; until then the link goes to the closest page that does.
 - **infinity (point at)**: in the complex plane drawn on a sphere, the single extra point where everything far
   away meets; it is the top of the sphere. → [Stereographic Projection: in plain
   English](sketches/stereographicMobius.md)
+- **indirect light**: light that reaches a surface after bouncing off other surfaces; it is why a shadow is not pitch black. → [Path tracing: light that bounces](path-tracing.md)
 - **information cascade**: people copying what those around them do instead of checking for themselves, so one
   belief sweeps a crowd. → [Hawks and Boids: in plain English](sketches/hawksAndBoids.md)
 - **infrared**: light with wavelengths too long for our eyes, which warm things give off; a 300 K object glows brightest at about 10 micrometres. → [Dyson spheres, statites and stellar engines](dyson-spheres.md)
@@ -387,7 +392,7 @@ don't exist yet; until then the link goes to the closest page that does.
 - **kaleidoscope fold**: cutting the picture into wedges and folding them all onto one. → [Radian628 — Abyssal
   Bloom: in plain English](sketches/chatgpt-quantum.md)
 - **kelvin**: the temperature scale that starts at absolute zero: 0 K = −273.15 °C, and 293 K is 20 °C. →
-  [Mirage: in plain English](sketches/mirage.md)
+  [Mirage: in plain English](sketches/mirage.md). Path tracing is a kind of ray tracing. → [Path tracing: light that bounces](path-tracing.md)
 - **Kepler's laws**: three rules for orbits found by Johannes Kepler (1609, 1619): orbits are ellipses; equal
   areas are swept in equal times; the time per orbit squared equals the size cubed (T² = a³, in years and AU).
   → [Kepler's Pizza: in plain English](sketches/keplersPizza.md)
@@ -480,6 +485,9 @@ don't exist yet; until then the link goes to the closest page that does.
 - **Möbius strip**: a strip with a half-twist taped into a loop: it has only one side. → [Klein Bottle: in
   plain English](sketches/kleinBottle.md)
 - **mode**: `'shader'` (one flat picture) or `'3d'` (a scene). → [What a sketch is](what-is-a-sketch.md)
+- **matt surface**: a surface that scatters light in every direction, like chalk or paper (as opposed to a mirror, which sends it one way); also called diffuse. → [Path tracing: light that bounces](path-tracing.md)
+- **Monte Carlo method**: finding an answer by averaging many random tries; the typical error shrinks like 1 ÷ √N, so four times the tries halves it. → [Monte Carlo: finding answers by averaging random tries](monte-carlo.md)
+- **Monte Carlo sample**: one random try in a Monte Carlo method (in path tracing, one random path of light); the average of many samples is the estimate. → [Monte Carlo: finding answers by averaging random tries](monte-carlo.md)
 - **motion**: the sketch's "time in, numbers out" recipe that drives the animation and the equation. → [Motion
   and the live equation](motion-and-latex.md)
 - **Möbius transformation**: a map of the complex plane of the form f(z) = (az + b)/(cz + d); it turns circles
@@ -530,6 +538,7 @@ don't exist yet; until then the link goes to the closest page that does.
 - **Pascal's triangle**: a triangle of numbers with 1s down the edges, where each other number is the sum of the two above it; row n holds the binomial coefficients n choose 0, 1, 2, …. → [Pascal's Triangle: in plain English](sketches/pascalTriangle.md)
 - **peculiar motion**: a galaxy's own motion, left over once the expansion of the universe is taken out;
   usually a few hundred km/s. → [Galaxy motions and the shapes they leave](galaxy-motions.md)
+- **path tracing**: finding how bright each spot is by following rays backwards from the camera, bouncing them in random directions, and averaging the light they find; a kind of ray tracing that gets bounced light for free. → [Path tracing: light that bounces](path-tracing.md)
 - **pentatonic scale**: a five-note scale (C D E G A) in which no notes clash, like the piano's black keys. →
   [Generative Synth: in plain English](sketches/generativeSynth.md)
 - **perihelion**: an orbit's closest point to the Sun (or star). → [Kepler's Pizza: in plain
@@ -585,6 +594,7 @@ don't exist yet; until then the link goes to the closest page that does.
   shape (instancing)](instancing.md)
 - **radial velocity**: a star's speed towards or away from us, seen as a tiny shift in its light's colour; a
   planet makes it wobble back and forth. → [Six Thousand Worlds: in plain English](sketches/exoplanets.md)
+- **radiance**: the amount of light coming from a spot toward your eye, which is the brightness you see; a path tracer's job is to find it for every pixel. → [Path tracing: light that bounces](path-tracing.md)
 - **radians**: a way of measuring angles; a full turn is about 6.28 (2π), a quarter turn about 1.57. → [Sine
   and cosine: the wave-makers](sine-and-cosine.md)
 - **radius valley**: the gap in exoplanet sizes near 1.6 Earth radii, between rocky cores and planets wrapped
@@ -594,7 +604,7 @@ don't exist yet; until then the link goes to the closest page that does.
 - **random walk**: moving by random steps, like a stumbling drunk. → [Diffusion-Limited Aggregation: in plain
   English](sketches/diffusionLimitedAggregation.md)
 - **ray tracing**: working out a picture by following individual rays of light step by step through a scene. →
-  [Mirage: in plain English](sketches/mirage.md)
+  [Mirage: in plain English](sketches/mirage.md). Path tracing is a kind of ray tracing. → [Path tracing: light that bounces](path-tracing.md)
 - **reaction–diffusion**: chemicals that react where they are and spread to their neighbours, making waves and
   spots. → [Belousov–Zhabotinsky: in plain English](sketches/belousovZhabotinsky.md)
 - **rebuild (slider)**: a slider that restarts the sketch with the new value when you let go. → [Params: the
@@ -617,6 +627,7 @@ don't exist yet; until then the link goes to the closest page that does.
 - **remainder**: what is left over after dividing as many whole times as you can: 17 ÷ 5 is 3, remainder 2. In code, `17 % 5`. → [Binomial coefficients and Pascal's triangle](binomial-coefficients.md)
 - **render target**: a hidden picture a shader can draw into instead of the screen. → [Simulating on the
   graphics chip: render targets and ping-pong](render-targets.md)
+- **rendering equation**: James Kajiya's 1986 statement of what every renderer solves: the light leaving a spot is the light it gives out plus all the light arriving, weighted by how head-on it arrives. → [Path tracing: light that bounces](path-tracing.md)
 - **reward**: the score a reinforcement learner receives after an action: positive for good, negative for bad. →
   [Reinforcement learning: learning from rewards](reinforcement-learning.md)
 - **Reynolds number**: tells you whether a swimmer lives in "honey world" (under 1) or "splashy world"
@@ -649,6 +660,7 @@ don't exist yet; until then the link goes to the closest page that does.
   Limit Shredder: in plain English](sketches/rocheShredder.md)
 - **saddle**: a surface curving up one way and down the other, like a pringle. → [Enneper Surface: in plain
   English](sketches/enneperSurface.md)
+- **Russian roulette**: stopping a faint path at random (and brightening the survivors to make up) so that no path goes on for ever, without changing the average. → [Path tracing: light that bounces](path-tracing.md)
 - **sample (sound)**: one number in a digital sound: the wave's height at one instant; 22,050 or more of them
   make a second. → [Sounds of Space: in plain English](sketches/soundsOfSpace.md)
 - **sampling rate**: how many snapshots or measurements are taken each second: frames for video, samples for
@@ -715,6 +727,7 @@ don't exist yet; until then the link goes to the closest page that does.
   English](sketches/audioReactiveMesh.md)
 - **speed of sound**: how fast a pressure wave crosses a material; faster in hotter gas (about 343 m/s in room
   air, over 1,000 km/s in a cluster's gas). → [Sounds of Space: in plain English](sketches/soundsOfSpace.md)
+- **standard error**: how far the average of N random tries typically is from the true answer: the spread of one try divided by √N. → [Monte Carlo: finding answers by averaging random tries](monte-carlo.md)
 - **state**: the things `setup` built, handed back to `update` on every frame. → [The frame loop: setup,
   update, dispose](frame-loop.md)
 - **statite**: a sheet so light that a star's light pushes it outward exactly as hard as gravity pulls it in, so it hovers without orbiting (Robert Forward, 1989). → [Dyson spheres, statites and stellar engines](dyson-spheres.md)
