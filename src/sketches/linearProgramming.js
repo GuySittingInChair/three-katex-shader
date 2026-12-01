@@ -224,7 +224,8 @@ function words(g, st, head, lines) {
     let px = i === 0 ? 17 : 15;
     g.font = st.font(px, weight || '');
     const wide = g.measureText(text).width;
-    if (wide > head.w) { px *= head.w / wide; g.font = st.font(px, weight || ''); }   // too long for the screen: shrink to fit
+    // too long for the screen: shrink to fit, with a margin (font sizes round up, and the equation box starts a few pixels inside the area)
+    if (wide > head.w * 0.94) { px *= (head.w * 0.94) / wide; g.font = st.font(px, weight || ''); }
     g.fillStyle = color;
     g.fillText(text, head.x, head.y + i * 24 * Math.max(0.75, Math.min(1.4, st.h / 800)));
   });
