@@ -34,14 +34,18 @@ don't exist yet; until then the link goes to the closest page that does.
 - **coefficient**: the number multiplied in front of a power in a polynomial: in 3x² − 5x + 2, the
   coefficients are 3, −5 and 2. → [Taylor series: a curve as a sum of powers](taylor-series.md)
 - **consistent**: a system of equations that has at least one solution (one, or infinitely many). → [Linear systems: equations that must all be true at once](linear-systems.md)
+- **constraint**: one of the limits in a linear program, such as "oven hours used must be at most 24"; each is an inequality. → [Linear programming: the best choice under straight-line limits](linear-programming.md)
 - **convergence**: a list of answers closing in on one number as it goes on; a series converges where its
   partial sums do, and diverges where they do not. → [Taylor series: a curve as a sum of
   powers](taylor-series.md)
 - **degree (of a polynomial)**: the biggest power in a polynomial: x + x²/2 has degree 2. → [Taylor series: a
   curve as a sum of powers](taylor-series.md)
 - **dependent**: a consistent system with infinitely many solutions, because at least one equation says nothing the others do not. → [Linear systems: equations that must all be true at once](linear-systems.md)
+- **feasible region**: the set of all plans that obey every limit; in a linear program it is a flat shape with straight edges and corners. → [Linear programming: the best choice under straight-line limits](linear-programming.md)
 - **Gaussian elimination**: solving a linear system by row operations that make zeros, left to right, until the last row has one unknown. → [Linear systems: equations that must all be true at once](linear-systems.md)
 - **inconsistent**: a system of equations with no solution; elimination ends in a false row such as 0 = −3. → [Linear systems: equations that must all be true at once](linear-systems.md)
+- **inequality**: a rule that one side must be at most (≤) or at least (≥) the other, such as 6x + 4y ≤ 24; its picture is one side of a line. → [Linear programming: the best choice under straight-line limits](linear-programming.md)
+- **infeasible**: a linear program whose limits contradict each other, so no plan obeys them all and the feasible region is empty. → [Linear programming: the best choice under straight-line limits](linear-programming.md)
 - **Lagrange bound**: a guaranteed ceiling on how wrong a Taylor polynomial can be: the next term, taken at
   full size. → [Taylor series: a curve as a sum of powers](taylor-series.md)
 - **ångström** (Å): a ten-billionth of a metre, the usual unit for distances between atoms; table salt's repeating cube is 5.64 Å across. → [Lattices and mirrors: crystals and folded paper](lattices-and-mirrors.md)
@@ -447,6 +451,7 @@ don't exist yet; until then the link goes to the closest page that does.
   hemisphere (sky and ground). → [Drawing in 3D 4: lights](lights.md)
 - **limit**: the number that a list of answers settles on as something shrinks towards nothing; the derivative is the limit of average rates as the gap shrinks. → [Derivatives: how fast something changes right now](derivative.md)
 - **linear equation**: an equation whose unknowns each appear alone, times a plain number, and added, such as x + 2y = 5; with two unknowns its picture is a straight line. → [Linear systems: equations that must all be true at once](linear-systems.md)
+- **linear programming**: choosing the plan that makes a straight-line quantity, such as profit, as large (or small) as possible among all plans that obey straight-line limits. → [Linear programming: the best choice under straight-line limits](linear-programming.md)
 - **linear system**: several linear equations that must all be true at once; a solution is a point on every line. → [Linear systems: equations that must all be true at once](linear-systems.md)
 - **lines (fat lines)**: lines with a fixed width in pixels, from `src/lib/fatLines.js`. → [Drawing in 3D 3:
   lines and points](lines-and-points.md)
@@ -538,6 +543,7 @@ don't exist yet; until then the link goes to the closest page that does.
   → [Sampling and aliasing: what snapshots miss](sampling-and-aliasing.md)
 - **object**: a set of labelled values, written `{ }`. → [Reading JavaScript 4: lists (arrays) and labelled
   boxes (objects)](js-arrays-and-objects.md)
+- **objective**: the quantity a linear program tries to make as large (or as small) as possible, such as profit 5x + 4y. → [Linear programming: the best choice under straight-line limits](linear-programming.md)
 - **octave**: one layer of fbm noise, twice the detail of the last (as an octave doubles a note's pitch). →
   [Noise: randomness that looks natural](noise.md)
 - **Ollama**: a program that runs AI models on your own computer, with no internet and no account. → [Getting
@@ -719,6 +725,7 @@ don't exist yet; until then the link goes to the closest page that does.
   dispose](frame-loop.md)
 - **shader**: a small program on the graphics chip that answers "where does this corner go?" or "what colour
   is this pixel?". → [Shaders: two questions](shaders.md)
+- **shadow price**: what one more unit of a limit would add to the best result, such as 0.75 profit per extra oven hour; it holds only for small changes. → [Linear programming: the best choice under straight-line limits](linear-programming.md)
 - **shell galaxy**: a big round galaxy with thin arcs of stars round it: the remains of a small galaxy that
   fell straight in and was torn apart. → [Galaxy motions and the shapes they leave](galaxy-motions.md)
 - **Shkadov thruster**: a stellar engine: a huge mirror on one side of a star bounces its light back, so the star (and the mirror) drift slowly the other way. → [Dyson spheres, statites and stellar engines](dyson-spheres.md)
@@ -730,11 +737,13 @@ don't exist yet; until then the link goes to the closest page that does.
 - **Sierpiński triangle**: a triangle with a triangular hole in the middle and the same pattern in each of the three corners, at every size (Wacław Sierpiński, 1915); the odd numbers of Pascal's triangle draw it. → [Pascal's Triangle: in plain English](sketches/pascalTriangle.md)
 - **sigmoid**: an S-shaped switch that goes smoothly from 0 to 1 around a chosen point. → [The Empty Throne: in
   plain English](sketches/emptyThrone.md)
+- **simplex method**: a way to solve a linear program by walking from corner to corner of the feasible region, always to a neighbour that earns more, until none does. → [Linear programming: the best choice under straight-line limits](linear-programming.md)
 - **sine (`sin`)**: a calculation that turns a steadily growing number into a smooth wave between −1 and +1;
   cosine (`cos`) is the same wave a quarter-turn ahead. → [Sine and cosine: the
   wave-makers](sine-and-cosine.md)
 - **simulation step**: moving a simulation forward by one small slice of time. → [Boids Flock: in plain
   English](sketches/boidsFlock.md) (simulation page *(planned)*)
+- **slack**: a number that says how much of a limit is still unused (oven hours left); adding it turns a ≤ into an equation. → [Linear programming: the best choice under straight-line limits](linear-programming.md)
 - **slime mould**: a single-celled creature that crawls as a network of tubes; Physarum polycephalum can link
   food sources with efficient networks. → [Slime Mould Rail Planner: in plain
   English](sketches/physarumRail.md)
@@ -842,6 +851,7 @@ don't exist yet; until then the link goes to the closest page that does.
   → [L-System Botanical Garden: in plain English](sketches/lSystemGarden.md)
 - **typed array (`Float32Array`)**: a long list holding only numbers, packed for speed. → [Reading JavaScript
   4: lists (arrays) and labelled boxes (objects)](js-arrays-and-objects.md)
+- **unbounded**: a linear program in which the best result can be made as large as you like, because the region has no far end; usually a limit has been left out. → [Linear programming: the best choice under straight-line limits](linear-programming.md)
 - **uncountable**: too many to be put in a numbered list, even an endless one; the numbers between 0 and 1 are
   uncountable. → [Infinity: why some are bigger than others](infinity.md)
 - **uniform**: a number handed from JavaScript to a shader, the same for every pixel. → [Uniforms: knobs

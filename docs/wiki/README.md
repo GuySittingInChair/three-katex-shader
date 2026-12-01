@@ -15,7 +15,7 @@ project's code and explains them one at a time.
 - A **walkthrough** is a wiki page that tours one sketch: what you see, the idea behind it, and its most
   important lines of code.
 - The buttons along the bottom of a sketch open **panels**. **Explain** shows that sketch's walkthrough, if it
-  has one yet (89 sketches do), and the expert notes. **Code** shows the sketch's code; in its **Read** view,
+  has one yet (90 sketches do), and the expert notes. **Code** shows the sketch's code; in its **Read** view,
   underlined words are links to these pages, and lines a wiki page explains are marked with a link back to
   that explanation. **Params** holds the sliders.
 - **Claude** is the AI that writes and maintains this project and this wiki.
@@ -74,7 +74,7 @@ There's also an expert guide, `docs/guide.md`, written for programmers. It shows
 
 ## 4. Drawing in 2D
 
-- [The 2D stage: drawing flat pictures with a glow](stage-2d.md) (42 sketches)
+- [The 2D stage: drawing flat pictures with a glow](stage-2d.md) (43 sketches)
 - *(planned)* Flat `shader` pictures and their coordinates; drawing on a hidden canvas (`CanvasTexture`, 12
   sketches).
 
@@ -127,6 +127,7 @@ equation](motion-and-latex.md).
 - [Derivatives: how fast something changes right now](derivative.md)
 - [Taylor series: a curve as a sum of powers](taylor-series.md)
 - [Linear systems: equations that must all be true at once](linear-systems.md)
+- [Linear programming: the best choice under straight-line limits](linear-programming.md)
 - *(planned)* Blending and clamping, angles and radians, complex numbers, loops that refine a guess
 (Newton's method), vectors, escape-time fractals.
 
@@ -256,6 +257,7 @@ sketches, with which ones are done, is at the end of [Survey of the project](_su
 | [Derivatives: Slope at a Moment](sketches/derivativeSlope.md) | A dropped ball's average speed closing in on its speed at one instant, a curve zoomed into a line, a car's speedometer against its average, and a corner with no slope |
 | [Taylor Series: Polynomials That Hug a Curve](sketches/taylorSeries.md) | Sine, cosine and eˣ rebuilt as polynomials one term at a time, a curve no polynomial can follow past x = 1, and how the error shrinks, or first grows, with more terms |
 | [Solving Linear Systems: Where the Lines Meet](sketches/linearSystems.md) | Two lines crossing and a row operation that turns one without moving the meeting point, parallel lines with no solution, one line twice, three unknowns solved on a table, and the parabola through three points |
+| [Linear Programming: The Best Corner](sketches/linearProgramming.md) | A bakery with limited oven, flour, market and cake tins: limits cutting out a six-cornered region, a profit line sliding to its last corner, the simplex method walking corner to corner, limits with no answer, and what one more oven hour is worth |
 | [The Wagon-Wheel Effect](sketches/wagonWheel.md) | A filmed wheel freezes and turns backwards: aliasing and the Nyquist limit |
 
 ## 16. [Glossary](glossary.md)

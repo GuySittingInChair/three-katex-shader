@@ -18,11 +18,11 @@ There are two **modes**, which decide how a sketch draws:
 | Mode | How many | What it means |
 |---|---|---|
 | `shader` | 89 | One flat picture filling the screen. A small program, the shader, picks the colour of every pixel. |
-| `3d` | 126 | A 3D scene with objects, a camera and often lights. Usually you can drag to look around. |
+| `3d` | 127 | A 3D scene with objects, a camera and often lights. Usually you can drag to look around. |
 
 A `2d` mode is reserved in `src/core/SketchRunner.js`, but no sketch uses it. Flat drawing happens in three
 other ways: `shader` mode; drawing onto a hidden 2D canvas that is then used as a picture ("canvas textures",
-12 sketches); and the 2D stage (`src/lib/stage2d.js`, 42 sketches), a full-screen 2D canvas with a soft glow,
+12 sketches); and the 2D stage (`src/lib/stage2d.js`, 43 sketches), a full-screen 2D canvas with a soft glow,
 used by most sketches added since 2026-11-20 (see [The 2D stage](stage-2d.md)).
 
 **Categories.** Each sketch names one category, and `src/core/taxonomy.js` sorts categories into seven groups
@@ -30,8 +30,8 @@ used by most sketches added since 2026-11-20 (see [The 2D stage](stage-2d.md)).
 Physics 33, Astronomy 18, Biology 9, Chaos 8, Waves 7, Optics 6, Geometry 5, Graphs & Networks 5, Topology 5,
 Functional Analysis 4, Algebraic Art 3, Algorithms 3, Chemistry 3, Emergence 3, Fluid Flow 3, Knots 3, Machine
 Learning 3, Number Theory 3, Particles 3, Procedural Textures 3, Reaction-Diffusion 3, Shaders 3, Surfaces 3,
-Calculus 2, Dynamical Systems 2, Logic 2, Probability 2, Society 2, Splines 2, and one each for 3D, 4D, Audio-Reactive,
-Audio-Reactive Fractal, Cellular Automata, Growth, Linear Algebra, Materials, Meshes, Non-Euclidean, Optimization, Ray Tracing,
+Calculus 2, Dynamical Systems 2, Logic 2, Optimization 2, Probability 2, Society 2, Splines 2, and one each for 3D, 4D, Audio-Reactive,
+Audio-Reactive Fractal, Cellular Automata, Growth, Linear Algebra, Materials, Meshes, Non-Euclidean, Ray Tracing,
 Spectra, Synthesis, Vector Fields, Visualization, Voxels and Waveforms.
 
 ## Techniques used in more than one sketch
@@ -58,11 +58,12 @@ Spectra, Synthesis, Vector Fields, Visualization, Voxels and Waveforms.
 | Orbit camera you can drag (`controls: 'orbit'`) | 61 | [Drawing in 3D 5: how the camera moves](camera-and-controls.md) |
 | Textures: pictures a shader looks things up in | many | [Textures: pictures a shader can look things up in](textures.md) |
 | Drawing on a hidden 2D canvas (`CanvasTexture`) | 12 | *(planned: drawing in 2D)* |
-| The 2D stage: a glowing full-screen canvas (`src/lib/stage2d.js`) | 42 | [The 2D stage](stage-2d.md) |
+| The 2D stage: a glowing full-screen canvas (`src/lib/stage2d.js`) | 43 | [The 2D stage](stage-2d.md) |
 | Sound made in code (`sound: 'live'`, `src/lib/spaceSound.js`) | 5 (Sounds of Space, Black Hole Ripples, Dark Saturn, Lighthouses of the Galaxy, The First Chirp) | [Sketch sound](sketch-sound.md) |
 | Grids of numbers stored as a picture (`DataTexture`) | 15 | [Textures: pictures a shader can look things up in](textures.md) |
 | Finding neighbours with buckets (spatial hash) | 1 (Hawks and Boids) | [Spatial hashing: finding neighbours fast](spatial-hash.md) |
 | Solving equations by row operations, with exact fractions (Gaussian elimination) | 1 (Solving Linear Systems) | [Linear systems: equations that must all be true at once](linear-systems.md) |
+| Linear programming: inequalities cut a region, the best choice is a corner, the simplex method walks corners on a table | 1 (Linear Programming) | [Linear programming: the best choice under straight-line limits](linear-programming.md) |
 | Simulating on the GPU by rendering back and forth (`WebGLRenderTarget`) | 5 | [Simulating on the graphics chip: render targets and ping-pong](render-targets.md) |
 | Ray marching distance fields (3D shapes drawn by a shader) | 14 | *(planned: shaders, part 2)* |
 | Escape-time fractals (repeat z → z² + c) | many of the 43 fractals | *(planned: math)* |
@@ -105,6 +106,9 @@ also lists the well-known code snippets the sketches reuse and who made them. Re
 - **Taylor series (added 2026-12-01):** smooth curves as polynomials built one derivative at a time: sin, cos and eˣ around 0,
   sin around 1, 1/(1 + x²) and its edge at |x| = 1 (radius of convergence), and the error against the number of terms
   (x = 6 gets worse for three steps before it improves; Lagrange's ceiling).
+- **Linear programming (added 2026-12-01):** a bakery with four straight-line limits: the feasible region cut one limit at a time (six corners, area 6), a profit line
+  sliding out to its last touching corner (3, 1.5), the simplex method walking (0, 0) → (4, 0) → (3, 1.5) on a table of exact fractions, infeasible and unbounded
+  cases, and the shadow price of an oven hour (0.75).
 - **Linear algebra (added 2026-12-01):** solving linear systems by Gaussian elimination: two lines and a row operation that never moves their
   meeting point, the same answer as arrows, parallel lines (no solution, `0 = −3`), one line twice (infinitely many, `0 = 0`), three unknowns
   with exact fractions and back-substitution, and the one parabola through three points.
@@ -422,6 +426,7 @@ day. "Walkthrough" links to the plain-English page where one exists.
 | 2026-12-01 | `foldingCrystal.js` | Folding a Crystal | 3d | Geometry | [walkthrough](sketches/foldingCrystal.md) |
 | 2026-12-01 | `pathTracingFlatland.js` | Path Tracing in Flatland | 3d | Ray Tracing | [walkthrough](sketches/pathTracingFlatland.md) |
 | 2026-12-01 | `derivativeSlope.js` | Derivatives: Slope at a Moment | 3d | Calculus | [walkthrough](sketches/derivativeSlope.md) |
+| 2026-12-01 | `linearProgramming.js` | Linear Programming: The Best Corner | 3d | Optimization | [walkthrough](sketches/linearProgramming.md) |
 | 2026-12-01 | `linearSystems.js` | Solving Linear Systems: Where the Lines Meet | 3d | Linear Algebra | [walkthrough](sketches/linearSystems.md) |
 | 2026-12-01 | `taylorSeries.js` | Taylor Series: Polynomials That Hug a Curve | 3d | Calculus | [walkthrough](sketches/taylorSeries.md) |
 | 2026-11-30 | `oceanWaves.js` | Ocean Waves, Side On | 3d | Waves | [walkthrough](sketches/oceanWaves.md) |
