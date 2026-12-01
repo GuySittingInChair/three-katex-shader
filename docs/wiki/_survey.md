@@ -18,11 +18,11 @@ There are two **modes**, which decide how a sketch draws:
 | Mode | How many | What it means |
 |---|---|---|
 | `shader` | 89 | One flat picture filling the screen. A small program, the shader, picks the colour of every pixel. |
-| `3d` | 124 | A 3D scene with objects, a camera and often lights. Usually you can drag to look around. |
+| `3d` | 125 | A 3D scene with objects, a camera and often lights. Usually you can drag to look around. |
 
 A `2d` mode is reserved in `src/core/SketchRunner.js`, but no sketch uses it. Flat drawing happens in three
 other ways: `shader` mode; drawing onto a hidden 2D canvas that is then used as a picture ("canvas textures",
-12 sketches); and the 2D stage (`src/lib/stage2d.js`, 40 sketches), a full-screen 2D canvas with a soft glow,
+12 sketches); and the 2D stage (`src/lib/stage2d.js`, 41 sketches), a full-screen 2D canvas with a soft glow,
 used by most sketches added since 2026-11-20 (see [The 2D stage](stage-2d.md)).
 
 **Categories.** Each sketch names one category, and `src/core/taxonomy.js` sorts categories into seven groups
@@ -58,7 +58,7 @@ Spectra, Synthesis, Vector Fields, Visualization, Voxels and Waveforms.
 | Orbit camera you can drag (`controls: 'orbit'`) | 61 | [Drawing in 3D 5: how the camera moves](camera-and-controls.md) |
 | Textures: pictures a shader looks things up in | many | [Textures: pictures a shader can look things up in](textures.md) |
 | Drawing on a hidden 2D canvas (`CanvasTexture`) | 12 | *(planned: drawing in 2D)* |
-| The 2D stage: a glowing full-screen canvas (`src/lib/stage2d.js`) | 40 | [The 2D stage](stage-2d.md) |
+| The 2D stage: a glowing full-screen canvas (`src/lib/stage2d.js`) | 41 | [The 2D stage](stage-2d.md) |
 | Sound made in code (`sound: 'live'`, `src/lib/spaceSound.js`) | 5 (Sounds of Space, Black Hole Ripples, Dark Saturn, Lighthouses of the Galaxy, The First Chirp) | [Sketch sound](sketch-sound.md) |
 | Grids of numbers stored as a picture (`DataTexture`) | 15 | [Textures: pictures a shader can look things up in](textures.md) |
 | Finding neighbours with buckets (spatial hash) | 1 (Hawks and Boids) | [Spatial hashing: finding neighbours fast](spatial-hash.md) |
@@ -101,6 +101,9 @@ also lists the well-known code snippets the sketches reuse and who made them. Re
   closing in on 9.8 m/s for a dropped ball, zooming a curve into its tangent, the slope drawn as its own graph
   (sin → cos), a car's speedometer against its average (22.5 against 15 m/s), logistic growth fastest at half
   full, and the corner of |x| where no derivative exists.
+- **Taylor series (added 2026-12-01):** smooth curves as polynomials built one derivative at a time: sin, cos and eˣ around 0,
+  sin around 1, 1/(1 + x²) and its edge at |x| = 1 (radius of convergence), and the error against the number of terms
+  (x = 6 gets worse for three steps before it improves; Lagrange's ceiling).
 - **Counting (added 2026-12-01):** Pascal's triangle and binomial coefficients: routes on a grid, row sums 2ⁿ,
   Fibonacci along the shallow diagonals, prime rows, and remainders drawing Sierpiński's triangle.
 - **Logic, algebra and numbers (added 2026-11-30):** Cantor's diagonal argument and the sizes of infinity,
@@ -415,6 +418,7 @@ day. "Walkthrough" links to the plain-English page where one exists.
 | 2026-12-01 | `foldingCrystal.js` | Folding a Crystal | 3d | Geometry | [walkthrough](sketches/foldingCrystal.md) |
 | 2026-12-01 | `pathTracingFlatland.js` | Path Tracing in Flatland | 3d | Ray Tracing | [walkthrough](sketches/pathTracingFlatland.md) |
 | 2026-12-01 | `derivativeSlope.js` | Derivatives: Slope at a Moment | 3d | Calculus | [walkthrough](sketches/derivativeSlope.md) |
+| 2026-12-01 | `taylorSeries.js` | Taylor Series: Polynomials That Hug a Curve | 3d | Calculus | [walkthrough](sketches/taylorSeries.md) |
 | 2026-11-30 | `oceanWaves.js` | Ocean Waves, Side On | 3d | Waves | [walkthrough](sketches/oceanWaves.md) |
 | 2026-11-30 | `schellingSegregation.js` | Schelling's Neighbourhood | 3d | Emergence | [walkthrough](sketches/schellingSegregation.md) |
 | 2026-11-30 | `kMeans.js` | k-Means, Step by Step | 3d | Machine Learning | [walkthrough](sketches/kMeans.md) |

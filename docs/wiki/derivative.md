@@ -258,6 +258,8 @@ g.beginPath(); g.moveTo(ax.X(xa), ax.Y(y0 + m * (xa - x0))); g.lineTo(ax.X(xb), 
 ## Related
 
 - [Derivatives: Slope at a Moment](sketches/derivativeSlope.md): the walkthrough for the sketch.
+- [Taylor series: a curve as a sum of powers](taylor-series.md): what you get by matching the slope, then the bend,
+  then the next derivative, and so on.
 - [Sine and cosine: the wave-makers](sine-and-cosine.md): the pair of curves where one is the slope of the other.
 - [Bifurcation Diagram](sketches/bifurcationDiagram.md): a step-by-step cousin of the population curve here (the
   logistic *map*), where growth is counted in jumps, not by a smooth rate.

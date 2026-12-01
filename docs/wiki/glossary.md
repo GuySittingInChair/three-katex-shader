@@ -29,6 +29,15 @@ don't exist yet; until then the link goes to the closest page that does.
   backwards. → [Sampling and aliasing: what snapshots miss](sampling-and-aliasing.md)
 - **alpha**: a colour's fourth number, how solid it is: 1 solid, 0 invisible. → [Colour 1: RGB, three
   numbers](rgb.md)
+- **coefficient**: the number multiplied in front of a power in a polynomial: in 3x² − 5x + 2, the
+  coefficients are 3, −5 and 2. → [Taylor series: a curve as a sum of powers](taylor-series.md)
+- **convergence**: a list of answers closing in on one number as it goes on; a series converges where its
+  partial sums do, and diverges where they do not. → [Taylor series: a curve as a sum of
+  powers](taylor-series.md)
+- **degree (of a polynomial)**: the biggest power in a polynomial: x + x²/2 has degree 2. → [Taylor series: a
+  curve as a sum of powers](taylor-series.md)
+- **Lagrange bound**: a guaranteed ceiling on how wrong a Taylor polynomial can be: the next term, taken at
+  full size. → [Taylor series: a curve as a sum of powers](taylor-series.md)
 - **ångström** (Å): a ten-billionth of a metre, the usual unit for distances between atoms; table salt's repeating cube is 5.64 Å across. → [Lattices and mirrors: crystals and folded paper](lattices-and-mirrors.md)
 - **arcsecond**: a 3,600th of a degree; a milliarcsecond (mas) is a thousandth of that. → [Parallax: measuring
   the distance to the stars](parallax-and-distance.md)
@@ -571,6 +580,11 @@ don't exist yet; until then the link goes to the closest page that does.
   points](lines-and-points.md)
 - **polarisation (flocking)**: how much a group moves as one: the length of the average of everyone's heading,
   1 when all go the same way. → [Hawks and Boids: in plain English](sketches/hawksAndBoids.md)
+- **polynomial**: a sum of whole-number powers of x, each with a number in front, such as 1 + x + x²/2; the
+  only curves you can draw with nothing but multiplying and adding. → [Taylor series: a curve as a sum of
+  powers](taylor-series.md)
+- **power (of a number)**: a number multiplied by itself some number of times: x² is x × x, x³ is x × x × x. →
+  [Taylor series: a curve as a sum of powers](taylor-series.md)
 - **prime number**: a whole number greater than 1 that can only be divided exactly by 1 and itself: 2, 3, 5,
   7, 11, …. → [Riemann Zeta Zero Hunter: in plain English](sketches/zetaZeroHunter.md)
 - **Prisoner's Dilemma**: a two-player game where cheating always pays more for you, yet two cheats do worse
@@ -601,6 +615,8 @@ don't exist yet; until then the link goes to the closest page that does.
 - **radiance**: the amount of light coming from a spot toward your eye, which is the brightness you see; a path tracer's job is to find it for every pixel. → [Path tracing: light that bounces](path-tracing.md)
 - **radians**: a way of measuring angles; a full turn is about 6.28 (2π), a quarter turn about 1.57. → [Sine
   and cosine: the wave-makers](sine-and-cosine.md)
+- **radius of convergence**: how far from its centre a Taylor series keeps working; infinite for sin, cos and
+  eˣ, exactly 1 for 1/(1 + x²). → [Taylor series: a curve as a sum of powers](taylor-series.md)
 - **radius valley**: the gap in exoplanet sizes near 1.6 Earth radii, between rocky cores and planets wrapped
   in gas. → [Six Thousand Worlds: in plain English](sketches/exoplanets.md)
 - **random**: see *seed*. `Math.random()` gives a fresh number between 0 and 1 each time. → [Random numbers,
@@ -762,6 +778,12 @@ don't exist yet; until then the link goes to the closest page that does.
   plain English](sketches/generativeSynth.md)
 - **tags**: keywords the gallery search looks through. → [The sketch format: every field](sketch-format.md)
 - **tangent**: the straight line that touches a curve at one point and has the same slope as the curve has there; its slope is the derivative. → [Derivatives: how fast something changes right now](derivative.md)
+- **Taylor polynomial**: a Taylor series stopped after a chosen number of terms: the polynomial that matches a
+  curve's height, slope, bend and so on at one point. → [Taylor series: a curve as a sum of
+  powers](taylor-series.md)
+- **Taylor series**: a smooth curve written as an endless sum of powers of x whose numbers come from its
+  derivatives at one point; sin x = x − x³/6 + x⁵/120 − … → [Taylor series: a curve as a sum of
+  powers](taylor-series.md)
 - **technosignature**: any sign of technology we could detect from far away: a signal, a shadow, waste heat, odd chemistry. → [Technosignatures and the Kardashev scale](technosignatures.md)
 - **temperature**: for a gas, a measure of the average energy of motion of its molecules. → [Maxwell's Demon:
   in plain English](sketches/maxwellsDemon.md)
