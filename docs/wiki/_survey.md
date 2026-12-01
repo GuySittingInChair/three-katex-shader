@@ -52,6 +52,8 @@ Spectra, Synthesis, Vector Fields, Visualization, Voxels and Waveforms.
 | Clouds of points (`THREE.Points`) | 20 | [Drawing in 3D 3: lines and points](lines-and-points.md) |
 | Many copies of one shape (`InstancedMesh`) | 13 | [Drawing in 3D 6: many copies of one shape (instancing)](instancing.md) |
 | Lights | 13 | [Drawing in 3D 4: lights](lights.md) |
+| A star drawn from physics (blackbody colour, limb darkening, granulation) | 1 (SIGNAL / ORIGIN) | [Blackbody colour](blackbody-colour.md), [Limb darkening](limb-darkening.md) |
+| Dips worked out from shadows on a limb-darkened disc | 1 (SIGNAL / ORIGIN) | [Transits and light curves](transits-and-light-curves.md) |
 | Orbit camera you can drag (`controls: 'orbit'`) | 61 | [Drawing in 3D 5: how the camera moves](camera-and-controls.md) |
 | Textures: pictures a shader looks things up in | many | [Textures: pictures a shader can look things up in](textures.md) |
 | Drawing on a hidden 2D canvas (`CanvasTexture`) | 12 | *(planned: drawing in 2D)* |
@@ -95,6 +97,11 @@ also lists the well-known code snippets the sketches reuse and who made them. Re
   descent, k-means clustering, deep-water ocean waves (Gerstner), Schelling's segregation model, five voting rules
   on the same ballots, and zero-intelligence traders in a double auction (Gode and Sunder).
 - **Computing:** a full adder built from NAND gates, with gate delays and hazards.
+- **Technosignatures (added 2026-11-30, the SIGNAL / ORIGIN page under Games, `src/games/signalOrigin/`):** transit
+  dips worked out from 3D shadows, limb darkening, blackbody colour from Planck's law, Dyson swarms and their
+  infrared glow, statites, the Shkadov stellar engine, Hohmann transfers and the Kardashev scale. Its measurements
+  are redrawn by hand from papers (Boyajian 2016, Suazo 2024, Rappaport 2019, Villarroel 2016/2020, Gopka 2008),
+  not loaded from `public/data/`. Tour: [SIGNAL / ORIGIN](signal-origin.md).
 - **More added 2026-11-30:** Q-learning in a maze, a Budyko–Sellers energy-balance climate with a snowball tipping
   point, Cayley graphs of four groups (A₅ as a truncated icosahedron), and the wagon-wheel effect (aliasing).
 - **Fractals:** Julia and Mandelbrot sets, Newton's fractal, Kali-style folding fractals (the `kali*`

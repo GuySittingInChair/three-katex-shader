@@ -60,6 +60,11 @@ const GAMES = {
     blurb: 'Giant butts drift over a labour camp and drop logs full of sweet corn. Six prisoners, photoreal-ish and all animated by IK, fight over the kernels to stay fed. About 3 in 10 kernels are empty hulls.',
     custom: lazyCustom(() => import('../games/gulag/index.js').then((m) => m.createCornGulag)),
   },
+  'signal-origin': {
+    title: 'SIGNAL / ORIGIN',
+    blurb: 'Real astronomical oddities (Tabby’s Star, Przybylski’s Star, infrared-bright red dwarfs and more) next to the alien civilizations that could explain them. Click a dip in the data and fly to the swarm that casts it.',
+    custom: lazyCustom(() => import('../games/signalOrigin/index.js').then((m) => m.createSignalOrigin)),
+  },
   gomoku: {
     title: 'Gomoku',
     blurb: 'Five in a row wins, on a 13 × 13 board. Simple rules, sharp tactics.',

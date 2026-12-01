@@ -139,6 +139,12 @@ Map projections (Mollweide, gnomonic), sky coordinates, degrees and ℓ.
 - [Voting systems: same ballots, different counts](voting-systems.md): why the counting rule can change the winner
 - [Supply and demand: where the price comes from](supply-and-demand.md): two sorted lists and where they cross
 - [Climate: the energy balance](climate-energy-balance.md): sunlight in, heat out, and how ice makes a tipping point
+- [Technosignatures and the Kardashev scale](technosignatures.md): signs of alien technology, and why "we don't know" isn't "aliens"
+- [Dyson spheres, statites and stellar engines](dyson-spheres.md): catching a star's light, glowing in the infrared, mirrors that hover, moving a star
+- [Transits and light curves](transits-and-light-curves.md): shadows crossing a star, and how deep their dips are
+- [Blackbody colour](blackbody-colour.md): a star's colour calculated from its temperature
+- [Limb darkening](limb-darkening.md): why a star's edge is dimmer and redder
+- [SIGNAL / ORIGIN: in plain English](signal-origin.md): a tour of the page that sets real oddities beside alien stories that could explain them
 
 Planned, one page per topic: the cosmic microwave background, spherical harmonics, power spectra, Cepheids,
 supernovae, rotation curves, exoplanets, gravitational waves and more. The full list is in [Survey of the

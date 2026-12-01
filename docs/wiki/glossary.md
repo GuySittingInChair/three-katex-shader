@@ -52,6 +52,7 @@ don't exist yet; until then the link goes to the closest page that does.
 - **black Saturn**: an exact solution of Einstein's equations in five-dimensional spacetime: a round black
   hole inside a black ring, in balance (Elvang and Figueras, 2007). → [Dark Saturn: in plain
   English](sketches/darkSaturn.md)
+- **blackbody**: something that glows only because it is hot, not because it reflects light; its colour depends only on its temperature. Stars are close to blackbodies. → [Blackbody colour](blackbody-colour.md)
 - **boids**: Craig Reynolds's simulated birds (1987): separation, alignment and cohesion with nearby
   neighbours make a flock. → [Hawks and Boids: in plain English](sketches/hawksAndBoids.md)
 - **Borda count**: a voting rule giving points for every place on every ballot (4, 3, 2, 1, 0 for five
@@ -195,6 +196,7 @@ don't exist yet; until then the link goes to the closest page that does.
   negative when opposite. → [Hawks and Boids: in plain English](sketches/hawksAndBoids.md)
 - **double auction**: a market where anyone may shout a bid to buy or an ask to sell, and a trade happens when
   they meet. → [Zero-Intelligence Traders: in plain English](sketches/zeroIntelligenceMarket.md)
+- **Dyson sphere**: collectors surrounding a star to catch its light (Freeman Dyson, 1960); realistically a swarm of separate orbiting collectors, not a solid shell. → [Dyson spheres, statites and stellar engines](dyson-spheres.md)
 - **eccentricity**: how stretched an oval orbit is: 0 is a circle, near 1 a very long thin oval. → [Kepler's
   Pizza: in plain English](sketches/keplersPizza.md)
 - **ecological incumbency**: whoever already holds a way of life keeps it, because newcomers must out-compete an
@@ -304,6 +306,7 @@ don't exist yet; until then the link goes to the closest page that does.
   approximate it worst of all. → [Fractions and best approximations](rational-numbers.md)
 - **gradient descent**: improving a formula by nudging each adjustable number a small step in whichever
   direction lowers its error. → [Neural networks: a formula that tunes itself](neural-networks.md)
+- **granulation**: the grainy pattern on a star's surface: cells of hot gas rising in the middle and sinking at the dark edges, each about 1,000 km wide on the Sun. → [SIGNAL / ORIGIN: in plain English](signal-origin.md)
 - **graph (network)**: dots joined by links, like a metro map. → [Force-Directed Graph: in plain
   English](sketches/forceDirectedGraph.md)
 - **gravitational wave**: a ripple in space itself, stretching and squeezing it, sent out by heavy objects
@@ -330,6 +333,7 @@ don't exist yet; until then the link goes to the closest page that does.
   honeycomb. → [Snowflake Growth: in plain English](sketches/snowflakeGrowth.md)
 - **histogram**: a bar chart counting how often each result happened. → [Galton Board: in plain
   English](sketches/galtonBoard.md)
+- **Hohmann transfer**: the cheapest two-push route between two circular orbits: half of an ellipse that touches both. → [SIGNAL / ORIGIN: in plain English](signal-origin.md)
 - **Hopf fibration**: the "3-sphere" (the three-dimensional surface of a ball in four dimensions) split into
   circles, every pair of them linked like chain links. → [Hopf Fibration: in plain
   English](sketches/hopfFibration.md)
@@ -351,6 +355,7 @@ don't exist yet; until then the link goes to the closest page that does.
   English](sketches/stereographicMobius.md)
 - **information cascade**: people copying what those around them do instead of checking for themselves, so one
   belief sweeps a crowd. → [Hawks and Boids: in plain English](sketches/hawksAndBoids.md)
+- **infrared**: light with wavelengths too long for our eyes, which warm things give off; a 300 K object glows brightest at about 10 micrometres. → [Dyson spheres, statites and stellar engines](dyson-spheres.md)
 - **instancing**: drawing many copies of one shape in a single go. → [Drawing in 3D 6: many copies of one
   shape (instancing)](instancing.md)
 - **instant-runoff voting**: a voting rule that repeatedly drops the candidate with fewest first choices until
@@ -368,6 +373,7 @@ don't exist yet; until then the link goes to the closest page that does.
 - **Julia set**: under the rule "square it, add c", the points that never fly off fill a shape (the *filled*
   Julia set); the Julia set is that shape's edge, where the fine lace is. → [Audio-Reactive Julia Set: in
   plain English](sketches/audioReactiveJulia.md)
+- **Kardashev scale**: a ranking of civilizations by power: I uses all the sunlight reaching its planet, II all of its star, III a galaxy; humanity is about 0.73. → [Technosignatures and the Kardashev scale](technosignatures.md)
 - **k-means**: a clustering method: points join their nearest centre, centres move to the middle of their
   points, repeat. → [Clustering: finding groups nobody labelled](clustering.md)
 - **kaleidoscope fold**: cutting the picture into wedges and folding them all onto one. → [Radian628 — Abyssal
@@ -383,6 +389,8 @@ don't exist yet; until then the link goes to the closest page that does.
   [Klein Bottle: in plain English](sketches/kleinBottle.md)
 - **Kuramoto–Sivashinsky equation**: the classic equation for a wrinkling flame front that never settles. →
   [Kuramoto–Sivashinsky: in plain English](sketches/kuramotoSivashinsky.md)
+- **light curve**: a chart of a star's brightness over time. → [Transits and light curves](transits-and-light-curves.md)
+- **limb darkening**: a star's edge looks dimmer and redder than its middle, because at the edge you see shallower, cooler gas. → [Limb darkening](limb-darkening.md)
 - **L-system**: a rewriting rule (replace every letter by a phrase, again and again) whose result is read as
   drawing instructions; invented to model plant growth. → [L-System Botanical Garden: in plain
   English](sketches/lSystemGarden.md)
@@ -653,6 +661,7 @@ don't exist yet; until then the link goes to the closest page that does.
   is this pixel?". → [Shaders: two questions](shaders.md)
 - **shell galaxy**: a big round galaxy with thin arcs of stars round it: the remains of a small galaxy that
   fell straight in and was torn apart. → [Galaxy motions and the shapes they leave](galaxy-motions.md)
+- **Shkadov thruster**: a stellar engine: a huge mirror on one side of a star bounces its light back, so the star (and the mirror) drift slowly the other way. → [Dyson spheres, statites and stellar engines](dyson-spheres.md)
 - **shock front**: a single sharp jump in pressure racing outwards faster than sound, like the bang from an
   explosion; around black holes, it marks where an outburst slammed into the gas. → [Black Hole Ripples: in
   plain English](sketches/blackHoleRipples.md)
@@ -693,6 +702,7 @@ don't exist yet; until then the link goes to the closest page that does.
   air, over 1,000 km/s in a cluster's gas). → [Sounds of Space: in plain English](sketches/soundsOfSpace.md)
 - **state**: the things `setup` built, handed back to `update` on every frame. → [The frame loop: setup,
   update, dispose](frame-loop.md)
+- **statite**: a sheet so light that a star's light pushes it outward exactly as hard as gravity pulls it in, so it hovers without orbiting (Robert Forward, 1989). → [Dyson spheres, statites and stellar engines](dyson-spheres.md)
 - **Stefan–Boltzmann law**: a warm body radiates heat in proportion to the fourth power of its temperature:
   twice as hot (in kelvin), sixteen times the heat. → [Climate: the energy balance](climate-energy-balance.md)
 - **stereographic projection**: a shadow map of a sphere, as if lit by a lamp at its pole; circles stay
@@ -716,6 +726,7 @@ don't exist yet; until then the link goes to the closest page that does.
 - **synthesiser**: a machine (here, code) that makes musical tones electronically. → [Generative Synth: in
   plain English](sketches/generativeSynth.md)
 - **tags**: keywords the gallery search looks through. → [The sketch format: every field](sketch-format.md)
+- **technosignature**: any sign of technology we could detect from far away: a signal, a shadow, waste heat, odd chemistry. → [Technosignatures and the Kardashev scale](technosignatures.md)
 - **temperature**: for a gas, a measure of the average energy of motion of its molecules. → [Maxwell's Demon:
   in plain English](sketches/maxwellsDemon.md)
 - **terminal velocity**: the steady speed a falling thing reaches when air resistance balances gravity. →
@@ -750,8 +761,9 @@ don't exist yet; until then the link goes to the closest page that does.
   reflecting back completely instead. → [Prism Dispersion: in plain English](sketches/prismDispersion.md)
 - **total variation distance**: how far one set of chances is from another: 0 if identical, 1 if you could
   always tell them apart. → [Seven Shuffles: in plain English](sketches/sevenShuffles.md)
-- **transit**: a planet passing in front of its star as seen from Earth, dimming it slightly; the most common
-  way exoplanets are found. → [Six Thousand Worlds: in plain English](sketches/exoplanets.md)
+- **transit**: something (usually a planet) passing in front of its star as seen from Earth, dimming it
+  slightly; the most common way exoplanets are found. → [Transits and light curves](transits-and-light-curves.md)
+  · [Six Thousand Worlds: in plain English](sketches/exoplanets.md)
 - **tropism**: a plant bending towards something, such as the light or the ground. → [L-System Botanical
   Garden: in plain English](sketches/lSystemGarden.md)
 - **truth table**: a table listing a logic gate's or circuit's output for every possible combination of inputs.
