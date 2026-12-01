@@ -15,7 +15,7 @@ project's code and explains them one at a time.
 - A **walkthrough** is a wiki page that tours one sketch: what you see, the idea behind it, and its most
   important lines of code.
 - The buttons along the bottom of a sketch open **panels**. **Explain** shows that sketch's walkthrough, if it
-  has one yet (84 sketches do), and the expert notes. **Code** shows the sketch's code; in its **Read** view,
+  has one yet (85 sketches do), and the expert notes. **Code** shows the sketch's code; in its **Read** view,
   underlined words are links to these pages, and lines a wiki page explains are marked with a link back to
   that explanation. **Params** holds the sliders.
 - **Claude** is the AI that writes and maintains this project and this wiki.
@@ -121,6 +121,7 @@ equation](motion-and-latex.md).
 - [Reinforcement learning: learning from rewards](reinforcement-learning.md)
 - [Sampling and aliasing: what snapshots miss](sampling-and-aliasing.md)
 - [Binomial coefficients and Pascal's triangle](binomial-coefficients.md)
+- [Lattices and mirrors: crystals and folded paper](lattices-and-mirrors.md)
 - *(planned)* Blending and clamping, angles and radians, complex numbers, loops that refine a guess
 (Newton's method), vectors, escape-time fractals.
 
@@ -245,6 +246,7 @@ sketches, with which ones are done, is at the end of [Survey of the project](_su
 | [Learning by Trial](sketches/qLearning.md) | A robot learns the shortest way through a maze from rewards alone (Q-learning) |
 | [Snowball Earth](sketches/snowballEarth.md) | Turn the greenhouse down and the climate tips into a snowball, and won't thaw until far past where it froze |
 | [Cayley Graphs](sketches/cayleyGraphs.md) | Pictures of groups: a ring, a prism, and the even shuffles of five things shaped like a football |
+| [Folding a Crystal](sketches/foldingCrystal.md) | Miura-ori folds like a crystal and shrinks both ways at once; then table salt, cube by cube, with its mirrors |
 | [The Wagon-Wheel Effect](sketches/wagonWheel.md) | A filmed wheel freezes and turns backwards: aliasing and the Nyquist limit |
 
 ## 16. [Glossary](glossary.md)

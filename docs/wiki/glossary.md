@@ -29,6 +29,7 @@ don't exist yet; until then the link goes to the closest page that does.
   backwards. → [Sampling and aliasing: what snapshots miss](sampling-and-aliasing.md)
 - **alpha**: a colour's fourth number, how solid it is: 1 solid, 0 invisible. → [Colour 1: RGB, three
   numbers](rgb.md)
+- **ångström** (Å): a ten-billionth of a metre, the usual unit for distances between atoms; table salt's repeating cube is 5.64 Å across. → [Lattices and mirrors: crystals and folded paper](lattices-and-mirrors.md)
 - **arcsecond**: a 3,600th of a degree; a milliarcsecond (mas) is a thousandth of that. → [Parallax: measuring
   the distance to the stars](parallax-and-distance.md)
 - **array**: a numbered list of values, written `[ ]`, counting from 0. → [Reading JavaScript 4: lists
@@ -39,6 +40,7 @@ don't exist yet; until then the link goes to the closest page that does.
   [Reading JavaScript 5: loading data (`fetch`, `Promise`, `await`)](js-promises-and-fetch.md)
 - **attribute**: a list holding one value per corner of a shape (position, colour). → [Drawing in 3D 2: mesh,
   geometry and material](mesh-geometry-material.md)
+- **auxetic**: shrinking in both directions when squeezed in one (most materials bulge out instead); also said as "a negative Poisson's ratio". Folded Miura-ori is auxetic. → [Lattices and mirrors: crystals and folded paper](lattices-and-mirrors.md)
 - **bell curve**: the hill shape of heights, exam marks and errors: most near the middle, few at the edges. →
   [Galton Board: in plain English](sketches/galtonBoard.md)
 - **binomial coefficient**: "n choose k": the number of ways to choose k things from n, n! ÷ (k! × (n − k)!); the numbers in Pascal's triangle. → [Binomial coefficients and Pascal's triangle](binomial-coefficients.md)
@@ -161,6 +163,7 @@ don't exist yet; until then the link goes to the closest page that does.
   Boids: in plain English](sketches/hawksAndBoids.md)
 - **crystal**: a solid whose atoms or molecules are arranged in a regular repeating pattern. → [Snowflake
   Growth: in plain English](sketches/snowflakeGrowth.md)
+- **crystal lattice**: the grid of repeats in a crystal: where copies of the unit cell go, one step along each direction at a time. → [Lattices and mirrors: crystals and folded paper](lattices-and-mirrors.md)
 - **ctx**: the bag of useful things the app hands a sketch: camera, scene, sliders, time. → [The frame loop:
   setup, update, dispose](frame-loop.md)
 - **damping**: losing a little speed every step, like moving through honey, so things settle. →
@@ -367,6 +370,7 @@ don't exist yet; until then the link goes to the closest page that does.
   Integral-Warped GLSL Fractal: in plain English](sketches/different-this-time.md) (math page *(planned)*)
 - **interference**: waves adding up where they agree and cancelling where they don't. → [Caustics: in plain
   English](sketches/causticsLight.md)
+- **ion**: an atom that has given away or taken an electron, so it carries an electric charge: sodium ions are positive, chloride ions negative. → [Folding a Crystal: in plain English](sketches/foldingCrystal.md)
 - **iridescence**: rainbow colours that change with the angle you look from, as on a soap bubble. →
   [Iridescent Sphere: in plain English](sketches/iridescentSphere.md)
 - **isometry**: a bend that changes a shape without stretching or squashing any part of it. → [Helicoid ↔
@@ -377,6 +381,7 @@ don't exist yet; until then the link goes to the closest page that does.
   Julia set); the Julia set is that shape's edge, where the fine lace is. → [Audio-Reactive Julia Set: in
   plain English](sketches/audioReactiveJulia.md)
 - **Kardashev scale**: a ranking of civilizations by power: I uses all the sunlight reaching its planet, II all of its star, III a galaxy; humanity is about 0.73. → [Technosignatures and the Kardashev scale](technosignatures.md)
+- **Kawasaki's theorem**: a corner of creases folds flat only if its angles, taken alternately, add up to 180°. → [Lattices and mirrors: crystals and folded paper](lattices-and-mirrors.md)
 - **k-means**: a clustering method: points join their nearest centre, centres move to the middle of their
   points, repeat. → [Clustering: finding groups nobody labelled](clustering.md)
 - **kaleidoscope fold**: cutting the picture into wedges and folding them all onto one. → [Radian628 — Abyssal
@@ -444,6 +449,7 @@ don't exist yet; until then the link goes to the closest page that does.
   is the sonic boom. → [Sonic Boom: in plain English](sketches/sonicBoom.md)
 - **Mach number**: a speed divided by the speed of sound: Mach 1 is the speed of sound, Mach 2 twice it. →
   [Sonic Boom: in plain English](sketches/sonicBoom.md)
+- **Maekawa's theorem**: at every corner of a flat fold, the mountain folds and valley folds differ in number by exactly 2. → [Lattices and mirrors: crystals and folded paper](lattices-and-mirrors.md)
 - **magnetar**: a pulsar with an extremely strong magnetic field, usually spinning slowly (once every few
   seconds). → [Sounds of Space: in plain English](sketches/soundsOfSpace.md)
 - **Manhattan distance**: the distance between two points counted in straight-line moves along a grid, across
@@ -466,6 +472,9 @@ don't exist yet; until then the link goes to the closest page that does.
   [Slime Mould Rail Planner: in plain English](sketches/physarumRail.md)
 - **mirage**: an image displaced by light bending through layers of air at different temperatures: a 'puddle'
   on a hot road, or ships looming over a cold sea. → [Mirage: in plain English](sketches/mirage.md)
+- **mirror plane**: a flat plane through a shape or crystal that it looks the same reflected in (a mirror line, in 2D); salt has 9. → [Lattices and mirrors: crystals and folded paper](lattices-and-mirrors.md)
+- **Miura-ori**: a fold pattern of parallelograms, designed by Koryo Miura for packing solar panels; it folds in one motion and shrinks both ways at once. → [Folding a Crystal: in plain English](sketches/foldingCrystal.md)
+- **mountain and valley folds**: a mountain fold points up at you like a ridge, a valley fold dips away like a gutter; turning the paper over swaps them. → [Lattices and mirrors: crystals and folded paper](lattices-and-mirrors.md)
 - **murmuration**: a huge flock of starlings swirling as one at dusk. → [Hawks and Boids: in plain
   English](sketches/hawksAndBoids.md)
 - **Möbius strip**: a strip with a half-twist taped into a loop: it has only one side. → [Klein Bottle: in
@@ -782,6 +791,7 @@ don't exist yet; until then the link goes to the closest page that does.
   uncountable. → [Infinity: why some are bigger than others](infinity.md)
 - **uniform**: a number handed from JavaScript to a shader, the same for every pixel. → [Uniforms: knobs
   passed in from JavaScript](uniforms.md)
+- **unit cell**: the smallest block of a repeating pattern that builds the whole thing when copied along the lattice: a tile of a floor, a cube of salt. → [Lattices and mirrors: crystals and folded paper](lattices-and-mirrors.md)
 - **update**: the step that runs on every frame. → [The frame loop: setup, update, dispose](frame-loop.md)
 - **uTime, uResolution**: the two uniforms every `shader` sketch gets for free: the time and the screen size.
   → [Uniforms: knobs passed in from JavaScript](uniforms.md)

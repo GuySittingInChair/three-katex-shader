@@ -18,7 +18,7 @@ There are two **modes**, which decide how a sketch draws:
 | Mode | How many | What it means |
 |---|---|---|
 | `shader` | 89 | One flat picture filling the screen. A small program, the shader, picks the colour of every pixel. |
-| `3d` | 121 | A 3D scene with objects, a camera and often lights. Usually you can drag to look around. |
+| `3d` | 122 | A 3D scene with objects, a camera and often lights. Usually you can drag to look around. |
 
 A `2d` mode is reserved in `src/core/SketchRunner.js`, but no sketch uses it. Flat drawing happens in three
 other ways: `shader` mode; drawing onto a hidden 2D canvas that is then used as a picture ("canvas textures",
@@ -90,6 +90,9 @@ The full catalogue, idea by idea with the subject each belongs to and where it i
 [Where the ideas come from](_sources.md) by `node tools/sources.mjs` (from `tools/sources/concepts.mjs`); it
 also lists the well-known code snippets the sketches reuse and who made them. Re-run it after adding sketches.
 
+- **Folding and crystals (added 2026-12-01, a subject-map bridge):** Miura-ori's crease pattern, rigid folding,
+  Kawasaki's and Maekawa's theorems, auxetic shrinking (area = cos θ), and the rock-salt lattice with its 48
+  symmetries and 9 mirror planes.
 - **Counting (added 2026-12-01):** Pascal's triangle and binomial coefficients: routes on a grid, row sums 2ⁿ,
   Fibonacci along the shallow diagonals, prime rows, and remainders drawing Sierpiński's triangle.
 - **Logic, algebra and numbers (added 2026-11-30):** Cantor's diagonal argument and the sizes of infinity,
@@ -401,6 +404,7 @@ day. "Walkthrough" links to the plain-English page where one exists.
 | 2026-11-30 | `neuralSpirals.js` | Neural Spirals | 3d | Machine Learning | [walkthrough](sketches/neuralSpirals.md) |
 | 2026-11-30 | `fordCircles.js` | Ford Circles | 3d | Number Theory | [walkthrough](sketches/fordCircles.md) |
 | 2026-12-01 | `pascalTriangle.js` | Pascal's Triangle | 3d | Number Theory | [walkthrough](sketches/pascalTriangle.md) |
+| 2026-12-01 | `foldingCrystal.js` | Folding a Crystal | 3d | Geometry | [walkthrough](sketches/foldingCrystal.md) |
 | 2026-11-30 | `oceanWaves.js` | Ocean Waves, Side On | 3d | Waves | [walkthrough](sketches/oceanWaves.md) |
 | 2026-11-30 | `schellingSegregation.js` | Schelling's Neighbourhood | 3d | Emergence | [walkthrough](sketches/schellingSegregation.md) |
 | 2026-11-30 | `kMeans.js` | k-Means, Step by Step | 3d | Machine Learning | [walkthrough](sketches/kMeans.md) |

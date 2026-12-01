@@ -98,7 +98,8 @@ export default {
       primes: `p \\text{ prime} \\Rightarrow p \\mid \\binom{p}{k} \\ \\ (0 < k < p) \\\\ \\text{row } ${L.n}: ${L.extra ? `\\text{all divide by } ${L.n}` : '\\text{not all divide by } ' + L.n} \\\\ ${caption(L.extra ? 'A prime row: nothing inside it is safe.' : 'Not prime: the rule fails.')}`,
       remainders: `\\binom{n}{k} \\bmod ${L.mod} \\\\ ${hl(L.rows, 0)} \\text{ rows} \\\\ ${caption(L.mod === 2 ? 'Odd numbers lit: Sierpiński’s triangle.' : `Lit: not divisible by ${L.mod}.`)}`,
     }[v];
-    return `\\begin{aligned}${line}\\end{aligned}`;
+    // every line starts at the alignment mark &, so the lines line up on the left
+    return `\\begin{aligned}&${line.split(' \\\\ ').join(' \\\\ & ')}\\end{aligned}`;
   },
 
   params: {
