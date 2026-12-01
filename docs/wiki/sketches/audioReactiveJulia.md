@@ -87,7 +87,7 @@ depending on how many rounds it lasted.
   distance, and adding `c` can't pull it back by that much, so every round takes it further out. That works as
   long as `c` itself is no more than 2 from the centre. Here `c` circles a point 0.81 from the centre, and at
   the default sensitivity it never gets further than 1.31. (Only with the sensitivity slider at its top and
-  loud bass can it creep just past 2.)
+  loud bass can it creep slightly past 2.)
 - **0.25**: with speed at its default 0.6, `c` takes about 42 seconds to go once round its circle.
 
 **Words on this page:** [Julia set](../glossary.md#julia-set), [complex

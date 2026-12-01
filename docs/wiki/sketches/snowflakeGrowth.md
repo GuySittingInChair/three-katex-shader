@@ -1,5 +1,5 @@
 ---
-summary: Six-armed snowflakes grown cell by cell on a hexagonal grid from just three numbers: Reiter's model.
+summary: Six-armed snowflakes grown cell by cell on a hexagonal grid from only three numbers: Reiter's model.
 added: 2026-11-20
 ---
 

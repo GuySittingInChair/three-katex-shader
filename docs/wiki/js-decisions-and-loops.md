@@ -89,7 +89,7 @@ This repeats one formula 100 times, so the number `x` settles down before the sk
 
 **Try this:** in `bifurcationDiagram.js`, change `i < 100` to `i < 5`. The sketch no longer waits for `x` to
 settle, so its first wandering values get drawn too. Most of the picture barely changes, because there `x`
-settles within a few rounds anyway. But just before each fork, where `x` takes longest to settle, the thin
+settles within a few rounds anyway. But right before each fork, where `x` takes longest to settle, the thin
 lines swell into bright wedges: the trail of `x` still wandering on its way in.
 
 **Related:** [Values, names and comments](js-values-and-variables.md) · [Functions and arrows

@@ -60,7 +60,7 @@ The recipe says: the piece of the polynomial for the k-th power has the coeffici
 That is the whole formula. In words: for each power, measure how the curve behaves at the centre in that way,
 and divide by the factorial (the factorial is there because the k-th derivative of x to the power k is k!, so
 dividing cancels it and leaves the polynomial's k-th derivative equal to the curve's). The pieces are
-`coefficient × (x − a)` to that power, and `(x − a)` just means "how far you are from the centre". The
+`coefficient × (x − a)` to that power, and `(x − a)` means "how far you are from the centre". The
 sketch keeps each curve together with the function `c(k, a)` that gives this coefficient. For the sine wave:
 
 ```js
@@ -114,7 +114,7 @@ export const EXP = { f: Math.exp, c: (k, a = 0) => Math.exp(a) / fact(k) };
 ```
 
 - `Math.exp` is eˣ (e is about 2.71828). It is the one curve that is its own derivative: its slope at every point
-  equals its height. So every derivative at the centre `a` is just eᵃ, and the coefficient is that divided by
+  equals its height. So every derivative at the centre `a` is eᵃ, and the coefficient is that divided by
   k!. Around 0, eᵃ = 1, giving `1 + x + x²/2 + x³/6 + x⁴/24 + …`.
 
 ```js
@@ -191,7 +191,7 @@ What this measures, for sine around 0 (the sketch's second view; the numbers are
 
 | highest power | stays within 0.05 for |
 |---|---|
-| 1 (just `x`) | x from −0.65 to 0.65 |
+| 1 (only `x`) | x from −0.65 to 0.65 |
 | 3 | −1.42 to 1.42 |
 | 5 | −2.22 to 2.22 |
 | 15 | −6.04 to 6.04 |
@@ -273,7 +273,7 @@ series for `1 / (1 + x²)` converges for every x with |x| below 1 and diverges f
 
 The picture is drawn by a short function that, for each view, does the same few things. In order: work out
 the polynomial `P` for the current degree; scan for the trusted stretch; draw `P` in faint pink everywhere,
-draw the true curve in cyan, and draw `P` again in bright green over just the trusted stretch:
+draw the true curve in cyan, and draw `P` again in bright green over only the trusted stretch:
 
 ```js
 curve(g, ax, P, xr[0], xr[1], 'rgba(255,122,184,0.85)', 2.5);
@@ -283,7 +283,7 @@ curve(g, ax, P, a - lo, a + hi, MINT, 4.5);
 - The first call draws the polynomial from the left edge of the picture (`xr[0]`) to the right edge (`xr[1]`)
   in pink, 2.5 pixels thick. The second draws the *same* polynomial in mint green, thicker (4.5 pixels), but only
   from `a - lo` to `a + hi`, the trusted stretch.
-- A polynomial that has run off to a huge value (like power 3 at x = 3.5) simply leaves the picture: the drawing
+- A polynomial that has run off to a huge value (like power 3 at x = 3.5) leaves the picture: the drawing
   is clipped to the graph box. That is honest too: the picture does not rescale to hide a failure.
 
 ## What the tests check

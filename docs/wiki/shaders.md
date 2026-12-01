@@ -80,7 +80,7 @@ Every picture the graphics chip draws goes through the same three stages, every 
 3. **The fragment shader colours them.** For every covered pixel, the chip blends the corners' varyings
    according to how close the pixel is to each corner, and runs the fragment shader with the blended values.
    Its answer goes in `gl_FragColor`. (A *fragment* is a pixel that a triangle wants to colour; usually it's
-   simply that pixel.)
+   exactly that pixel.)
 
 ## How a pixel knows where it is
 

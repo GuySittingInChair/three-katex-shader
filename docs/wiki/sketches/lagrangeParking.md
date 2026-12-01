@@ -81,7 +81,7 @@ always keeping the half where the sign changes.
 
 **Try this (funky):** give the Moon more mass. In `lagrangeParking.js`, change `const MU = 0.01215,` to `const
 MU = 0.1,` (a moon a tenth of the total mass, well over the 1/26 limit). Now L4 and L5 are hilltops too: after
-nine months, none of the 25 ducks are still parked anywhere. (Run with the sketch's own code. Just over the
+nine months, none of the 25 ducks are still parked anywhere. (Run with the sketch's own code. A little over the
 limit, at μ = 0.04, the L4 and L5 ducks only leave very slowly: 7 of 10 are still there after nine months.)
 
 **Words on this page:** [Lagrange point](../glossary.md#lagrange-point), [three-body

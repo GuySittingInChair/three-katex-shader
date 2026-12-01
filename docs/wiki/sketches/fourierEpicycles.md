@@ -91,7 +91,7 @@ next point (`nx`, `ny`). After all 48 arms, that last point is the pen.
 - **24 seconds, 4 laps**: 6 seconds per lap of the pen.
 
 **Try this (funky):** in `fourierEpicycles.js`, change `const K = 24;` to `const K = 4;`. Now there are only
-speeds −4 to 4. The heart is untouched (it only ever needed those), but the star keeps just two of its circles
+speeds −4 to 4. The heart is untouched (it only ever needed those), but the star keeps only two of its circles
 and turns into a puffy, curved-sided pentagon: its tips reach only 0.85 of the way and its dips stay at 0.52
 instead of 0.42. Fourier's idea in one edit: fewer circles, blurrier corners. (Worked out first, then checked
 in the sketch. The equation on screen still says 24, because that number is typed into the `latex` text.)

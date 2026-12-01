@@ -88,7 +88,7 @@ On the sky, each ten-times step in distance is 1.3 units: 10 parsecs at 1.3, 100
 
 ### `const Y0 = 1991.6, Y1 = 2027.0;`
 
-The census counts from just before the first planets (1992) to the end of 2026.
+The census counts from shortly before the first planets (1992) to the end of 2026.
 
 ### `const AX = {`
 
@@ -1085,7 +1085,7 @@ symbol: Rgap
 
 ### `const x0 = CW / 2 + 0.25, peak = Math.max(...V.kde);`
 
-Just right of the chart, a side graph: how common each size is, along the tilt…
+Immediately right of the chart, a side graph: how common each size is, along the tilt…
 
 ### `let prev = null;`
 

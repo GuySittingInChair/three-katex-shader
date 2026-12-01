@@ -528,7 +528,7 @@ Runs every frame and passes the moving numbers to the shader.
 
 ### `const u = state.uniforms;`
 
-A short name for the shader's knobs (here `u` is just a name for them, not the u of the equation).
+A short name for the shader's knobs (here `u` is only a name for them, not the u of the equation).
 
 ### `u.uElev.value = ctx.motion.elev;`
 

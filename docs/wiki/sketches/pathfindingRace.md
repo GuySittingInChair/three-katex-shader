@@ -27,7 +27,7 @@ classic problem.
   explored first.
 
 The clever part: as long as the guess never *overestimates* (it never does here, since walls only make routes
-longer), A* is still guaranteed to find a shortest route. It just wastes less time on the wrong side of the
+longer), A* is still guaranteed to find a shortest route. It wastes less time on the wrong side of the
 maze.
 
 **Where the data comes from:** no data. Mazes are carved by a *randomised depth-first search* (walk into a

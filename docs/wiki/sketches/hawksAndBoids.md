@@ -332,7 +332,7 @@ the people walk on a flat plaza and each holds an opinion `o`, from −1 ("it's 
 ```
 
 - *Bounded confidence* (Rainer Hegselmann and Ulrich Krause, 2002): you are swayed only by neighbours whose
-  opinion is already within 0.4 of yours (`CROWD.eps`), towards their average. People who disagree a lot simply
+  opinion is already within 0.4 of yours (`CROWD.eps`), towards their average. People who disagree a lot
   don't move you.
 
 ```js

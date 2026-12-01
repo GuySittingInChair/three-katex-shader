@@ -40,7 +40,7 @@ possible, nothing is sped up at all.
    that hot glows in *X-rays* (light far too energetic for our eyes), which the *Chandra* X-ray space
    telescope can photograph. The giant black hole in the middle of the Perseus cluster burps out energy
    every so often, and each burp sends a pressure wave through that gas. A pressure wave in a gas is exactly
-   what sound is, so these are real sound waves, just unimaginably big: their crests are about 36,000
+   what sound is, so these are real sound waves, only unimaginably big: their crests are about 36,000
    light-years apart (11 kiloparsecs, *kpc*; one kpc is about 3,260 light-years), and one passes by every 9.6
    million years or so (Andrew Fabian and colleagues, 2003). Nobody heard them: they were *seen*, as faint
    rings of slightly brighter (squeezed) and slightly dimmer (stretched) gas in Chandra's pictures, like

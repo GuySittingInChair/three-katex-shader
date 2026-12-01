@@ -88,7 +88,7 @@ sine: { fn: SIN, name: 'sin', a: 0, degrees: [1, 3, 5, 7, 9, 11, 13, 15], xr: [-
 - `fn` is the curve; `a` is the centre; `degrees` is the list of highest powers to step through. For the sine it jumps by 2,
   because the even powers have coefficient 0 and would change nothing.
 - `xr` and `yr` are the left–right and bottom–top limits of the picture: x from −7 to 7, height from −3 to 3. The
-  limits do not move while the polynomials change, so a failing polynomial just runs off the edge.
+  limits do not move while the polynomials change, so a failing polynomial runs off the edge.
 - `xticks` and `yticks` are where the little marks and numbers go on the axes.
 
 **The polynomial as drawn.** (Full explanation on the [concept page](../taylor-series.md); here is the line that

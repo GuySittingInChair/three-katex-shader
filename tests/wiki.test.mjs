@@ -84,3 +84,18 @@ test('every code block in the wiki matches the code it quotes', () => {
   assert.ok(checked > 100, `only ${checked} blocks checked`);
   assert.deepEqual(stale, []);
 });
+
+// CLAUDE.md: "Never write 'simply', 'just', 'obviously' or 'trivially'." Checked on every page's prose; quoted code (in
+// backticks or code blocks) is left alone, since it has to match the files it quotes. Added 2026-12-01 after unattended
+// committee builds kept slipping them in.
+test('no page uses the words the wiki never uses (simply, just, obviously, trivially)', () => {
+  const bad = [];
+  for (const s of slugs) {
+    const prose = read(s).replace(/^( *)```[\s\S]*?^\1```/gm, '').replace(/`[^`\n]*`/g, '');
+    prose.split('\n').forEach((line, i) => {
+      const m = line.match(/\b(simply|just|obviously|trivially)\b/i);
+      if (m) bad.push(`${s}: "${m[1]}" in: ${line.trim().slice(0, 90)}`);
+    });
+  }
+  assert.deepEqual(bad, []);
+});

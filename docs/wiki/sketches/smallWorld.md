@@ -18,7 +18,7 @@ they show as gold curves through the middle. Then they unwire again. The loop ta
 (friendships). In 1998 Duncan Watts and Steven Strogatz asked how a network can be both *cliquey* (my friends
 are mostly friends with each other) and *small* (anyone can reach anyone in a few steps), like real social
 networks seem to be. In a plain ring it's cliquey but huge: a rumour has to crawl round step by step. Their
-surprise: rewire just a few links at random, and the shortcuts let news jump across the ring, so the number of
+surprise: rewire only a few links at random, and the shortcuts let news jump across the ring, so the number of
 steps collapses, while the friend groups hardly notice. That is a *small world*. It is why the idea of "six
 degrees of separation" (that any two people on Earth are linked by a short chain of acquaintances) isn't
 absurd.

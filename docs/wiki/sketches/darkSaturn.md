@@ -20,7 +20,7 @@ one for the ball and one for the ring.
 horizon*, is always round, like a ball: in 1972 Stephen Hawking proved no other shape is possible. In a
 universe with one more dimension of space (*five-dimensional spacetime*), that rule breaks. In 2002 Roberto
 Emparan and Harvey Reall found a *black ring*: a black hole shaped like a doughnut, kept from collapsing by
-spinning, just as Saturn's rings are kept up by orbiting.
+spinning, in the same way that Saturn's rings are kept up by orbiting.
 
 In 2007 Henriette Elvang and Pau Figueras found an exact solution of Einstein's equations with both together:
 a round black hole sitting in the middle of a black ring, in perfect balance, nothing holding them apart. They
@@ -51,7 +51,7 @@ five-dimensional black hole comes out with the paper's reference area, 2√2.
   angular velocity and share of the spin.
 - The loop moves smoothly between four saturns I found by solving the formulas: (A) the hole has no spin of
   its own (c̄₂ = 0) but is dragged round; (B) hole and ring spinning the same way; (C) the hole spinning
-  backwards just enough to stand still (Ω = 0); (D) the hole spinning against the ring. All the saturns in
+  backwards exactly enough to stand still (Ω = 0); (D) the hole spinning against the ring. All the saturns in
   between are balanced too (checked at 200 points along the way).
 - **The picture is a 3D slice and not to exact scale.** A five-dimensional shape can't be drawn exactly. The
   ball's size comes from its area (A = 2π²r³ for a 3-sphere); the ring's radius from the thin-ring estimate R
@@ -140,7 +140,7 @@ From the exact formulas (reduced units):
 - **2√2 ≈ 2.83:** the area (entropy) of a non-spinning five-dimensional black hole of the same mass. Every
   saturn here has less.
 - **Saturn C:** a hole with spin of its own (−4.5% of the total), held motionless because the ring drags space
-  the other way just as fast.
+  the other way equally fast.
 
 **Try this:** in `darkSaturn.js`, change `const RING_TEXT = 'YOU WILL HAVE NO FRIENDS AND DIE ALONE';` to
 `const RING_TEXT = 'NOTHING ESCAPES';` and press Run. The ring says your words instead. Shorter words are not

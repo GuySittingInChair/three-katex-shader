@@ -27,8 +27,8 @@ settle.
 The colours are the ones in their paper:
 - **blue:** was nice, still nice;
 - **red:** was a cheat, still a cheat;
-- **yellow:** just turned cheat;
-- **green:** just turned nice.
+- **yellow:** newly turned cheat;
+- **green:** newly turned nice.
 
 **Where the data comes from:** no data. A made-up game on a made-up board.
 

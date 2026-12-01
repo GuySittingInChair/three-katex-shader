@@ -86,7 +86,7 @@ With f(0) = w1, f(1) = w2, f(∞) = w3, and d set to 1, the other numbers follow
 - **k = (2 + h) / 2:** lifting the ball by h scales the shadow by this much. (The lamp is at height 2 + h;
   checked with the sketch's own code for h = 1.6 and 4.)
 - **Four kinds of move** (slide, scale, turn, tip) build every Möbius transformation.
-- **Infinity is a point:** on the ball, "infinity" is just the lamp's spot. When the ball tips, infinity lands
+- **Infinity is a point:** on the ball, "infinity" is the lamp's spot. When the ball tips, infinity lands
   somewhere on the floor (c stops being 0).
 
 **Try this (funky):** lift the ball higher. In `stereographicMobius.js`, change `lift: 1.6 * lift,` to `lift:

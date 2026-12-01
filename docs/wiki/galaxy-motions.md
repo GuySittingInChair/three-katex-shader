@@ -45,7 +45,7 @@ own cluster.
 
 ## Running it as a film
 
-If every bit of matter keeps moving the way it moves now, gravity's effect simply grows with time. Each bit
+If every bit of matter keeps moving the way it moves now, gravity's effect grows with time. Each bit
 travels along a straight line, and how far along that line it has got is set by one number, the **growth
 factor**. That is the **Zel'dovich approximation** (1970). Running the growth factor down towards zero runs
 the film backwards to the smooth early universe; running it up runs it into the future. Dark energy is making

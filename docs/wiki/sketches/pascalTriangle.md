@@ -80,7 +80,7 @@ row.push(1);
 
 - Line 1: for each place inside the row, add the two numbers above it in the previous row (`up`). If a
   modulus is given (`mod`), keep only the remainder after dividing by it (`%` is the remainder).
-- Line 2: every row ends with a 1 (it also starts with one, set just before this loop).
+- Line 2: every row ends with a 1 (it also starts with one, set right before this loop).
 
 Keeping only the remainder is what lets the sketch draw 128 rows: the middle number of row 127 has 38
 digits, far too many for the computer's ordinary numbers, but its remainder after dividing by 2 is only ever 0

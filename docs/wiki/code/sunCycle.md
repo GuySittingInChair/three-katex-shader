@@ -273,7 +273,7 @@ the orange).
 
 ### `float edge = smoothstep(0.0, 0.004, uReveal - vUv.x);`
 
-0 right at the revealing edge, 1 just behind it…
+0 right at the revealing edge, 1 right behind it…
 
 ### `gl_FragColor = vec4(c * uAlpha * (0.5 + 0.5 * edge) + vec3(1.0) * (1.0 - edge) * 0.4 * uAlpha, 1.0);`
 
@@ -599,7 +599,7 @@ added on as light.
 
 ### `halo.position.z = -0.2;`
 
-Just behind the Sun.
+Right behind the Sun.
 
 ### `ctx.scene.add(halo);`
 
@@ -853,7 +853,7 @@ A round fade from the spot's middle to its edge…
 
 ### `` gr.addColorStop(0.45, `rgba(0,0,0,${0.5 * fade})`); gr.addColorStop(1, 'rgba(0,0,0,0)'); ``
 
-…half dark just outside (the penumbra), fading to nothing at the edge.
+…half dark right outside (the penumbra), fading to nothing at the edge.
 
 ### `g2.fillStyle = gr; g2.beginPath(); g2.arc(0, 0, ry, 0, Math.PI * 2); g2.fill(); g2.restore();`
 

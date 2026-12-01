@@ -111,7 +111,7 @@ F -= HUMAN_DEPTH * H * s; Fx -= (HUMAN_DEPTH * H * s * (1 - s)) / HUMAN_EDGE;
 - Worked numbers with the humans here: at 10 kg the ground drops by about 0.16; at 44 kg by 1.6; at 100 kg by
   2.7, and past 200 kg by more than 3. The four hills centred above 100 kg are at most about 2.9 tall, even for
   the body plan that suits them best, so with the humans here they are flattened into a crater. The pack-hunter
-  hill, centred at 40 kg, sits just under the line and is only partly squashed, which is why in the "humans stay"
+  hill, centred at 40 kg, sits slightly under the line and is only partly squashed, which is why in the "humans stay"
   world the biggest animals stop at around 40 kg.
 - The second half of the line works out how steep that drop is (the slope `Fx`), which is what the dots feel.
 
