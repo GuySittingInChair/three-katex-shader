@@ -6,7 +6,7 @@
 export const TAXONOMY = [
   {
     group: 'Mathematics',
-    categories: ['Fractals', 'Dynamical Systems', 'Chaos', 'Number Theory', 'Logic', 'Algebraic Art', 'Geometry', 'Topology', 'Functional Analysis', 'Calculus'],
+    categories: ['Fractals', 'Dynamical Systems', 'Chaos', 'Number Theory', 'Logic', 'Algebraic Art', 'Geometry', 'Topology', 'Functional Analysis', 'Calculus', 'Linear Algebra'],
   },
   {
     group: 'Systems',

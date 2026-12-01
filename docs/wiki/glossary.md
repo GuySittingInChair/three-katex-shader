@@ -29,13 +29,19 @@ don't exist yet; until then the link goes to the closest page that does.
   backwards. → [Sampling and aliasing: what snapshots miss](sampling-and-aliasing.md)
 - **alpha**: a colour's fourth number, how solid it is: 1 solid, 0 invisible. → [Colour 1: RGB, three
   numbers](rgb.md)
+- **augmented matrix**: a table of numbers for a linear system: one row per equation, the numbers in front of the unknowns, then the right-hand side after a bar. → [Linear systems: equations that must all be true at once](linear-systems.md)
+- **back-substitution**: once the table is a staircase, solving the last row first and putting each answer back into the rows above it. → [Linear systems: equations that must all be true at once](linear-systems.md)
 - **coefficient**: the number multiplied in front of a power in a polynomial: in 3x² − 5x + 2, the
   coefficients are 3, −5 and 2. → [Taylor series: a curve as a sum of powers](taylor-series.md)
+- **consistent**: a system of equations that has at least one solution (one, or infinitely many). → [Linear systems: equations that must all be true at once](linear-systems.md)
 - **convergence**: a list of answers closing in on one number as it goes on; a series converges where its
   partial sums do, and diverges where they do not. → [Taylor series: a curve as a sum of
   powers](taylor-series.md)
 - **degree (of a polynomial)**: the biggest power in a polynomial: x + x²/2 has degree 2. → [Taylor series: a
   curve as a sum of powers](taylor-series.md)
+- **dependent**: a consistent system with infinitely many solutions, because at least one equation says nothing the others do not. → [Linear systems: equations that must all be true at once](linear-systems.md)
+- **Gaussian elimination**: solving a linear system by row operations that make zeros, left to right, until the last row has one unknown. → [Linear systems: equations that must all be true at once](linear-systems.md)
+- **inconsistent**: a system of equations with no solution; elimination ends in a false row such as 0 = −3. → [Linear systems: equations that must all be true at once](linear-systems.md)
 - **Lagrange bound**: a guaranteed ceiling on how wrong a Taylor polynomial can be: the next term, taken at
   full size. → [Taylor series: a curve as a sum of powers](taylor-series.md)
 - **ångström** (Å): a ten-billionth of a metre, the usual unit for distances between atoms; table salt's repeating cube is 5.64 Å across. → [Lattices and mirrors: crystals and folded paper](lattices-and-mirrors.md)
@@ -440,6 +446,8 @@ don't exist yet; until then the link goes to the closest page that does.
 - **light**: makes solid objects look solid; directional (Sun), ambient (glow), point (bulb), spot (torch),
   hemisphere (sky and ground). → [Drawing in 3D 4: lights](lights.md)
 - **limit**: the number that a list of answers settles on as something shrinks towards nothing; the derivative is the limit of average rates as the gap shrinks. → [Derivatives: how fast something changes right now](derivative.md)
+- **linear equation**: an equation whose unknowns each appear alone, times a plain number, and added, such as x + 2y = 5; with two unknowns its picture is a straight line. → [Linear systems: equations that must all be true at once](linear-systems.md)
+- **linear system**: several linear equations that must all be true at once; a solution is a point on every line. → [Linear systems: equations that must all be true at once](linear-systems.md)
 - **lines (fat lines)**: lines with a fixed width in pixels, from `src/lib/fatLines.js`. → [Drawing in 3D 3:
   lines and points](lines-and-points.md)
 - **local minimum**: a spot that is lower than everywhere nearby, but not the lowest overall; step-by-step
@@ -540,6 +548,7 @@ don't exist yet; until then the link goes to the closest page that does.
   → [Radian628 — Abyssal Bloom: in plain English](sketches/chatgpt-quantum.md)
 - **orthographic camera**: a camera with no perspective; used by flat `shader` sketches. → [Drawing in 3D 1:
   the scene and the camera](scene-and-camera.md)
+- **parabola**: the cup-shaped curve y = ax² + bx + c; exactly one passes through any three points with different x. → [Linear systems: equations that must all be true at once](linear-systems.md)
 - **parallax**: the small yearly shift of a nearby star against the far background, as the Earth goes round
   the Sun; its size gives the distance. → [Parallax: measuring the distance to the
   stars](parallax-and-distance.md)
@@ -569,6 +578,7 @@ don't exist yet; until then the link goes to the closest page that does.
   English](sketches/boysSurface.md)
 - **ping-pong**: drawing back and forth between two hidden pictures, one simulation tick each time. →
   [Simulating on the graphics chip: render targets and ping-pong](render-targets.md)
+- **pivot**: the number in a row that is used to cancel the numbers beneath it during elimination. → [Linear systems: equations that must all be true at once](linear-systems.md)
 - **pixel**: one tiny dot of the screen. → [Shaders: two questions](shaders.md)
 - **plurality voting**: the candidate with the most first choices wins, even without a majority ("first past the
   post"). → [Voting systems: same ballots, different counts](voting-systems.md)
@@ -623,6 +633,7 @@ don't exist yet; until then the link goes to the closest page that does.
   and seeds that make them repeatable](randomness.md)
 - **random walk**: moving by random steps, like a stumbling drunk. → [Diffusion-Limited Aggregation: in plain
   English](sketches/diffusionLimitedAggregation.md)
+- **rank**: how many of a system's equations say something new, counted by the pivots after elimination. → [Linear systems: equations that must all be true at once](linear-systems.md)
 - **rate of change**: how fast something is changing: the change divided by the time it took. The average over a stretch, or the instant rate (the derivative) at one moment. → [Derivatives: how fast something changes right now](derivative.md)
 - **ray tracing**: working out a picture by following individual rays of light step by step through a scene. →
   [Mirage: in plain English](sketches/mirage.md). Path tracing is a kind of ray tracing. → [Path tracing: light that bounces](path-tracing.md)
@@ -677,6 +688,7 @@ don't exist yet; until then the link goes to the closest page that does.
   buzzing alarm or a dentist's drill. → [Black Hole Ripples: in plain English](sketches/blackHoleRipples.md)
 - **rounding error**: the tiny mistake (about 1 part in 10 million billion) a computer makes on every sum. →
   [Kuramoto–Sivashinsky: the bug that froze the flame](sketches/kuramotoSivashinsky-fix.md)
+- **row operation**: a rewrite of a system that cannot change its solutions: swap two rows, or take a multiple of one row away from another. → [Linear systems: equations that must all be true at once](linear-systems.md)
 - **rubble pile**: a moon or asteroid made of loose boulders held together only by their own gravity. → [Roche
   Limit Shredder: in plain English](sketches/rocheShredder.md)
 - **saddle**: a surface curving up one way and down the other, like a pringle. → [Enneper Surface: in plain
@@ -835,6 +847,7 @@ don't exist yet; until then the link goes to the closest page that does.
 - **uniform**: a number handed from JavaScript to a shader, the same for every pixel. → [Uniforms: knobs
   passed in from JavaScript](uniforms.md)
 - **unit cell**: the smallest block of a repeating pattern that builds the whole thing when copied along the lattice: a tile of a floor, a cube of salt. → [Lattices and mirrors: crystals and folded paper](lattices-and-mirrors.md)
+- **unknown**: a number the equations are asking for, such as x and y in x + 2y = 5. → [Linear systems: equations that must all be true at once](linear-systems.md)
 - **update**: the step that runs on every frame. → [The frame loop: setup, update, dispose](frame-loop.md)
 - **uTime, uResolution**: the two uniforms every `shader` sketch gets for free: the time and the screen size.
   → [Uniforms: knobs passed in from JavaScript](uniforms.md)

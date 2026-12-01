@@ -15,7 +15,7 @@ project's code and explains them one at a time.
 - A **walkthrough** is a wiki page that tours one sketch: what you see, the idea behind it, and its most
   important lines of code.
 - The buttons along the bottom of a sketch open **panels**. **Explain** shows that sketch's walkthrough, if it
-  has one yet (88 sketches do), and the expert notes. **Code** shows the sketch's code; in its **Read** view,
+  has one yet (89 sketches do), and the expert notes. **Code** shows the sketch's code; in its **Read** view,
   underlined words are links to these pages, and lines a wiki page explains are marked with a link back to
   that explanation. **Params** holds the sliders.
 - **Claude** is the AI that writes and maintains this project and this wiki.
@@ -74,7 +74,7 @@ There's also an expert guide, `docs/guide.md`, written for programmers. It shows
 
 ## 4. Drawing in 2D
 
-- [The 2D stage: drawing flat pictures with a glow](stage-2d.md) (41 sketches)
+- [The 2D stage: drawing flat pictures with a glow](stage-2d.md) (42 sketches)
 - *(planned)* Flat `shader` pictures and their coordinates; drawing on a hidden canvas (`CanvasTexture`, 12
   sketches).
 
@@ -126,6 +126,7 @@ equation](motion-and-latex.md).
 - [Monte Carlo: finding answers by averaging random tries](monte-carlo.md)
 - [Derivatives: how fast something changes right now](derivative.md)
 - [Taylor series: a curve as a sum of powers](taylor-series.md)
+- [Linear systems: equations that must all be true at once](linear-systems.md)
 - *(planned)* Blending and clamping, angles and radians, complex numbers, loops that refine a guess
 (Newton's method), vectors, escape-time fractals.
 
@@ -254,6 +255,7 @@ sketches, with which ones are done, is at the end of [Survey of the project](_su
 | [Path Tracing in Flatland](sketches/pathTracingFlatland.md) | Light bouncing at random around a flat red, green and white room: shadows that are not black, colour bleeding, and noise shrinking as 1/√N |
 | [Derivatives: Slope at a Moment](sketches/derivativeSlope.md) | A dropped ball's average speed closing in on its speed at one instant, a curve zoomed into a line, a car's speedometer against its average, and a corner with no slope |
 | [Taylor Series: Polynomials That Hug a Curve](sketches/taylorSeries.md) | Sine, cosine and eˣ rebuilt as polynomials one term at a time, a curve no polynomial can follow past x = 1, and how the error shrinks, or first grows, with more terms |
+| [Solving Linear Systems: Where the Lines Meet](sketches/linearSystems.md) | Two lines crossing and a row operation that turns one without moving the meeting point, parallel lines with no solution, one line twice, three unknowns solved on a table, and the parabola through three points |
 | [The Wagon-Wheel Effect](sketches/wagonWheel.md) | A filmed wheel freezes and turns backwards: aliasing and the Nyquist limit |
 
 ## 16. [Glossary](glossary.md)
