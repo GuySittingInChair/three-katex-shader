@@ -11,7 +11,7 @@ File: `src/sketches/pathTracingFlatland.js` · Mode: 3d (drawn on the [2D stage]
 ## What you see
 
 A square room seen from the side: a red wall on the left, a green wall on the right, white floor and ceiling,
-a grey box standing on the floor, and a bright panel (the lamp) on the right wall. A white dot just under the
+a grey box standing on the floor, and a bright panel (the lamp) on the right wall. A white dot close under the
 ceiling is the camera. Four views follow one another, about a minute and a half in all.
 
 1. **One path** (24 seconds). A ray leaves the camera, looking at one spot on the floor, in the shadow of the
