@@ -30,8 +30,10 @@ don't exist yet; until then the link goes to the closest page that does.
 - **alpha**: a colour's fourth number, how solid it is: 1 solid, 0 invisible. → [Colour 1: RGB, three
   numbers](rgb.md)
 - **angle defect (bend)**: a corner's shortfall from a full turn: 360° minus the angles of the faces that meet there (a cube corner: 360° − 270° = 90°). Over a closed surface of flat faces, the bends add up to 360° × (V − E + F). → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
+- **attractor**: a state, or set of states, that a system settles onto or keeps circling whatever its start; the Lorenz butterfly is one. → [The Lorenz system: a butterfly from three equations](lorenz-system.md)
 - **augmented matrix**: a table of numbers for a linear system: one row per equation, the numbers in front of the unknowns, then the right-hand side after a bar. → [Linear systems: equations that must all be true at once](linear-systems.md)
 - **back-substitution**: once the table is a staircase, solving the last row first and putting each answer back into the rows above it. → [Linear systems: equations that must all be true at once](linear-systems.md)
+- **butterfly effect**: the idea that a tiny change at the start, such as a butterfly's wingbeat, can grow into a large difference later; another name for sensitive dependence. → [Lyapunov exponents: how fast neighbours part](lyapunov-exponents.md)
 - **classification of surfaces**: the standard theorem that every closed, connected, two-sided surface is a ball with some number of handles, so its Euler characteristic 2 − 2g tells you which one it is. → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
 - **closed surface**: a surface with no rim: every edge of its mesh is shared by exactly two faces, as on a ball or a doughnut. → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
 - **coefficient**: the number multiplied in front of a power in a polynomial: in 3x² − 5x + 2, the
@@ -41,20 +43,29 @@ don't exist yet; until then the link goes to the closest page that does.
 - **convergence**: a list of answers closing in on one number as it goes on; a series converges where its
   partial sums do, and diverges where they do not. → [Taylor series: a curve as a sum of
   powers](taylor-series.md)
+- **cycle (repeating values)**: a list of values a rule visits again and again in order, such as boom, bust, boom, bust. → [The logistic map: one rule, one dial, every kind of behaviour](logistic-map.md)
 - **degree (of a polynomial)**: the biggest power in a polynomial: x + x²/2 has degree 2. → [Taylor series: a
   curve as a sum of powers](taylor-series.md)
 - **dependent**: a consistent system with infinitely many solutions, because at least one equation says nothing the others do not. → [Linear systems: equations that must all be true at once](linear-systems.md)
+- **differential equation**: a rule saying how fast something is changing, based on where it is now; the Lorenz system is three of them. → [The Lorenz system: a butterfly from three equations](lorenz-system.md)
 - **disc (topology)**: a flat patch with no hole in it, like a coin; the counting rule V − E + F needs every face to be one. → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
+- **e (Euler's number)**: a fixed constant, about 2.718, which lets "multiplied by the same factor every step" be written as a rate that adds up: a factor of 2 is e to the power 0.693. → [Exponential growth and logarithms: the maths of "times, times, times"](exponential-growth-and-logs.md)
 - **Euler characteristic**: the number (corners) − (edges) + (faces) of a mesh on a surface; it is the same for every mesh of that surface: 2 for a ball, 0 for a doughnut, 2 − 2g for g holes. Written χ. → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
+- **exponential growth**: growth by multiplying by the same factor again and again, so the quantity changes faster the bigger it already is (and shrinks the same way if the factor is below 1). → [Exponential growth and logarithms: the maths of "times, times, times"](exponential-growth-and-logs.md)
+- **factor (multiplier)**: the number you multiply by at each step; above 1 grows, below 1 shrinks, exactly 1 changes nothing. → [Exponential growth and logarithms: the maths of "times, times, times"](exponential-growth-and-logs.md)
 - **feasible region**: the set of all plans that obey every limit; in a linear program it is a flat shape with straight edges and corners. → [Linear programming: the best choice under straight-line limits](linear-programming.md)
+- **fixed point (resting point)**: a state the rule leaves unchanged, such as a population of 0.6429 at r = 2.8; also called a steady value. → [The logistic map: one rule, one dial, every kind of behaviour](logistic-map.md)
 - **Gauss–Bonnet theorem**: the fact that the curvature of a closed smooth surface, added up over all of it, is 2π times its Euler characteristic. → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
 - **Gaussian elimination**: solving a linear system by row operations that make zeros, left to right, until the last row has one unknown. → [Linear systems: equations that must all be true at once](linear-systems.md)
 - **genus**: the number of holes (handles) of a closed surface: a ball has 0, a doughnut or a coffee mug 1. → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
+- **growth rate (per step)**: the natural logarithm of the factor a quantity is multiplied by each step: 0.693 means doubling, 0 means no change, −0.223 means shrinking by a fifth. A Lyapunov exponent is one. → [Exponential growth and logarithms: the maths of "times, times, times"](exponential-growth-and-logs.md)
 - **inconsistent**: a system of equations with no solution; elimination ends in a false row such as 0 = −3. → [Linear systems: equations that must all be true at once](linear-systems.md)
 - **inequality**: a rule that one side must be at most (≤) or at least (≥) the other, such as 6x + 4y ≤ 24; its picture is one side of a line. → [Linear programming: the best choice under straight-line limits](linear-programming.md)
 - **infeasible**: a linear program whose limits contradict each other, so no plan obeys them all and the feasible region is empty. → [Linear programming: the best choice under straight-line limits](linear-programming.md)
 - **Lagrange bound**: a guaranteed ceiling on how wrong a Taylor polynomial can be: the next term, taken at
   full size. → [Taylor series: a curve as a sum of powers](taylor-series.md)
+- **Lorenz system**: three linked equations from a 1963 toy model of air heated from below; with the classic settings its point wanders for ever on a butterfly-shaped path and never repeats. → [The Lorenz system: a butterfly from three equations](lorenz-system.md)
+- **Lyapunov exponent**: the number λ that says how fast two nearly identical starts drift apart: the gap is multiplied by about e^λ per step. Positive means chaos, negative means settling. → [Lyapunov exponents: how fast neighbours part](lyapunov-exponents.md)
 - **mesh edge**: a straight line between two corners of a mesh, shared by two faces on a closed surface. → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
 - **mesh face**: one flat piece of a mesh, such as a triangle or a square, bounded by edges. → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
 - **ångström** (Å): a ten-billionth of a metre, the usual unit for distances between atoms; table salt's repeating cube is 5.64 Å across. → [Lattices and mirrors: crystals and folded paper](lattices-and-mirrors.md)
@@ -137,8 +148,7 @@ don't exist yet; until then the link goes to the closest page that does.
   nobody labelled](clustering.md)
 - **Chandra**: NASA's X-ray space telescope, in orbit since 1999; it photographs X-rays from hot gas and other
   violent places. → [Sounds of Space: in plain English](sketches/soundsOfSpace.md)
-- **chaos**: behaviour that never settles and where tiny changes lead to completely different results. →
-  [Bifurcation Diagram: in plain English](sketches/bifurcationDiagram.md)
+- **chaos**: behaviour that follows fixed rules, with no dice, but never settles or repeats, because tiny differences in the start grow until the futures differ completely; it has a positive Lyapunov exponent. → [Lyapunov exponents: how fast neighbours part](lyapunov-exponents.md)
 - **clamp**: keep a number between a lowest and highest value. → [GLSL basics: reading a
   shader](glsl-basics.md)
 - **Clifford torus**: the perfectly balanced doughnut in the Hopf fibration, where every pair of its circles
@@ -477,8 +487,7 @@ don't exist yet; until then the link goes to the closest page that does.
 - **logic gate**: a tiny circuit that takes bits in and gives a bit out by a fixed rule, such as AND, OR or NOT.
   → [Boolean logic: thinking in 1s and 0s](boolean-logic.md)
 - **logistic growth**: growth that is fast while there is plenty of room and slows to a stop as the room runs out, tracing an S-shaped curve; it is fastest when half full. → [Derivatives: how fast something changes right now](derivative.md)
-- **logistic map**: the simplest rule for a population that grows but crowds itself. → [Bifurcation Diagram:
-  in plain English](sketches/bifurcationDiagram.md)
+- **logistic map**: the simplest rule for a population that grows but crowds itself: next = r × this × (1 − this). Turning r takes it from steady to cycles to chaos. → [The logistic map: one rule, one dial, every kind of behaviour](logistic-map.md)
 - **loop (`for`)**: repeat a block of code a set number of times. → [Reading JavaScript 3: decisions (`if`)
   and loops (`for`)](js-decisions-and-loops.md)
 - **loss**: one number saying how wrong a model's answers are on its examples; training tries to make it small.
@@ -531,6 +540,7 @@ don't exist yet; until then the link goes to the closest page that does.
   English](sketches/stereographicMobius.md)
 - **NAND gate**: a logic gate whose output is 0 only when both inputs are 1; every other gate can be built from
   it. → [Boolean logic: thinking in 1s and 0s](boolean-logic.md)
+- **natural logarithm (ln)**: the power of e that gives a number: ln 2 = 0.693, ln 10 = 2.303, ln 1 = 0, and below 1 it is negative. It turns multiplying into adding. → [Exponential growth and logarithms: the maths of "times, times, times"](exponential-growth-and-logs.md)
 - **neural network**: a formula built from layers of simple units with many adjustable numbers, tuned on
   examples by gradient descent. → [Neural networks: a formula that tunes itself](neural-networks.md)
 - **neuron**: a nerve cell, which collects signals and fires when they add up past a threshold. → [Fly
@@ -558,6 +568,7 @@ don't exist yet; until then the link goes to the closest page that does.
   [Noise: randomness that looks natural](noise.md)
 - **Ollama**: a program that runs AI models on your own computer, with no internet and no account. → [Getting
   a second opinion on an explanation](getting-a-second-opinion.md)
+- **orbit (of a rule)**: the list of values you get by applying a rule over and over from a start: 0.2, 0.64, 0.9216 … → [The logistic map: one rule, one dial, every kind of behaviour](logistic-map.md)
 - **orbit controls**: drag to turn the camera around the scene's centre. → [Drawing in 3D 5: how the camera
   moves](camera-and-controls.md)
 - **orbit trap**: a tally of how often a point passes near a chosen shape while being folded; used for colour.
@@ -582,6 +593,8 @@ don't exist yet; until then the link goes to the closest page that does.
   [Generative Synth: in plain English](sketches/generativeSynth.md)
 - **perihelion**: an orbit's closest point to the Sun (or star). → [Kepler's Pizza: in plain
   English](sketches/keplersPizza.md)
+- **period doubling**: the way, as a dial is turned up, a steady value splits into a two-step cycle, then four, eight, and so on, faster each time, until chaos. → [The logistic map: one rule, one dial, every kind of behaviour](logistic-map.md)
+- **periodic window**: a calm stretch inside the chaotic range of a dial, where the rule is back to a repeating cycle, such as the three-year cycle near r = 3.83. → [The logistic map: one rule, one dial, every kind of behaviour](logistic-map.md)
 - **periodogram**: a test of which rhythm fits a record best: try every possible period and score each one. →
   [The Sun's Eleven-Year Heartbeat: in plain English](sketches/sunCycle.md)
 - **permutation**: one way of putting a set of things in order, or the rearrangement that produces it; n things
@@ -614,6 +627,7 @@ don't exist yet; until then the link goes to the closest page that does.
   powers](taylor-series.md)
 - **power (of a number)**: a number multiplied by itself some number of times: x² is x × x, x³ is x × x × x. →
   [Taylor series: a curve as a sum of powers](taylor-series.md)
+- **prediction horizon**: how far ahead a forecast stays useful when the start has an error: (1 ÷ λ) × ln(tolerable error ÷ starting error). Ten times better data buys only (ln 10) ÷ λ more. → [Lyapunov exponents: how fast neighbours part](lyapunov-exponents.md)
 - **prime number**: a whole number greater than 1 that can only be divided exactly by 1 and itself: 2, 3, 5,
   7, 11, …. → [Riemann Zeta Zero Hunter: in plain English](sketches/zetaZeroHunter.md)
 - **Prisoner's Dilemma**: a two-player game where cheating always pays more for you, yet two cheats do worse
@@ -732,6 +746,7 @@ don't exist yet; until then the link goes to the closest page that does.
 - **semitone**: the smallest step in Western music, from one piano key to the very next (white or black); 12
   make an octave, and each multiplies the pitch by about 1.06. → [Black Hole Ripples: in plain
   English](sketches/blackHoleRipples.md)
+- **sensitive dependence on initial conditions**: the property that a tiny difference between two starts grows quickly until their futures differ completely; the mark of chaos. → [Lyapunov exponents: how fast neighbours part](lyapunov-exponents.md)
 - **sequential scale**: a colour scale running dark to light in one direction, for "how much". → [Colour 4:
   colour scales for data, and how they are chosen](colour-scales.md)
 - **setup**: the build-once step when a sketch starts. → [The frame loop: setup, update,
