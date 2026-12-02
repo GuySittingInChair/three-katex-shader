@@ -7,7 +7,7 @@ import { caption } from '../lib/bit.js';
 // to live apart: with τ = 1/3 everyone is content as a minority of a third. Yet the town sorts itself into
 // large single-colour districts.
 // Checked in Node (50 × 50, 45% each group, 10% empty, 20 runs each): the average share of like neighbours
-// starts at 50%. With τ = 0.25 it ends at 58%; τ = 0.34, 77% (everyone happy after about 12 rounds); τ = 0.5,
+// starts at 50%. With τ = 0.25 it ends at 58%; τ = 0.34, 77% (everyone happy after 11 to 16 rounds; tests/agentBasedModels.test.mjs); τ = 0.5,
 // 87%; τ = 0.6, 97% (slowly); τ = 0.8, nobody can be satisfied, everyone keeps moving and it stays at 51%.
 // see docs/wiki/sketches/schellingSegregation.md · docs/wiki/agent-based-models.md
 
