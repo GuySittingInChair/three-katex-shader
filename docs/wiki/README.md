@@ -133,8 +133,8 @@ equation](motion-and-latex.md).
 - [The logistic map: one rule, one dial, every kind of behaviour](logistic-map.md)
 - [The Lorenz system: a butterfly from three equations](lorenz-system.md)
 - [Exponential growth and logarithms: the maths of "times, times, times"](exponential-growth-and-logs.md)
-- *(planned)* Blending and clamping, angles and radians, complex numbers, loops that refine a guess
-(Newton's method), vectors, escape-time fractals.
+- [Complex numbers and escape-time fractals](complex-numbers-and-fractals.md) (the Mandelbrot and Julia sets, smooth colours, and the perturbation trick behind 30-decade deep zooms)
+- *(planned)* Blending and clamping, angles and radians, loops that refine a guess (Newton's method), vectors.
 
 ## 10. Simulation
 Forces, particles, and stepping forward in time.
@@ -267,6 +267,7 @@ sketches, with which ones are done, is at the end of [Survey of the project](_su
 | [Euler Characteristic and Genus: V − E + F](sketches/eulerCharacteristic.md) | Count the corners, edges and faces of cubes, finer and finer spheres, trays with holes and doughnut grids: V − E + F is 2, 2, 2 … then 0, −2, −4, a bowl and a ring-shaped face show where the rule stops, and you can add handles and watch χ fall by 2 each time |
 | [Lyapunov Exponents: How Fast Neighbours Part](sketches/lyapunovExponents.md) | Two copies a hair apart: the gap doubling every step in the logistic map (λ = ln 2) and shrinking in a settled one, λ as the average log of the slope, the curve of λ against r turning positive at 3.57, a cloud of starts stretching across the Lorenz butterfly, and why ten times better data buys only 2.5 more time units |
 | [Double Pendulum](sketches/doublePendulum.md) | Three pendulums released one atom apart, identical for 12 seconds and then pulled apart by chaos; RK4 keeps their energy to a billionth of a joule |
+| [Perturbation Dive](sketches/perturbationDive.md) | A dive 30 powers of ten into the Mandelbrot set with 7-digit numbers: one exact reference path, every pixel tracking only its difference from it |
 | [The Wagon-Wheel Effect](sketches/wagonWheel.md) | A filmed wheel freezes and turns backwards: aliasing and the Nyquist limit |
 
 ## 16. [Glossary](glossary.md)

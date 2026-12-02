@@ -3,6 +3,7 @@ import { phaseOf, smooth } from '../lib/motion.js';
 import { caption } from '../lib/bit.js';
 
 // A dive 30 decades into the Mandelbrot set, on a GPU whose numbers run out at about 7 digits.
+// see docs/wiki/complex-numbers-and-fractals.md
 //
 // The modern trick (K. I. Martin's SuperFractalThing, 2013; Kalles Fraktaler; Zhuoran's rebasing, 2021):
 // perturbation. Don't iterate each pixel's c directly. Iterate one reference point c₀ exactly, and for each
@@ -51,7 +52,7 @@ const cdiv = (a, b) => {
 };
 const csub = (a, b) => [a[0] - b[0], a[1] - b[1]];
 
-function orbit(c, n) {
+export function orbit(c, n) {
   let z = [0, 0];
   let dz = [0, 0];
   const Z = [z];
@@ -78,12 +79,12 @@ function misiurewicz(guess) {
   return c;
 }
 
-const C0 = misiurewicz([-1.2555819767538616, 0.4020388592658135]);
-const REF = orbit(C0, K + P).Z;               // Z₀ … Z₇, with Z₇ = Z₅
-const LAMBDA = cmul([2 * REF[K][0], 2 * REF[K][1]], [2 * REF[K + 1][0], 2 * REF[K + 1][1]]);
-const LAM_ABS = Math.hypot(LAMBDA[0], LAMBDA[1]);
-const LAM_ARG = Math.atan2(LAMBDA[1], LAMBDA[0]);
-const CYCLE_ERR = Math.hypot(REF[K + P][0] - REF[K][0], REF[K + P][1] - REF[K][1]);
+export const C0 = misiurewicz([-1.2555819767538616, 0.4020388592658135]);
+export const REF = orbit(C0, K + P).Z;               // Z₀ … Z₇, with Z₇ = Z₅
+export const LAMBDA = cmul([2 * REF[K][0], 2 * REF[K][1]], [2 * REF[K + 1][0], 2 * REF[K + 1][1]]);
+export const LAM_ABS = Math.hypot(LAMBDA[0], LAMBDA[1]);
+export const LAM_ARG = Math.atan2(LAMBDA[1], LAMBDA[0]);
+export const CYCLE_ERR = Math.hypot(REF[K + P][0] - REF[K][0], REF[K + P][1] - REF[K][1]);
 
 const SCALES = [
   [1e25, 'a galaxy cluster'], [1e21, 'a galaxy'], [1e16, 'a few light years'], [1e12, 'the solar system'],

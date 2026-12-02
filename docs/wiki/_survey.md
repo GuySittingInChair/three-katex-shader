@@ -68,7 +68,7 @@ Spectra, Synthesis, Vector Fields, Visualization, Voxels and Waveforms.
 | Measuring chaos: Lyapunov exponents (average log of the slope, pairs of neighbours, clouds of starts, the three exponents of the Lorenz system, the prediction horizon) | 1 (Lyapunov Exponents) | [Lyapunov exponents: how fast neighbours part](lyapunov-exponents.md), [The logistic map](logistic-map.md), [The Lorenz system](lorenz-system.md), [Exponential growth and logarithms](exponential-growth-and-logs.md) |
 | Simulating on the GPU by rendering back and forth (`WebGLRenderTarget`) | 5 | [Simulating on the graphics chip: render targets and ping-pong](render-targets.md) |
 | Ray marching distance fields (3D shapes drawn by a shader) | 13 | [raymarching.md](raymarching.md) |
-| Escape-time fractals (repeat z → z² + c) | many of the 43 fractals | *(planned: math)* |
+| Escape-time fractals (repeat z → z² + c) | many of the 43 fractals | [Complex numbers and escape-time fractals](complex-numbers-and-fractals.md) |
 | Surfaces that change shape on the GPU (`src/lib/morphSurface.js`) | 5 | [Drawing in 3D 2: mesh, geometry and material](mesh-geometry-material.md) |
 | Stepping a simulation forward in time (Euler, Runge–Kutta, Verlet) | about 20 | [Simulation: stepping forward in time](simulation.md) |
 | Loops that refine a guess (Newton's method) | 10 | *(planned: math)* |
@@ -372,7 +372,7 @@ day. "Walkthrough" links to the plain-English page where one exists.
 | 2026-10-19 | `keplersPizza.js` | Kepler's Pizza | 3d | Physics | [walkthrough](sketches/keplersPizza.md) |
 | 2026-10-19 | `kleinianNecklace.js` | Kleinian Necklace | 3d | Fractals |  |
 | 2026-10-19 | `mandelbox.js` | Mandelbox | shader | Fractals |  |
-| 2026-10-19 | `perturbationDive.js` | Perturbation Dive | shader | Fractals |  |
+| 2026-10-19 | `perturbationDive.js` | Perturbation Dive | shader | Fractals | [walkthrough](sketches/perturbationDive.md) |
 | 2026-10-19 | `pseudoKleinian.js` | Pseudo-Kleinian | shader | Fractals |  |
 | 2026-10-21 | `bristolSpecimen.js` | Bristol Specimen | 3d | Biology |  |
 | 2026-11-10 | `asteroidBelt.js` | Every Asteroid We've Numbered | 3d | Astronomy |  |

@@ -169,7 +169,7 @@ don't exist yet; until then the link goes to the closest page that does.
 - **comment**: a note for people, after `//` or between `/*` and `*/`, ignored by the computer. → [Reading
   JavaScript 1: values, names and comments](js-values-and-variables.md)
 - **complex number**: two numbers bundled together, like a position across and up, that can be multiplied. →
-  [Audio-Reactive Julia Set: in plain English](sketches/audioReactiveJulia.md) (math page *(planned)*)
+  [Audio-Reactive Julia Set: in plain English](sketches/audioReactiveJulia.md) (math page *(planned)*) · [Complex numbers and escape-time fractals](complex-numbers-and-fractals.md)
 - **compression**: storing information in fewer bits by squeezing out repetition and predictability. → [She
   Sells Sea Shells, Compressed: in plain English](sketches/huffmanSeaShells.md)
 - **Condorcet winner**: the candidate who would beat every other one in a head-to-head vote; sometimes there
@@ -264,7 +264,7 @@ don't exist yet; until then the link goes to the closest page that does.
 - **equilibrium price**: the price at which the quantity buyers want equals the quantity sellers offer; where
   supply meets demand. → [Supply and demand: where the price comes from](supply-and-demand.md)
 - **escape time**: how many rounds of a rule a point survives before flying off; it colours most fractals. →
-  [Audio-Reactive Julia Set: in plain English](sketches/audioReactiveJulia.md)
+  [Audio-Reactive Julia Set: in plain English](sketches/audioReactiveJulia.md) · [Complex numbers and escape-time fractals](complex-numbers-and-fractals.md)
 - **Euler's method**: the simplest way to step a simulation forward: new value = old value + speed × time
   step. → [Kuramoto–Sivashinsky: in plain English](sketches/kuramotoSivashinsky.md)
 - **event file**: an X-ray telescope's raw data: a list of every single X-ray particle that hit the camera, with
@@ -428,7 +428,7 @@ don't exist yet; until then the link goes to the closest page that does.
   data (`fetch`, `Promise`, `await`)](js-promises-and-fetch.md)
 - **Julia set**: under the rule "square it, add c", the points that never fly off fill a shape (the *filled*
   Julia set); the Julia set is that shape's edge, where the fine lace is. → [Audio-Reactive Julia Set: in
-  plain English](sketches/audioReactiveJulia.md)
+  plain English](sketches/audioReactiveJulia.md) · [Complex numbers and escape-time fractals](complex-numbers-and-fractals.md)
 - **Kardashev scale**: a ranking of civilizations by power: I uses all the sunlight reaching its planet, II all of its star, III a galaxy; humanity is about 0.73. → [Technosignatures and the Kardashev scale](technosignatures.md)
 - **Kawasaki's theorem**: a corner of creases folds flat only if its angles, taken alternately, add up to 180°. → [Lattices and mirrors: crystals and folded paper](lattices-and-mirrors.md)
 - **k-means**: a clustering method: points join their nearest centre, centres move to the middle of their
@@ -506,6 +506,7 @@ don't exist yet; until then the link goes to the closest page that does.
 - **Maekawa's theorem**: at every corner of a flat fold, the mountain folds and valley folds differ in number by exactly 2. → [Lattices and mirrors: crystals and folded paper](lattices-and-mirrors.md)
 - **magnetar**: a pulsar with an extremely strong magnetic field, usually spinning slowly (once every few
   seconds). → [Sounds of Space: in plain English](sketches/soundsOfSpace.md)
+- **Mandelbrot set**: the points c for which repeating "square it, add c" from 0 never flies off; its edge is the famous infinitely detailed boundary. → [Complex numbers and escape-time fractals](complex-numbers-and-fractals.md)
 - **Manhattan distance**: the distance between two points counted in straight-line moves along a grid, across
   plus up, like walking city blocks. → [Pathfinding Race: in plain English](sketches/pathfindingRace.md)
 - **material**: how a surface looks: colour, gloss, how it reacts to light. → [Drawing in 3D 2: mesh, geometry
@@ -527,6 +528,7 @@ don't exist yet; until then the link goes to the closest page that does.
 - **mirage**: an image displaced by light bending through layers of air at different temperatures: a 'puddle'
   on a hot road, or ships looming over a cold sea. → [Mirage: in plain English](sketches/mirage.md)
 - **mirror plane**: a flat plane through a shape or crystal that it looks the same reflected in (a mirror line, in 2D); salt has 9. → [Lattices and mirrors: crystals and folded paper](lattices-and-mirrors.md)
+- **Misiurewicz point**: a point c whose path under "square it, add c" lands exactly on a loop after a few steps; near it the Mandelbrot set repeats itself. → [Complex numbers and escape-time fractals](complex-numbers-and-fractals.md)
 - **Miura-ori**: a fold pattern of parallelograms, designed by Koryo Miura for packing solar panels; it folds in one motion and shrinks both ways at once. → [Folding a Crystal: in plain English](sketches/foldingCrystal.md)
 - **mountain and valley folds**: a mountain fold points up at you like a ridge, a valley fold dips away like a gutter; turning the paper over swaps them. → [Lattices and mirrors: crystals and folded paper](lattices-and-mirrors.md)
 - **murmuration**: a huge flock of starlings swirling as one at dusk. → [Hawks and Boids: in plain
@@ -607,6 +609,7 @@ don't exist yet; until then the link goes to the closest page that does.
   have n! of them. → [Permutations: every way to put things in order](permutations.md)
 - **perspective camera**: a camera where far things look smaller, like real life. → [Drawing in 3D 1: the
   scene and the camera](scene-and-camera.md)
+- **perturbation** (deep zoom): following one exact reference path and having each pixel track only its tiny difference from it, so 7-digit numbers can zoom 30 powers of ten deep. → [Complex numbers and escape-time fractals](complex-numbers-and-fractals.md)
 - **phase**: how far through a loop we are, from 0 to 1. → [Motion and the live equation](motion-and-latex.md)
 - **photon orbit**: the distance (3 mass units) at which light can circle a black hole. → [Black Hole Lensing:
   in plain English](sketches/blackHoleLensing.md)
@@ -791,6 +794,7 @@ don't exist yet; until then the link goes to the closest page that does.
   English](sketches/smallWorld.md)
 - **Smarr relation**: an identity linking a black hole's mass to its temperature, entropy, spin and angular
   velocity; in five dimensions, ⅔M = TS + ΩJ. → [Dark Saturn: in plain English](sketches/darkSaturn.md)
+- **smooth iteration count**: an escape time in fractions of a step, n + 1 − log₂(log |z|), which turns colour stripes into smooth gradients. → [Complex numbers and escape-time fractals](complex-numbers-and-fractals.md)
 - **smooth minimum** (smin): like taking the smaller of two numbers, but rounded off where they are close, so shapes melt into each other. → [Ray marching: 3D shapes drawn by a shader](raymarching.md)
 - **smoothstep**: a soft switch from 0 to 1 between two values. → [GLSL basics: reading a
   shader](glsl-basics.md)
