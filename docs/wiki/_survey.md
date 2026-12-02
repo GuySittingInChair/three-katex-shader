@@ -70,7 +70,7 @@ Spectra, Synthesis, Vector Fields, Visualization, Voxels and Waveforms.
 | Ray marching distance fields (3D shapes drawn by a shader) | 13 | [raymarching.md](raymarching.md) |
 | Escape-time fractals (repeat z → z² + c) | many of the 43 fractals | *(planned: math)* |
 | Surfaces that change shape on the GPU (`src/lib/morphSurface.js`) | 5 | [Drawing in 3D 2: mesh, geometry and material](mesh-geometry-material.md) |
-| Stepping a simulation forward in time (Euler, Runge–Kutta, Verlet) | about 20 | *(planned: simulation)* |
+| Stepping a simulation forward in time (Euler, Runge–Kutta, Verlet) | about 20 | [Simulation: stepping forward in time](simulation.md) |
 | Loops that refine a guess (Newton's method) | 10 | *(planned: math)* |
 | Realistic scenes (`src/lib/environment.js`) | 9 | *(planned)*; also docs/guide.md §13 |
 | The comedy formula (`src/lib/bit.js`) | 33 | docs/guide.md §12 |
@@ -336,7 +336,7 @@ day. "Walkthrough" links to the plain-English page where one exists.
 | 2026-10-04 | `rabbitsVsFoxes.js` | Rabbits vs Foxes | 3d | Biology |  |
 | 2026-10-04 | `robotPicksAShape.js` | Robot Picks a Shape | shader | Algebraic Art |  |
 | 2026-10-05 | `cellularFlame.js` | Cellular Flame | 3d | Chaos |  |
-| 2026-10-05 | `doublePendulum.js` | Double Pendulum | 3d | Chaos |  |
+| 2026-10-05 | `doublePendulum.js` | Double Pendulum | 3d | Chaos | [walkthrough](sketches/doublePendulum.md) |
 | 2026-10-05 | `giantsCauseway.js` | Giant's Causeway | 3d | Geometry |  |
 | 2026-10-05 | `ksSoapFilm.js` | Kuramoto–Sivashinsky Soap Film | shader | Optics |  |
 | 2026-10-05 | `ksSpacetime.js` | Kuramoto–Sivashinsky Spacetime | 3d | Chaos |  |

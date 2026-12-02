@@ -31,23 +31,30 @@ import { caption } from '../lib/bit.js';
 // Loop (30 s): 25 s of motion in real time, a 4 s rewind (the equations are
 // time-reversible; the rewind replays the recorded motion), 1 s held still.
 
-const G = 9.81;
-const L = 0.3;
+export const G = 9.81;
+export const L = 0.3;
 const M = 1;
-const H = 2e-4;
-const START = [2.4, 2.0];
+const H = 2e-4;                          // the step asked for; STEP below is the one used
+export const START = [2.4, 2.0];
 const ATOM = 1e-10;
-const EPS = ATOM / L;                    // θ₂ offset that moves the tip one atom
+export const EPS = ATOM / L;                    // θ₂ offset that moves the tip one atom
 const RUN = 25;
 const REWIND = 4;
 const PERIOD = 30;
 const RATE = 240;                        // stored samples per second
+// The step actually taken: H rounded so that a whole number of steps (21) fills each stored sample, 1/240 s.
+// (21 steps of exactly 2 × 10⁻⁴ s would be 0.0042 s, not 1/240 = 0.004167 s: the motion ran 0.8% fast.)
+// see docs/wiki/simulation.md
+export const PER = Math.round(1 / (RATE * H));
+export const STEP = 1 / (RATE * PER);    // 1/5040 s ≈ 1.984 × 10⁻⁴ s
 const COLORS = [new THREE.Color(1.4, 0.25, 0.18), new THREE.Color(0.3, 1.3, 0.35), new THREE.Color(0.35, 0.55, 1.5)];
 const PIVOT = new THREE.Vector3(0, 0.78, 0);
 const ARITHMETIC_HORIZON = 16.4;         // s, see above
 const SPACING = 0.022;                   // the three pendulums sit 2.2 cm apart on the axle
 
-function deriv(s) {
+// The equations of motion: how fast each angle and each spin are changing, at the state s = [θ₁, θ₂, θ̇₁, θ̇₂].
+// see docs/wiki/simulation.md
+export function deriv(s) {
   const [t1, t2, w1, w2] = s;
   const d = t1 - t2;
   const den = 3 * M - M * Math.cos(2 * d);
@@ -55,7 +62,8 @@ function deriv(s) {
   const a2 = (2 * Math.sin(d) * (2 * M * w1 * w1 * L + 2 * M * G * Math.cos(t1) + M * w2 * w2 * L * Math.cos(d))) / (L * den);
   return [w1, w2, a1, a2];
 }
-function rk4(s, h) {
+// One step of the classical Runge–Kutta method (RK4): four slopes, averaged 1 : 2 : 2 : 1. see docs/wiki/simulation.md
+export function rk4(s, h) {
   const add = (x, k, c) => [x[0] + c * k[0], x[1] + c * k[1], x[2] + c * k[2], x[3] + c * k[3]];
   const k1 = deriv(s);
   const k2 = deriv(add(s, k1, h / 2));
@@ -63,7 +71,7 @@ function rk4(s, h) {
   const k4 = deriv(add(s, k3, h));
   return [0, 1, 2, 3].map((i) => s[i] + (h / 6) * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]));
 }
-const energy = ([t1, t2, w1, w2]) =>
+export const energy = ([t1, t2, w1, w2]) =>
   M * L * L * (w1 * w1 + 0.5 * w2 * w2 + w1 * w2 * Math.cos(t1 - t2)) - M * G * L * (2 * Math.cos(t1) + Math.cos(t2));
 
 // Integrate all three once and store (θ₁, θ₂, θ̇₁, θ̇₂) at RATE Hz. Done the
@@ -73,12 +81,11 @@ const integrate = () => {
   const samples = RUN * RATE + 1;
   const out = [0, 1, 2].map(() => new Float64Array(samples * 4));
   const offsets = [0, EPS, 2 * EPS];
-  const per = Math.round(1 / (RATE * H));
   out.forEach((arr, p) => {
     let s = [START[0], START[1] + offsets[p], 0, 0];
     for (let i = 0; i < samples; i++) {
       arr.set(s, 4 * i);
-      for (let j = 0; j < per; j++) s = rk4(s, H);
+      for (let j = 0; j < PER; j++) s = rk4(s, STEP);
     }
   });
   return out;

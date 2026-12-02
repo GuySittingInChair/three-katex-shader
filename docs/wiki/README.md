@@ -136,8 +136,9 @@ equation](motion-and-latex.md).
 - *(planned)* Blending and clamping, angles and radians, complex numbers, loops that refine a guess
 (Newton's method), vectors, escape-time fractals.
 
-## 10. Simulation *(planned)*
+## 10. Simulation
 Forces, particles, and stepping forward in time.
+- [Simulation: stepping forward in time](simulation.md) (Euler, semi-implicit Euler and RK4, measured on the Double Pendulum)
 
 ## 11. Maps, the sky and coordinates *(planned)*
 Map projections (Mollweide, gnomonic), sky coordinates, degrees and ℓ.
@@ -265,6 +266,7 @@ sketches, with which ones are done, is at the end of [Survey of the project](_su
 | [Linear Programming: The Best Corner](sketches/linearProgramming.md) | A bakery with limited oven, flour, market and cake tins: limits cutting out a six-cornered region, a profit line sliding to its last corner, the simplex method walking corner to corner, limits with no answer, and what one more oven hour is worth |
 | [Euler Characteristic and Genus: V − E + F](sketches/eulerCharacteristic.md) | Count the corners, edges and faces of cubes, finer and finer spheres, trays with holes and doughnut grids: V − E + F is 2, 2, 2 … then 0, −2, −4, a bowl and a ring-shaped face show where the rule stops, and you can add handles and watch χ fall by 2 each time |
 | [Lyapunov Exponents: How Fast Neighbours Part](sketches/lyapunovExponents.md) | Two copies a hair apart: the gap doubling every step in the logistic map (λ = ln 2) and shrinking in a settled one, λ as the average log of the slope, the curve of λ against r turning positive at 3.57, a cloud of starts stretching across the Lorenz butterfly, and why ten times better data buys only 2.5 more time units |
+| [Double Pendulum](sketches/doublePendulum.md) | Three pendulums released one atom apart, identical for 12 seconds and then pulled apart by chaos; RK4 keeps their energy to a billionth of a joule |
 | [The Wagon-Wheel Effect](sketches/wagonWheel.md) | A filmed wheel freezes and turns backwards: aliasing and the Nyquist limit |
 
 ## 16. [Glossary](glossary.md)

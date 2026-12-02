@@ -578,6 +578,7 @@ don't exist yet; until then the link goes to the closest page that does.
   moves](camera-and-controls.md)
 - **orbit trap**: a tally of how often a point passes near a chosen shape while being folded; used for colour.
   → [Radian628 — Abyssal Bloom: in plain English](sketches/chatgpt-quantum.md)
+- **order of a method**: how fast a simulation method's error shrinks as its steps get shorter: halve the step and a first-order method's error halves, a fourth-order one's falls 16 times. → [Simulation: stepping forward in time](simulation.md)
 - **orientable**: a surface with two distinct sides, so you could paint one side red and the other blue; a ball and a doughnut are, a Möbius strip is not. → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
 - **orthographic camera**: a camera with no perspective; used by flat `shader` sketches. → [Drawing in 3D 1:
   the scene and the camera](scene-and-camera.md)
@@ -749,6 +750,7 @@ don't exist yet; until then the link goes to the closest page that does.
   hot to cold, not back. → [Maxwell's Demon: in plain English](sketches/maxwellsDemon.md)
 - **seed**: a starting number that makes "random" results come out the same every time. → [Random numbers, and
   seeds that make them repeatable](randomness.md)
+- **semi-implicit Euler**: Euler's method with one change, the speed is updated first and the move uses the new speed; its energy wobbles but never drifts. → [Simulation: stepping forward in time](simulation.md)
 - **semitone**: the smallest step in Western music, from one piano key to the very next (white or black); 12
   make an octave, and each multiplies the pitch by about 1.06. → [Black Hole Ripples: in plain
   English](sketches/blackHoleRipples.md)
@@ -773,6 +775,7 @@ don't exist yet; until then the link goes to the closest page that does.
   plain English](sketches/emptyThrone.md)
 - **signed distance function** (SDF): a formula giving the distance from any point to the nearest surface: positive outside, zero on it, negative inside. → [Ray marching: 3D shapes drawn by a shader](raymarching.md)
 - **simplex method**: a way to solve a linear program by walking from corner to corner of the feasible region, always to a neighbour that earns more, until none does. → [Linear programming: the best choice under straight-line limits](linear-programming.md)
+- **simulation state**: everything a simulation needs to know about the present moment, e.g. a pendulum's angles and how fast they are turning. → [Simulation: stepping forward in time](simulation.md)
 - **sine (`sin`)**: a calculation that turns a steadily growing number into a smooth wave between −1 and +1;
   cosine (`cos`) is the same wave a quarter-turn ahead. → [Sine and cosine: the
   wave-makers](sine-and-cosine.md)
@@ -832,6 +835,7 @@ don't exist yet; until then the link goes to the closest page that does.
   English](sketches/cascadingBlackout.md)
 - **swizzling**: picking parts of a GLSL value by letter: `.xy`, `.rgb`, `.xyx`. → [GLSL basics: reading a
   shader](glsl-basics.md)
+- **symplectic method**: a way of stepping a simulation whose energy wobbles slightly but never drifts away, even over millions of steps. → [Simulation: stepping forward in time](simulation.md)
 - **synthesiser**: a machine (here, code) that makes musical tones electronically. → [Generative Synth: in
   plain English](sketches/generativeSynth.md)
 - **tags**: keywords the gallery search looks through. → [The sketch format: every field](sketch-format.md)
@@ -865,6 +869,7 @@ don't exist yet; until then the link goes to the closest page that does.
   side. → [Roche Limit Shredder: in plain English](sketches/rocheShredder.md)
 - **tiling**: covering a floor (or a stranger space) with shapes, no gaps and no overlaps. → [Hyperbolic
   Tiling: in plain English](sketches/hyperbolicTiling.md)
+- **time step**: how far forward in time a simulation jumps at once; shorter steps are more accurate and cost more work. → [Simulation: stepping forward in time](simulation.md)
 - **tipping point**: a threshold past which a system falls into a different state, often one that is hard to
   come back from. → [Climate: the energy balance](climate-energy-balance.md)
 - **tone map**: squeezing very bright colours back into what a screen can show, like a camera does. →
