@@ -29,8 +29,10 @@ don't exist yet; until then the link goes to the closest page that does.
   backwards. → [Sampling and aliasing: what snapshots miss](sampling-and-aliasing.md)
 - **alpha**: a colour's fourth number, how solid it is: 1 solid, 0 invisible. → [Colour 1: RGB, three
   numbers](rgb.md)
+- **angle defect (bend)**: a corner's shortfall from a full turn: 360° minus the angles of the faces that meet there (a cube corner: 360° − 270° = 90°). Over a closed surface of flat faces, the bends add up to 360° × (V − E + F). → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
 - **augmented matrix**: a table of numbers for a linear system: one row per equation, the numbers in front of the unknowns, then the right-hand side after a bar. → [Linear systems: equations that must all be true at once](linear-systems.md)
 - **back-substitution**: once the table is a staircase, solving the last row first and putting each answer back into the rows above it. → [Linear systems: equations that must all be true at once](linear-systems.md)
+- **closed surface**: a surface with no rim: every edge of its mesh is shared by exactly two faces, as on a ball or a doughnut. → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
 - **coefficient**: the number multiplied in front of a power in a polynomial: in 3x² − 5x + 2, the
   coefficients are 3, −5 and 2. → [Taylor series: a curve as a sum of powers](taylor-series.md)
 - **consistent**: a system of equations that has at least one solution (one, or infinitely many). → [Linear systems: equations that must all be true at once](linear-systems.md)
@@ -41,13 +43,19 @@ don't exist yet; until then the link goes to the closest page that does.
 - **degree (of a polynomial)**: the biggest power in a polynomial: x + x²/2 has degree 2. → [Taylor series: a
   curve as a sum of powers](taylor-series.md)
 - **dependent**: a consistent system with infinitely many solutions, because at least one equation says nothing the others do not. → [Linear systems: equations that must all be true at once](linear-systems.md)
+- **disc (topology)**: a flat patch with no hole in it, like a coin; the counting rule V − E + F needs every face to be one. → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
+- **Euler characteristic**: the number (corners) − (edges) + (faces) of a mesh on a surface; it is the same for every mesh of that surface: 2 for a ball, 0 for a doughnut, 2 − 2g for g holes. Written χ. → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
 - **feasible region**: the set of all plans that obey every limit; in a linear program it is a flat shape with straight edges and corners. → [Linear programming: the best choice under straight-line limits](linear-programming.md)
+- **Gauss–Bonnet theorem**: the fact that the curvature of a closed smooth surface, added up over all of it, is 2π times its Euler characteristic. → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
 - **Gaussian elimination**: solving a linear system by row operations that make zeros, left to right, until the last row has one unknown. → [Linear systems: equations that must all be true at once](linear-systems.md)
+- **genus**: the number of holes (handles) of a closed surface: a ball has 0, a doughnut or a coffee mug 1. → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
 - **inconsistent**: a system of equations with no solution; elimination ends in a false row such as 0 = −3. → [Linear systems: equations that must all be true at once](linear-systems.md)
 - **inequality**: a rule that one side must be at most (≤) or at least (≥) the other, such as 6x + 4y ≤ 24; its picture is one side of a line. → [Linear programming: the best choice under straight-line limits](linear-programming.md)
 - **infeasible**: a linear program whose limits contradict each other, so no plan obeys them all and the feasible region is empty. → [Linear programming: the best choice under straight-line limits](linear-programming.md)
 - **Lagrange bound**: a guaranteed ceiling on how wrong a Taylor polynomial can be: the next term, taken at
   full size. → [Taylor series: a curve as a sum of powers](taylor-series.md)
+- **mesh edge**: a straight line between two corners of a mesh, shared by two faces on a closed surface. → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
+- **mesh face**: one flat piece of a mesh, such as a triangle or a square, bounded by edges. → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
 - **ångström** (Å): a ten-billionth of a metre, the usual unit for distances between atoms; table salt's repeating cube is 5.64 Å across. → [Lattices and mirrors: crystals and folded paper](lattices-and-mirrors.md)
 - **arcsecond**: a 3,600th of a degree; a milliarcsecond (mas) is a thousandth of that. → [Parallax: measuring
   the distance to the stars](parallax-and-distance.md)
@@ -552,6 +560,7 @@ don't exist yet; until then the link goes to the closest page that does.
   moves](camera-and-controls.md)
 - **orbit trap**: a tally of how often a point passes near a chosen shape while being folded; used for colour.
   → [Radian628 — Abyssal Bloom: in plain English](sketches/chatgpt-quantum.md)
+- **orientable**: a surface with two distinct sides, so you could paint one side red and the other blue; a ball and a doughnut are, a Möbius strip is not. → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
 - **orthographic camera**: a camera with no perspective; used by flat `shader` sketches. → [Drawing in 3D 1:
   the scene and the camera](scene-and-camera.md)
 - **parabola**: the cup-shaped curve y = ax² + bx + c; exactly one passes through any three points with different x. → [Linear systems: equations that must all be true at once](linear-systems.md)
@@ -586,6 +595,7 @@ don't exist yet; until then the link goes to the closest page that does.
   [Simulating on the graphics chip: render targets and ping-pong](render-targets.md)
 - **pivot**: the number in a row that is used to cancel the numbers beneath it during elimination. → [Linear systems: equations that must all be true at once](linear-systems.md)
 - **pixel**: one tiny dot of the screen. → [Shaders: two questions](shaders.md)
+- **Platonic solid**: one of the five solids whose faces are all the same flat shape and whose corners all look alike: tetrahedron, cube, octahedron, dodecahedron, icosahedron. → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
 - **plurality voting**: the candidate with the most first choices wins, even without a majority ("first past the
   post"). → [Voting systems: same ballots, different counts](voting-systems.md)
 - **Poincaré disk**: a round map of hyperbolic space where things shrink towards a rim that's infinitely far
@@ -596,6 +606,7 @@ don't exist yet; until then the link goes to the closest page that does.
   points](lines-and-points.md)
 - **polarisation (flocking)**: how much a group moves as one: the length of the average of everyone's heading,
   1 when all go the same way. → [Hawks and Boids: in plain English](sketches/hawksAndBoids.md)
+- **polyhedron**: a solid whose skin is made of flat faces, such as a cube. → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
 - **polynomial**: a sum of whole-number powers of x, each with a number in front, such as 1 + x + x²/2; the
   only curves you can draw with nothing but multiplying and adding. → [Taylor series: a curve as a sum of
   powers](taylor-series.md)
@@ -832,10 +843,12 @@ don't exist yet; until then the link goes to the closest page that does.
   come back from. → [Climate: the energy balance](climate-energy-balance.md)
 - **tone map**: squeezing very bright colours back into what a screen can show, like a camera does. →
   [Radian628 — Abyssal Bloom: in plain English](sketches/chatgpt-quantum.md)
+- **topological invariant**: a number or property of a shape that does not change when the shape is stretched or re-cut without tearing or gluing; the Euler characteristic is one. → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
 - **topological neighbours**: a fixed number of nearest others count as neighbours, however far away (real
   starlings use about 7). → [Hawks and Boids: in plain English](sketches/hawksAndBoids.md)
 - **topology**: the study of shapes that only cares about what's joined to what, not about size or angles. →
   [Boy's Surface: in plain English](sketches/boysSurface.md)
+- **torus**: the surface of a doughnut: one hole, Euler characteristic 0. → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
 - **total internal reflection**: light inside glass or water meeting the surface too steeply to get out, and
   reflecting back completely instead. → [Prism Dispersion: in plain English](sketches/prismDispersion.md)
 - **total variation distance**: how far one set of chances is from another: 0 if identical, 1 if you could
