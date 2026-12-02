@@ -5,8 +5,8 @@ import { createNet, trainStep, forward, twoSpirals, accuracy } from '../lib/tiny
 // Neural Spirals: a neural network with 337 numbers in it learns to tell two interleaved spirals apart, live.
 // The background is the network's answer for every spot ("blue" or "orange", and how sure); the dots are the
 // 200 points it is trained on. A straight line can't separate two spirals; two layers of 16 bent lines can.
-// It trains 20 steps a second by gradient descent (Adam), on all 200 points at once. Checked in Node: from
-// five different random starts it gets every point right after 300 to 1,000 steps.
+// It trains 20 steps a second by gradient descent (Adam), on all 200 points at once. Checked in Node (tests/neuralNetworks.test.mjs):
+// from the first five episodes' random starts (seeds 11 to 15) it gets every point right after 219 to 480 steps.
 // Every 50 seconds it forgets everything and starts again from new random numbers.
 // see docs/wiki/sketches/neuralSpirals.md · docs/wiki/neural-networks.md
 

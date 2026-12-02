@@ -102,7 +102,7 @@ Measured by running `src/lib/tinyNet.js` in Node:
 - **0.693 → 0.003:** the loss from guessing to done (0.693 is ln 2, the loss of answering 0.5 everywhere).
 - **0.5 milliseconds:** one training step on all 200 dots, on an ordinary laptop.
 
-**Try this:** move the **learningRate** slider. At **0.1** the network gets every dot right in 80 to 130 steps
+**Try this:** move the **learningRate** slider. At **0.1** the network gets every dot right in 77 to 123 steps
 (4 to 7 seconds). At **0.002** it needs about 1,400 steps, more than a whole
 50-second run, so it never quite finishes before forgetting. Or change `const H = 16;` to `const H = 4;`: with 4
 neurons per layer it struggles, still at 96 to 99.5% after 3,000 steps. (All measured with the sketch's own code,
