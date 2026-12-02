@@ -1,3 +1,5 @@
+// Metaballs: four balls drawn by ray marching (walking each pixel's ray forward by a distance formula) and melted together
+// with a smooth minimum. see docs/wiki/raymarching.md
 export default {
   name: 'Metaballs',
   description: 'Raymarched blobby spheres merging via a smooth-minimum SDF.',

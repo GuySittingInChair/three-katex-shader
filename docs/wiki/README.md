@@ -94,7 +94,7 @@ There's also an expert guide, `docs/guide.md`, written for programmers. It shows
 - [Textures: pictures a shader can look things up in](textures.md)
 - [GLSL basics](glsl-basics.md)
 - [Simulating on the graphics chip](render-targets.md)
-- *(planned)* Ray marching: 3D shapes drawn by a shader (14 sketches)
+- [Ray marching: 3D shapes drawn by a shader](raymarching.md)
 
 ## 7. Colour
 - [1. RGB, three numbers](rgb.md)

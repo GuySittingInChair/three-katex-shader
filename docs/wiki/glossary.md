@@ -232,6 +232,7 @@ don't exist yet; until then the link goes to the closest page that does.
   water goes round](ocean-waves.md)).
 - **dispose**: the clean-up step when you leave a sketch. → [The frame loop: setup, update,
   dispose](frame-loop.md)
+- **distance estimator**: a formula that says, for any point, a distance it is safe to step without reaching a fractal's surface; never more than the true distance. → [Ray marching: 3D shapes drawn by a shader](raymarching.md)
 - **diverging scale**: a colour scale with two colours meeting at a pale middle, for "above or below average".
   → [Colour 4: colour scales for data, and how they are chosen](colour-scales.md)
 - **domain warping**: looking up noise at a position that has itself been pushed by noise; makes fake fluids.
@@ -672,6 +673,7 @@ don't exist yet; until then the link goes to the closest page that does.
   English](sketches/diffusionLimitedAggregation.md)
 - **rank**: how many of a system's equations say something new, counted by the pivots after elimination. → [Linear systems: equations that must all be true at once](linear-systems.md)
 - **rate of change**: how fast something is changing: the change divided by the time it took. The average over a stretch, or the instant rate (the derivative) at one moment. → [Derivatives: how fast something changes right now](derivative.md)
+- **ray marching**: drawing 3D shapes by walking each pixel's line of sight forward in safe steps until it reaches a surface. → [Ray marching: 3D shapes drawn by a shader](raymarching.md)
 - **ray tracing**: working out a picture by following individual rays of light step by step through a scene. →
   [Mirage: in plain English](sketches/mirage.md). Path tracing is a kind of ray tracing. → [Path tracing: light that bounces](path-tracing.md)
 - **reaction–diffusion**: chemicals that react where they are and spread to their neighbours, making waves and
@@ -769,6 +771,7 @@ don't exist yet; until then the link goes to the closest page that does.
 - **Sierpiński triangle**: a triangle with a triangular hole in the middle and the same pattern in each of the three corners, at every size (Wacław Sierpiński, 1915); the odd numbers of Pascal's triangle draw it. → [Pascal's Triangle: in plain English](sketches/pascalTriangle.md)
 - **sigmoid**: an S-shaped switch that goes smoothly from 0 to 1 around a chosen point. → [The Empty Throne: in
   plain English](sketches/emptyThrone.md)
+- **signed distance function** (SDF): a formula giving the distance from any point to the nearest surface: positive outside, zero on it, negative inside. → [Ray marching: 3D shapes drawn by a shader](raymarching.md)
 - **simplex method**: a way to solve a linear program by walking from corner to corner of the feasible region, always to a neighbour that earns more, until none does. → [Linear programming: the best choice under straight-line limits](linear-programming.md)
 - **sine (`sin`)**: a calculation that turns a steadily growing number into a smooth wave between −1 and +1;
   cosine (`cos`) is the same wave a quarter-turn ahead. → [Sine and cosine: the
@@ -785,6 +788,7 @@ don't exist yet; until then the link goes to the closest page that does.
   English](sketches/smallWorld.md)
 - **Smarr relation**: an identity linking a black hole's mass to its temperature, entropy, spin and angular
   velocity; in five dimensions, ⅔M = TS + ΩJ. → [Dark Saturn: in plain English](sketches/darkSaturn.md)
+- **smooth minimum** (smin): like taking the smaller of two numbers, but rounded off where they are close, so shapes melt into each other. → [Ray marching: 3D shapes drawn by a shader](raymarching.md)
 - **smoothstep**: a soft switch from 0 to 1 between two values. → [GLSL basics: reading a
   shader](glsl-basics.md)
 - **Snell's law**: the rule for refraction: n₁ sin θ₁ = n₂ sin θ₂, with θ the angle from straight-on on each
@@ -803,6 +807,7 @@ don't exist yet; until then the link goes to the closest page that does.
   English](sketches/audioReactiveMesh.md)
 - **speed of sound**: how fast a pressure wave crosses a material; faster in hotter gas (about 343 m/s in room
   air, over 1,000 km/s in a cluster's gas). → [Sounds of Space: in plain English](sketches/soundsOfSpace.md)
+- **sphere tracing**: another name for ray marching with a distance function: each step is as long as the empty ball around the current point. → [Ray marching: 3D shapes drawn by a shader](raymarching.md)
 - **standard error**: how far the average of N random tries typically is from the true answer: the spread of one try divided by √N. → [Monte Carlo: finding answers by averaging random tries](monte-carlo.md)
 - **state**: the things `setup` built, handed back to `update` on every frame. → [The frame loop: setup,
   update, dispose](frame-loop.md)
