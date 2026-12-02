@@ -32,6 +32,7 @@ don't exist yet; until then the link goes to the closest page that does.
 - **angle defect (bend)**: a corner's shortfall from a full turn: 360° minus the angles of the faces that meet there (a cube corner: 360° − 270° = 90°). Over a closed surface of flat faces, the bends add up to 360° × (V − E + F). → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
 - **augmented matrix**: a table of numbers for a linear system: one row per equation, the numbers in front of the unknowns, then the right-hand side after a bar. → [Linear systems: equations that must all be true at once](linear-systems.md)
 - **back-substitution**: once the table is a staircase, solving the last row first and putting each answer back into the rows above it. → [Linear systems: equations that must all be true at once](linear-systems.md)
+- **classification of surfaces**: the standard theorem that every closed, connected, two-sided surface is a ball with some number of handles, so its Euler characteristic 2 − 2g tells you which one it is. → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
 - **closed surface**: a surface with no rim: every edge of its mesh is shared by exactly two faces, as on a ball or a doughnut. → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
 - **coefficient**: the number multiplied in front of a power in a polynomial: in 3x² − 5x + 2, the
   coefficients are 3, −5 and 2. → [Taylor series: a curve as a sum of powers](taylor-series.md)
@@ -357,6 +358,7 @@ don't exist yet; until then the link goes to the closest page that does.
   beginning: 0 at the start, 1 today. → [Galaxy motions and the shapes they leave](galaxy-motions.md)
 - **habitable zone**: the band round a star where a planet like Earth could keep liquid water on its surface.
   → [Six Thousand Worlds: in plain English](sketches/exoplanets.md)
+- **handle (topology)**: a loop you could put a finger through, like the grip of a mug; adding one to a closed surface lowers its Euler characteristic by 2. → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
 - **hash**: a scrambler that turns a position into a random-looking but repeatable number. → [Noise:
   randomness that looks natural](noise.md)
 - **hazard (logic)**: a brief wrong output from a circuit while its signals are still arriving at different

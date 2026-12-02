@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import sketch, {
 	edgeTable, counts, isClosed, cornersAreDiscs, bendAt, bendTotal, SOLIDS, tetrahedron, cube, octahedron, dodecahedron, icosahedron,
-	ICO, subdivide, plate, PLATES, voxelMesh, runningCounts, torus, TORI, bowl, tower, ramp,
+	ICO, subdivide, plate, PLATES, voxelMesh, runningCounts, torus, TORI, bowl, tower, ramp, handleStep, warp, holeRing,
 } from '../src/sketches/eulerCharacteristic.js';
 
 const TAU = 2 * Math.PI;
@@ -169,12 +169,38 @@ test('voxelMesh: a single block has 8 corners, 12 edges, 6 faces; two blocks sid
 	assert.equal(counts(voxelMesh([[0, 0, 0], [1, 0, 0]])).chi, 2);
 });
 
-test('the sketch is wired up: name, category, six views, a show slider, equation text for every view', () => {
+test('add a handle: each step adds corners, edges and faces that net to −2, measured from two real meshes (and 2 − 2g agrees)', () => {
+	const steps = [1, 2, 3, 4, 5].map((g) => handleStep(g));
+	assert.deepEqual(steps.map((s) => [s.dV, s.dE, s.dF]), [[0, 4, 2], [16, 36, 18], [16, 36, 18], [16, 36, 18], [16, 36, 18]]);
+	steps.forEach((s, i) => { assert.equal(s.dV - s.dE + s.dF, -2); assert.equal(s.dChi, -2); assert.equal(s.chi, 2 - 2 * (i + 1)); });
+	assert.deepEqual([handleStep(5, 1).dV, handleStep(5, 1).dE, handleStep(5, 1).dF, handleStep(5, 1).dChi], [64, 144, 72, -8]);   // four handles at once: −8
+	assert.equal(handleStep(0).dChi, 0);
+});
+
+test('bending and stretching the tray moves every corner but cannot change a count; each hole ring sits inside its hole', () => {
+	PLATES.forEach((m, g) => {
+		for (const [ph, amt] of [[0, 0], [1.3, 0.6], [4, 1], [9.7, 0.2]]) {
+			const moved = { ...m, V: m.V.map((p) => warp(p, ph, amt)) };
+			assert.deepEqual(c(moved), c(m)); assert.equal(counts(moved).chi, 2 - 2 * g);
+			assert.ok(moved.V.every((p) => p.every(Number.isFinite)));
+		}
+		for (let i = 0; i < g; i++) {                                                   // ring i is round the middle of hole i: the x range of the ring is a unit-ish span between two solid blocks
+			const r = holeRing(g, i), xs = r.map((p) => p[0]), mid = (Math.min(...xs) + Math.max(...xs)) / 2;
+			const W = Math.max(3, 2 * g + 1); close(mid + W / 2, 2 * i + 1.5, 1e-9, `ring ${i} of ${g}`);
+			assert.ok(r.every((p) => Math.hypot(p[0] - mid, p[1]) <= 0.62 + 1e-9));
+		}
+	});
+	assert.deepEqual(warp([1, 2, 3], 0.4, 0), [1, 2, 3 + 0]);                           // amount 0: nothing moves in the plane, and z is lifted by 0
+});
+
+test('the sketch is wired up: name, category, seven views, a show slider, a handles slider, equation text for every view', () => {
 	assert.equal(sketch.category, 'Topology'); assert.equal(sketch.mode, '3d');
 	assert.ok(sketch.tags.includes('euler characteristic') && sketch.tags.includes('genus'));
-	assert.equal(sketch.params.show.options.length, 7);
-	for (let s = 0; s <= 6; s++) { const m = sketch.motion(100, { show: s }); assert.ok(m.view >= 0 && m.view < 6); }
-	assert.deepEqual([0, 1, 2, 3, 4, 5, 6].map((i) => sketch.motion(i * 24, {}).view), [0, 1, 2, 3, 4, 5, 0]);
+	assert.equal(sketch.params.show.options.length, 8);
+	assert.equal(sketch.params.handles.options.length, 7);
+	for (let s = 0; s <= 7; s++) { const m = sketch.motion(100, { show: s }); assert.ok(m.view >= 0 && m.view < 7); assert.equal(m.steer, null); }
+	assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7].map((i) => sketch.motion(i * 24, {}).view), [0, 1, 2, 3, 4, 5, 6, 0]);
+	for (let h = 1; h <= 6; h++) { const m = sketch.motion(5, { show: 2, handles: h }); assert.equal(m.view, 6); assert.equal(m.steer, h - 1); }   // the handles slider takes over
 	assert.equal(typeof sketch.latex({}, (v) => String(v)), 'string');
 	assert.equal(ramp(0, 0, 1), 0); assert.equal(ramp(1, 0, 1), 1);
 });

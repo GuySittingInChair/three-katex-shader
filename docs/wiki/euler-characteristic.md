@@ -161,7 +161,7 @@ The rule for a closed surface with g holes is:
 
 In words: start from 2, and take away 2 for every hole. Ball: 2. Doughnut: 0. Two holes: −2. Three: −4.
 
-The sketch's third view tests this on something blocky, so every face can be counted exactly. It builds a flat tray of
+The sketch's third view (and the seventh, below) tests this on something blocky, so every face can be counted exactly. It builds a flat tray of
 cubes, one block thick and three blocks across, as long as it needs to be, with square holes cut through it. The first tray is
 3 × 3 blocks with no hole; the second takes out the middle block and leaves a ring of 8; the next ones are longer, with
 a hole at every second block:
@@ -196,6 +196,53 @@ closed, two-sided surface by its genus). The sketch measures it on six trays; it
   different rule (for them the number is 2 minus the number of "cross-caps", so the projective plane gives 1 and the Klein bottle 0).
   The sketch does not draw them.
 - It needs a closed surface (no rim). See the next section.
+
+## Add a handle, watch χ fall
+
+**Picture it:** a lump of modelling clay shaped like a ball. Poke your thumb in at one spot, push the clay through to the
+other side, and pull a hole open. You now have a doughnut. Do it again somewhere else and you have a two-hole pretzel. Each time,
+you have added one **handle** (a loop you could put a finger through). The sketch's seventh view does exactly this, and it
+keeps one number on screen the whole time: χ.
+
+In the sketch, a handle is added every four seconds or so. A glowing marker sits on a line with six ticks, one for each
+number of holes g = 0 to 5, and under each tick is the matching χ: 2, 0, −2, −4, −6, −8. Each time a handle is added, the marker slides one tick to
+the right, and a pink "−2" floats over the stretch it crosses. Under the line are the numbers the meshes really have, so you can
+check the line against a count: 32 − 60 + 30 = 2 for the tray with no hole, 32 − 64 + 32 = 0 for one hole.
+
+The "handles" slider in Params puts you in charge. Pick g = 3 and the sketch fades to the three-hole tray, the marker slides to
+the g = 3 tick, and the equation changes to χ = 2 − 2 · 3 = −4 with the counted 64 − 136 + 68 = −4 next to it. Pick g = 0 again and
+the marker slides back. If you jump from g = 1 to g = 5, the pink number says −8: four handles, two each.
+
+**Why exactly 2 per handle?** Here is a way to see it that needs only the counting rules from earlier. Start with any closed surface.
+
+1. Pick two faces of the mesh that are far apart and have the same number of sides, n, and take them out. Now F is 2 less, and there are two round holes in the surface,
+   each edged by a loop of n corners and n edges (the old edges of the face you took out are still there).
+2. Join the two loops with a short **tube** (a piece of pipe, like a cardboard roll) made of one ring of n four-sided faces.
+   Its ends are the two loops, so it needs no new corners. It needs n new edges (the ones running along the pipe) and
+   it adds n faces.
+3. Add up the changes: V changes by 0, E by +n, F by −2 + n. So V − E + F changes by 0 − n + (−2 + n) = −2. The n cancels.
+
+Try n = 4 and you get 0 corners, +4 edges and +2 faces: exactly the step from the no-hole tray to the one-hole tray in the sketch
+(32, 60, 30 to 32, 64, 32).
+
+So the new surface has χ equal to the old one minus 2. The n cancelled, so the size of the faces you pick does not matter, and it holds whatever
+surface you start with. That is why the markers on the line are evenly spaced and every step is the same size.
+
+The tray gives an independent check. Going from no hole to one hole adds 0 corners, 4 edges and 2 faces: 0 − 4 + 2 = −2. Each further
+hole adds 16 corners, 36 edges and 18 faces: 16 − 36 + 18 = −2. Different counts each time, the same −2. The tests read these step sizes
+off the real meshes (`handleStep`), so the numbers on the screen are measurements.
+
+**Bending changes nothing.** While the handles are added, the tray keeps rippling, squeezing and stretching. The function
+`warp()` moves every corner a little each moment. No corner is added, none is removed, no face is torn: so V, E and F cannot change, and
+the counts under the line do not move. That is what "topological invariant" means in practice: you may squash, stretch and bend the surface
+as much as you like, and χ stays put. The only way to move χ is to change the number of holes, by cutting and gluing, which is what
+adding a handle is.
+
+**Surface classification.** Mathematicians have sorted all closed, connected, two-sided surfaces completely: such a surface is
+a ball with g handles, and nothing else. (This is the *classification of surfaces*, a standard theorem. The sketch does not prove it.) It
+follows that χ alone tells you which surface you have: g = (2 − χ) ÷ 2. If somebody hands you a surface and says "its χ is −4", it is a
+ball with 3 handles, however crumpled it is. For surfaces with only one side, such as the Klein bottle, χ is not enough on its own: it is 0
+for the Klein bottle and 0 for the doughnut, and they are different surfaces. That is why the rule needs "two-sided" (orientable).
 
 ## What the rule needs
 
@@ -262,6 +309,8 @@ earlier. These dates are from memory of standard accounts and were not re-checke
 - `isClosed(mesh)` checks that every edge is used by exactly two faces (no rim). `cornersAreDiscs(mesh)` checks that the
   faces round each corner form one ring (a real surface, not two cones touching at a point).
 - `bendAt(mesh)` and `bendTotal(mesh)` measure the angle shortfall at each corner from the real positions.
+- `handleStep(g)` reads off what the g-th handle adds to V, E and F by comparing two real trays; `warp()` bends and stretches the
+  tray without touching its counts; `holeRing()` gives the ring of light round a hole.
 - `subdivide(mesh)` cuts every triangle into four; `torus(m, n)` builds the doughnut grid; `plate(g)` builds the
   tray with `g` holes; `bowl()` and `tower()` build the two shapes where the rule changes.
 
@@ -274,6 +323,8 @@ earlier. These dates are from memory of standard accounts and were not re-checke
   a map on a flat sheet is a map on a ball, with the outside as one more region.
 - Set **show** to **holes** and watch the running count. Part way through the build it is not 2 − 2g. Only when the last face is in
   does it settle.
+- Open Params and set **handles** to **g = 2 handles**, then to **g = 5 handles**: the marker slides along the line, and the pink number
+  says −6 (three new handles, two each). Check the χ under the g = 5 tick against the counted 96 − 208 + 104.
 - In the code, change `[8, 5]` in `TORI` to `[8, 4]` (any grid of at least 3 × 3 works): the doughnut is cut differently and
   V − E + F is still 0.
 

@@ -259,7 +259,7 @@ sketches, with which ones are done, is at the end of [Survey of the project](_su
 | [Taylor Series: Polynomials That Hug a Curve](sketches/taylorSeries.md) | Sine, cosine and eˣ rebuilt as polynomials one term at a time, a curve no polynomial can follow past x = 1, and how the error shrinks, or first grows, with more terms |
 | [Solving Linear Systems: Where the Lines Meet](sketches/linearSystems.md) | Two lines crossing and a row operation that turns one without moving the meeting point, parallel lines with no solution, one line twice, three unknowns solved on a table, and the parabola through three points |
 | [Linear Programming: The Best Corner](sketches/linearProgramming.md) | A bakery with limited oven, flour, market and cake tins: limits cutting out a six-cornered region, a profit line sliding to its last corner, the simplex method walking corner to corner, limits with no answer, and what one more oven hour is worth |
-| [Euler Characteristic and Genus: V − E + F](sketches/eulerCharacteristic.md) | Count the corners, edges and faces of cubes, finer and finer spheres, trays with holes and doughnut grids: V − E + F is 2, 2, 2 … then 0, −2, −4, and a bowl and a ring-shaped face show where the rule stops |
+| [Euler Characteristic and Genus: V − E + F](sketches/eulerCharacteristic.md) | Count the corners, edges and faces of cubes, finer and finer spheres, trays with holes and doughnut grids: V − E + F is 2, 2, 2 … then 0, −2, −4, a bowl and a ring-shaped face show where the rule stops, and you can add handles and watch χ fall by 2 each time |
 | [The Wagon-Wheel Effect](sketches/wagonWheel.md) | A filmed wheel freezes and turns backwards: aliasing and the Nyquist limit |
 
 ## 16. [Glossary](glossary.md)

@@ -64,7 +64,7 @@ Spectra, Synthesis, Vector Fields, Visualization, Voxels and Waveforms.
 | Finding neighbours with buckets (spatial hash) | 1 (Hawks and Boids) | [Spatial hashing: finding neighbours fast](spatial-hash.md) |
 | Solving equations by row operations, with exact fractions (Gaussian elimination) | 1 (Solving Linear Systems) | [Linear systems: equations that must all be true at once](linear-systems.md) |
 | Linear programming: inequalities cut a region, the best choice is a corner, the simplex method walks corners on a table | 1 (Linear Programming) | [Linear programming: the best choice under straight-line limits](linear-programming.md) |
-| Counting corners, edges and faces of a mesh (Euler characteristic V − E + F, genus, angle defect) | 1 (Euler Characteristic and Genus) | [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md) |
+| Counting corners, edges and faces of a mesh (Euler characteristic V − E + F, genus, adding handles, angle defect, classification of surfaces) | 1 (Euler Characteristic and Genus) | [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md) |
 | Simulating on the GPU by rendering back and forth (`WebGLRenderTarget`) | 5 | [Simulating on the graphics chip: render targets and ping-pong](render-targets.md) |
 | Ray marching distance fields (3D shapes drawn by a shader) | 14 | *(planned: shaders, part 2)* |
 | Escape-time fractals (repeat z → z² + c) | many of the 43 fractals | *(planned: math)* |
@@ -110,7 +110,7 @@ also lists the well-known code snippets the sketches reuse and who made them. Re
 - **Linear programming (added 2026-12-01):** a bakery with four straight-line limits: the feasible region cut one limit at a time (six corners, area 6), a profit line
   sliding out to its last touching corner (3, 1.5), the simplex method walking (0, 0) → (4, 0) → (3, 1.5) on a table of exact fractions, infeasible and unbounded
   cases, and the shadow price of an oven hour (0.75).
-- **Topology (added 2026-12-02):** the Euler characteristic V − E + F counted on the five Platonic solids (always 2), on an icosahedron cut finer twice and inflated (162 corners, still 2, with the corner angle shortfalls adding to 4π), on trays of blocks with 0 to 5 holes (2 − 2g), on doughnut grids (0), and on two shapes where the rule changes (a bowl: 1, a ring-shaped face: 3 until one edge is added).
+- **Topology (added 2026-12-02):** the Euler characteristic V − E + F counted on the five Platonic solids (always 2), on an icosahedron cut finer twice and inflated (162 corners, still 2, with the corner angle shortfalls adding to 4π), on trays of blocks with 0 to 5 holes (2 − 2g), on doughnut grids (0), and on two shapes where the rule changes (a bowl: 1, a ring-shaped face: 3 until one edge is added). Second pass (2026-12-01): a seventh view adds handles one by one, with a glowing marker on the line χ = 2 − 2g, the corners, edges and faces each handle adds (0, 4, 2 for the first; 16, 36, 18 after), a tray that bends and stretches while its counts stay put, and a "handles" slider that lets the viewer choose g.
 - **Linear algebra (added 2026-12-01):** solving linear systems by Gaussian elimination: two lines and a row operation that never moves their
   meeting point, the same answer as arrows, parallel lines (no solution, `0 = −3`), one line twice (infinitely many, `0 = 0`), three unknowns
   with exact fractions and back-substitution, and the one parabola through three points.

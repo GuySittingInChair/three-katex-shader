@@ -6,7 +6,7 @@ import { caption } from '../lib/bit.js';
 // characteristic, χ. Cube: 8 − 12 + 6 = 2. Tetrahedron: 4 − 6 + 4 = 2. Cut the mesh finer, push it into any other shape
 // that is still a ball's skin: still 2. Make the surface a doughnut: 0. A surface with g holes: 2 − 2g.
 // The number belongs to the surface, not to the particular mesh. That is what makes it a topology idea.
-// The sketch cycles through six views (or pins one with the "show" slider):
+// The sketch cycles through seven views (or pins one with the "show" slider):
 //   count the pieces      the five Platonic solids, with V, E and F counted out loud: always V − E + F = 2
 //   finer and rounder     an icosahedron cut finer twice and inflated toward a sphere: the counts change, V − E + F does not,
 //                         and the total "bend" at the corners (angle deficit) stays 4π = 2π × 2
@@ -14,6 +14,9 @@ import { caption } from '../lib/bit.js';
 //   a smooth doughnut     a torus cut into m × n quadrilaterals, three different grids: V − E + F = 0 each time
 //   when the rule breaks  a bowl (a cube missing its lid: 1), and a face with a hole in it (the count is off by one until one edge is added)
 //   each hole costs two   a table for g = 0 … 5, with the counts measured from the meshes
+//   add a handle          the tray bends and stretches (the counts cannot change) while handles are added one by one: a glowing marker
+//                         slides down the line χ = 2 − 2g, and the new corners, edges and faces are counted. The "handles" slider lets
+//                         you set g yourself (it takes over the screen), and χ follows at once.
 // see docs/wiki/sketches/eulerCharacteristic.md · docs/wiki/euler-characteristic.md
 
 // ---- meshes ---------------------------------------------------------------------------------------------------------
@@ -166,6 +169,23 @@ export function runningCounts(mesh) {
 }
 const RUN = PLATES.map(runningCounts);
 
+// What one more handle does: the corners, edges and faces it adds (negative when a handle is taken away), and what that does to V − E + F.
+// It is read from two real meshes, g and g − 1 holes, so it is a measurement, not the formula repeated.
+export function handleStep(g, from = Math.max(0, g - 1)) {
+  const a = counts(PLATES[g]), b = counts(PLATES[from]);
+  return { dV: a.V - b.V, dE: a.E - b.E, dF: a.F - b.F, dChi: a.chi - b.chi, ...a };
+}
+// Bend and stretch the tray smoothly (a ripple along its length, a squeeze across it, a stretch along it). `ph` is the phase (time) and
+// `amt` how much, 0 … 1. Every corner moves, none is added or removed, no face is torn: so V, E, F cannot change, and the sketch shows that.
+export function warp(p, ph, amt) {
+  return [p[0] * (1 + 0.18 * amt * Math.sin(ph * 0.7)), p[1] * (1 - 0.22 * amt * Math.sin(ph * 0.7 + 0.8)), p[2] + amt * 1.1 * Math.sin(0.55 * p[0] + ph)];
+}
+// The square hole number i (0-based) of the tray with g holes: a ring of points round its middle, in the tray's own coordinates.
+export function holeRing(g, i, n = 28) {
+  const W = Math.max(3, 2 * g + 1), x = 2 * i + 1.5 - W / 2;
+  return Array.from({ length: n }, (_, k) => [x + 0.62 * Math.cos((k / n) * TAU), 0.62 * Math.sin((k / n) * TAU), 0.5]);   // z = 0.5: level with the tray's top face
+}
+
 // A doughnut skin cut into m rings of n pieces each; wrap-around indices make the last ring meet the first.
 export function torus(m, n, R = 1, r = 0.42) {
   const V = [], F = [], id = (i, j) => (i % m) * n + (j % n);
@@ -200,8 +220,8 @@ export function tower(withEdge) {
 }
 
 // ---- timing ---------------------------------------------------------------------------------------------------------
-const VIEWS = ['count the pieces', 'finer and rounder', 'holes', 'a smooth doughnut', 'when the rule breaks', 'each hole costs two'];
-const SHOW = ['cycle through all six', ...VIEWS];
+const VIEWS = ['count the pieces', 'finer and rounder', 'holes', 'a smooth doughnut', 'when the rule breaks', 'each hole costs two', 'add a handle'];
+const SHOW = ['cycle through all seven', ...VIEWS];
 const EPISODE = 24;               // seconds per view
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const ease = (s) => s * s * (3 - 2 * s);
@@ -210,6 +230,7 @@ const slot = (s, n) => { const k = Math.min(n - 1, Math.floor(s * n)); return { 
 
 const CYAN = '#6ee7ff', GOLD = '#ffd54a', PINK = '#ff7ab8', MINT = '#7dffb0', RED = '#ff6b6b', DIM = 'rgba(200,210,230,0.55)', WHITE = 'rgba(235,240,250,0.92)';
 const LIVE = { view: 0, V: 0, E: 0, F: 0, chi: 0, extra: 0, g: 0, wrong: false };
+const HANDLES = ['auto: handles are added one by one', ...PLATES.map((m, g) => `g = ${g}${g === 0 ? ' (no handle)' : g === 1 ? ' (one handle)' : ' handles'}`)];
 const sgn = (n) => String(n).replace('-', '−');
 
 export default {
@@ -217,15 +238,16 @@ export default {
   description:
     'Count the corners, edges and faces of a mesh and V − E + F is always the same number for the same kind of surface: 2 for ' +
     'every cube, tetrahedron, octahedron, dodecahedron, icosahedron or finer sphere-like mesh, 0 for a doughnut, 2 − 2g for a surface ' +
-    'with g holes (the genus). The corner angles add up to 2π times it. A bowl gives 1, and a face with a hole in it breaks the count.',
+    'with g holes (the genus). Add handles one by one, or pick g with the handles slider, and watch χ fall by 2 each time while the surface bends and the counts stay put. The corner angles add up to 2π times it. A bowl gives 1, and a face with a hole in it breaks the count.',
   tags: ['euler characteristic', 'genus', 'topology', 'polyhedra', 'meshes', 'surface', 'torus', 'platonic solids', 'vertices edges faces', 'gauss bonnet', 'angle defect', 'invariant', 'holes', 'handles'],
   category: 'Topology',
   mode: '3d',
 
   motion(t, params) {
-    const pinned = Math.round(params?.show ?? 0);
-    const ep = Math.floor(t / EPISODE);
-    return { view: pinned ? pinned - 1 : ep % VIEWS.length, s: (t % EPISODE) / EPISODE, ep, yaw: 0.6 + t * 0.35 };
+    const pinned = Math.round(params?.show ?? 0), h = Math.round(params?.handles ?? 0);
+    const ep = Math.floor(t / EPISODE), steer = h > 0 ? Math.min(PLATES.length - 1, h - 1) : null;
+    // the "handles" slider, when set, takes over the whole screen: you choose g, the sketch shows what χ does
+    return { view: steer != null ? VIEWS.length - 1 : pinned ? pinned - 1 : ep % VIEWS.length, s: (t % EPISODE) / EPISODE, ep, yaw: 0.6 + t * 0.35, steer, t };
   },
 
   latex: (params, hl) => {
@@ -241,6 +263,8 @@ export default {
         return `V - E + F = ${hl(L.V, 0)} - ${hl(L.E, 0)} + ${hl(L.F, 0)} = ${hl(L.chi, 0)} \\\\ ${caption('Any grid on a doughnut gives 0.')}`;
       case 'when the rule breaks':
         return `V - E + F = ${hl(L.V, 0)} - ${hl(L.E, 0)} + ${hl(L.F, 0)} = ${hl(L.chi, 0)} \\\\ ${caption(L.wrong ? 'A ring-shaped face is not a flat patch: the count is off.' : L.extra === 1 ? 'Open surface: a rim, so not 2.' : 'Every face is a disc again: 2.')}`;
+      case 'add a handle':
+        return `\\chi = 2 - 2g = 2 - 2\\cdot ${hl(L.g, 0)} = ${hl(2 - 2 * L.g, 0)} \\\\ V - E + F = ${hl(L.V, 0)} - ${hl(L.E, 0)} + ${hl(L.F, 0)} = ${hl(L.chi, 0)} \\\\ ${caption('Counted pieces and the formula agree. Bending changes neither.')}`;
       default:
         return `\\chi = 2 - 2g \\\\ g = ${hl(L.g, 0)}: \\ \\chi = ${hl(L.chi, 0)} \\\\ ${caption('Each hole takes 2 away.')}`;
     }
@@ -248,6 +272,7 @@ export default {
 
   params: {
     show: { value: 0, min: 0, max: SHOW.length - 1, step: 1, options: SHOW },
+    handles: { value: 0, min: 0, max: HANDLES.length - 1, step: 1, options: HANDLES },
     speed: { value: 1, min: 0, max: 3 },
   },
 
@@ -260,7 +285,7 @@ export default {
     const m = ctx.motion, a = st.area;
     LIVE.view = m.view;
     const { head, body } = split(a);
-    [countView, finerView, holesView, torusView, breakView, tableView][m.view](g, st, head, body, m.s, m.yaw);
+    [countView, finerView, holesView, torusView, breakView, tableView, handleView][m.view](g, st, head, body, m.s, m.yaw, m);
     st.end();
   },
 
@@ -308,12 +333,14 @@ const edgesOfMesh = (mesh) => (mesh._edges ||= [...edgeTable(mesh).keys()].map((
 // Draw a mesh turned by `yaw` (round the up axis) and tipped by `pitch`, seen straight on (no perspective), scaled to a circle of radius R.
 // Faces are drawn far to near so near ones cover far ones. `hi` = { v, e, f }: how many vertices, edges and faces to light up (the rest stay dim).
 function drawMesh(g, mesh, o) {
-  const pos = o.pos || mesh.V, { c, r } = boxOf(mesh), cy = Math.cos(o.yaw), sy = Math.sin(o.yaw), cp = Math.cos(o.pitch), sp = Math.sin(o.pitch);
-  const P = pos.map((p) => {
+  const pos = o.pos || mesh.V, { c, r } = o.box || boxOf(mesh), cy = Math.cos(o.yaw), sy = Math.sin(o.yaw), cp = Math.cos(o.pitch), sp = Math.sin(o.pitch);
+  const proj = (p) => {
     const x = (p[0] - c[0]) / r, y = (p[1] - c[1]) / r, z = (p[2] - c[2]) / r;
     const x1 = x * cy + z * sy, z1 = -x * sy + z * cy, y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
     return [o.cx + x1 * o.R, o.cy - y2 * o.R, z2];
-  });
+  };
+  const P = pos.map(proj);
+  if (o.alpha != null) g.globalAlpha = o.alpha;                 // o.alpha: draw faded (used to cross-fade two meshes)
   const hi = o.hi || { v: 1e9, e: 1e9, f: 1e9 }, rgb = o.rgb || [110, 231, 255];
   const order = mesh.F.map((f, i) => ({ f, i, z: f.reduce((s, v) => s + P[v][2], 0) / f.length })).sort((a, b) => a.z - b.z);
   for (const { f, i } of order) {
@@ -341,6 +368,11 @@ function drawMesh(g, mesh, o) {
       g.fillStyle = on ? GOLD : 'rgba(255,213,74,0.25)'; g.beginPath(); g.arc(P[v][0], P[v][1], on ? rr : rr * 0.6, 0, TAU); g.fill();
     });
   }
+  for (const lp of o.loops || []) {                            // glowing rings: { pts: [[x, y, z] …], color, width, blur }
+    g.beginPath(); lp.pts.forEach((p, k) => { const q = proj(p); if (k) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); }); g.closePath();
+    g.strokeStyle = lp.color; g.lineWidth = lp.width; g.shadowColor = lp.color; g.shadowBlur = lp.blur; g.stroke(); g.shadowBlur = 0;
+  }
+  g.globalAlpha = 1;
 }
 
 // A table: a header row and rows of cells, each column with its own right edge (as a fraction of the width).
@@ -492,5 +524,66 @@ function tableView(g, st, head, body, s) {
   words(g, st, head, [
     [`${cur} hole${cur === 1 ? '' : 's'} (genus ${cur}): ${c.V} − ${c.E} + ${c.F} = ${sgn(c.chi)}`, GOLD, '700'],
     ['χ = 2 − 2g. Genus g counts the holes: sphere 0, doughnut 1, pretzel 3', DIM],
+  ]);
+}
+
+// ---- view 7: add a handle ----------------------------------------------------------------------------------------------
+// see docs/wiki/euler-characteristic.md ("Add a handle, watch χ fall")
+// The tray with g holes bends and stretches the whole time (the counts do not care), and handles are added one by one. Above: the
+// surface, each hole ringed in light. Middle: the line χ = 2 − 2g, with one tick per g; a glowing marker slides to the new tick.
+// Below: what the new handle added to V, E and F, and what that did to V − E + F. Auto mode steps g = 0 … 5; the "handles" slider
+// (m.steer) sets g, and the marker follows at once (it eases for under a second).
+const FX = { cur: null, prev: 0, t0: 0 };
+const lerp = (a, b, e) => a + (b - a) * e;
+const plus = (n) => (n >= 0 ? `+${n}` : sgn(n));
+function handleView(g, st, head, body, s, yaw, m) {
+  let cur, prev, e;
+  if (m.steer == null) { FX.cur = null; const { k, u } = slot(s, PLATES.length); cur = k; prev = Math.max(0, k - 1); e = k === 0 ? 1 : ramp(u, 0.04, 0.3); }
+  else {
+    if (FX.cur === null) { FX.cur = m.steer; FX.prev = m.steer; FX.t0 = -1e9; }
+    else if (FX.cur !== m.steer) { FX.prev = FX.cur; FX.cur = m.steer; FX.t0 = m.t; }
+    if (m.t < FX.t0) FX.t0 = m.t - 10;                               // the clock went back: do not replay an old slide
+    cur = FX.cur; prev = FX.prev; e = ramp(m.t - FX.t0, 0, 0.9);
+  }
+  const shown = e < 0.5 ? prev : cur, c = counts(PLATES[shown]), step = handleStep(cur, prev), n = Math.abs(cur - prev);
+  LIVE.g = shown; LIVE.V = c.V; LIVE.E = c.E; LIVE.F = c.F; LIVE.chi = c.chi;
+  const w = body.w, ph = yaw * 1.3, amt = 0.6 + 0.4 * Math.sin(yaw * 0.5);
+  // the surface: the old tray fades out as the new one fades in, both in one scale that eases from one size to the other
+  const a = boxOf(PLATES[prev]), b = boxOf(PLATES[cur]), box = { c: b.c, r: lerp(a.r, b.r, e) };
+  const area = { x: body.x, y: body.y, w, h: body.h * 0.56 }, R = Math.min(area.w * 0.46, area.h * 1.15);
+  const draw = (gg, alpha) => {
+    const mesh = PLATES[gg], pos = mesh.V.map((p) => warp(p, ph, amt)), loops = [];
+    for (let i = 0; i < gg; i++) {
+      const fresh = i === gg - 1 && cur > prev && gg === cur, pulse = fresh ? 0.5 + 0.5 * Math.sin(yaw * 5) : 0;
+      loops.push({ pts: holeRing(gg, i).map((p) => warp(p, ph, amt)), color: fresh ? PINK : CYAN, width: fresh ? 3 + 2 * pulse : 1.8, blur: fresh ? 12 + 14 * pulse : 8 });
+    }
+    drawMesh(g, mesh, { pos, box, alpha, loops, cx: area.x + area.w / 2, cy: area.y + area.h * 0.52, R, yaw: 0.5 * Math.sin(yaw * 0.6) + 0.15, pitch: 0.8, fill: 0.3, dots: 0, rgb: gg === cur ? [110, 231, 255] : [255, 150, 200] });
+  };
+  if (e < 1 && prev !== cur) { draw(prev, 1 - e); draw(cur, e); } else draw(cur, 1);
+  // the line χ = 2 − 2g: tick k stands for g = k, whose χ is 2 − 2k. The marker sits between ticks while it slides.
+  const gx0 = body.x + w * 0.07, gx1 = body.x + w * 0.93, gy = body.y + body.h * 0.7, tick = (k) => gx0 + ((gx1 - gx0) * k) / (PLATES.length - 1);
+  const mx = lerp(tick(prev), tick(cur), e), px = Math.min(17, w / 30);
+  g.lineCap = 'round'; g.strokeStyle = 'rgba(200,210,230,0.3)'; g.lineWidth = 2; g.beginPath(); g.moveTo(gx0, gy); g.lineTo(gx1, gy); g.stroke();
+  g.strokeStyle = MINT; g.lineWidth = 4; g.shadowColor = MINT; g.shadowBlur = 14; g.beginPath(); g.moveTo(gx0, gy); g.lineTo(mx, gy); g.stroke(); g.shadowBlur = 0;
+  g.textAlign = 'center';
+  PLATES.forEach((_, k) => {
+    const x = tick(k), on = x <= mx + 1;
+    g.fillStyle = on ? MINT : 'rgba(200,210,230,0.45)'; g.beginPath(); g.arc(x, gy, on ? 5 : 4, 0, TAU); g.fill();
+    g.font = st.font(px, '700'); g.fillStyle = k === cur ? GOLD : DIM; g.fillText(`g = ${k}`, x, gy - px * 1.3);
+    g.fillStyle = k === cur ? GOLD : WHITE; g.fillText(`χ = ${sgn(2 - 2 * k)}`, x, gy + px * 2.1);
+  });
+  if (cur !== prev && e > 0 && e < 1) {                                // the step, floating over the stretch the marker is crossing
+    g.font = st.font(px * 1.2, '800'); g.fillStyle = PINK; g.fillText(cur > prev ? sgn(-2 * (cur - prev)) : `+${2 * (prev - cur)}`, (tick(prev) + tick(cur)) / 2, gy - px * 3);
+  }
+  g.fillStyle = '#fff'; g.shadowColor = GOLD; g.shadowBlur = 22; g.beginPath(); g.arc(mx, gy, 8, 0, TAU); g.fill(); g.shadowBlur = 0;
+  g.lineCap = 'butt';
+  fit(g, st, `${c.V} − ${c.E} + ${c.F} = ${sgn(c.chi)}   and   2 − 2 × ${shown} = ${sgn(2 - 2 * shown)}`, body.x + w / 2, body.y + body.h - px * 0.7, w * 0.92, Math.min(24, w / 16), MINT, 'center', '800');
+  const first = shown === 0 && cur === 0;
+  words(g, st, head, [
+    [first ? 'a tray with no hole: a ball-skin, genus 0, V − E + F = 2'
+      : cur > prev && e >= 0.5 ? `add ${n === 1 ? `handle ${cur}` : `${n} handles`}: ${plus(step.dV)} corners, ${plus(step.dE)} edges, ${plus(step.dF)} faces, so V − E + F changes by ${step.dV} − ${step.dE} + ${step.dF} = ${sgn(step.dChi)}`
+      : cur < prev && e >= 0.5 ? `take ${n === 1 ? "a handle" : `${n} handles`} away (${shown} left): V − E + F goes back up by ${2 * n}`
+      : `genus ${shown}: ${shown} handle${shown === 1 ? '' : 's'}`, GOLD, '700'],
+    ['the surface keeps bending and stretching, and no count moves. Only a new hole moves χ, and always by 2', DIM],
   ]);
 }
