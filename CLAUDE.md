@@ -22,7 +22,8 @@ are the expert field guide shown in the Explain panel: keep them, the wiki sits 
 - Picture before detail: every concept opens with an everyday analogy.
 - Never show an equation without first saying what it means in words.
 - Quote real lines from a named sketch file (as many as the explanation needs) and explain them line by
-  line. Never invent examples.
+  line. Never invent code examples. Small worked examples with numbers (six points on a line, a 3 × 3
+  table) are welcome when every number in them is computed by code and checked by a test.
 - Say what changing something would do ("change 0.9 to 0.5 and the map shrinks to half the screen
   width"). Check that claim against the code (arithmetic, units, which way a number works) before
   writing it.
@@ -32,11 +33,26 @@ are the expert field guide shown in the Explain panel: keep them, the wiki sits 
 - Don't cap the length or number of anything (pages, quotes, batches, list items) without asking the owner.
 - Never write "simply", "just", "obviously" or "trivially".
 - Concept pages: `# Name`, **In one sentence**, **Picture it**, **Why sketches need it**, **Where you'll
-  see it**, **What it looks like in the code**, **Try this**, **Related**.
+  see it**, then the levels below, then **What it looks like in the code**, **Try this**, **Related**.
 - Walkthroughs: `# <Sketch name>: in plain English`, **What you see**, **The idea behind it**, **Where the
   data comes from**, **How it's built** (linking concept pages), **A tour of the file** (setup → update,
   quoting key lines), **Numbers worth knowing**, **Words on this page** (glossary links).
 
+**Depth: every concept page goes all the way down (owner's ruling, 2026-12-02).** The plain opening is
+level 0, not the whole page. Pages that stopped at describing a method or naming constants left the owner
+unable to understand what they read. After the opening, continue in levels, each a `##` heading, so a
+reader can stop where they like (model page: `clustering.md`):
+1. **How it works**: the method step by step, with a small worked example whose every number is shown.
+2. **Why it works (the maths)**: the derivation or proof behind each claim, written out step by step, with
+   the worked example's numbers plugged in. Never "it can be shown".
+3. **Reading the numbers (statistics)**: what the outputs mean, how to tell a good answer from a misleading
+   one, and real numbers measured on the sketch's own data (averages, spreads, how often it fails).
+4. **The code, every constant**: each constant and helper in the sketch: what it is, why it has that
+   value, what changing it does.
+Each number in the levels is computed by running code (the sketch's own exported functions where possible)
+and checked by `tests/<topic>.test.mjs`, which also looks for the number on the page. Never from memory.
+The plain-English rules above apply at every level: depth is never a reason to skip a step or leave a
+term unexplained. Deepening the existing short pages (most are 500 to 700 words) is ongoing work.
 **Owner's rulings on sketches:**
 - Anti-Aircraft Contraception: the sperm must never reach the egg. Its homing sign
   (`-(terminal ? 4 : 3) * Vc` in `simulate()`) is flipped on purpose; never "fix" it. (Intercept's was fixed.)

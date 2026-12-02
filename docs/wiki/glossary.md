@@ -103,6 +103,7 @@ don't exist yet; until then the link goes to the closest page that does.
   size there. → [Double Slit, With Eraser: in plain English](sketches/doubleSlitEraser.md)
 - **bounded confidence**: being swayed only by people whose opinion is already close to yours (Hegselmann and
   Krause, 2002). → [Hawks and Boids: in plain English](sketches/hawksAndBoids.md)
+- **Box–Muller method**: a recipe that turns two evenly spread random numbers into one bell-curve (normal) random number. → [Clustering: finding groups nobody labelled](clustering.md)
 - **breadth-first search**: exploring a network in rings: everything one step away, then two steps, and so on;
   finds the fewest steps to everywhere. → [Six Degrees of Poop: in plain English](sketches/smallWorld.md)
 - **buoyancy**: the upward push on something lighter than what surrounds it, such as warm air in cool air. →
@@ -250,6 +251,7 @@ don't exist yet; until then the link goes to the closest page that does.
   seller. → [Supply and demand: where the price comes from](supply-and-demand.md)
 - **edge (graph)**: a link between two dots in a network. → [Force-Directed Graph: in plain
   English](sketches/forceDirectedGraph.md)
+- **elbow method**: choosing how many groups to look for by finding where adding one more group stops lowering the total distance much. → [Clustering: finding groups nobody labelled](clustering.md)
 - **ellipse**: an oval: the shape of every planet's orbit, with the star at one of two special points inside
   it (a focus), not the centre. → [Kepler's Pizza: in plain English](sketches/keplersPizza.md)
 - **emergence**: order arising from simple local rules, with no leader. → [Boids Flock: in plain
@@ -327,6 +329,7 @@ don't exist yet; until then the link goes to the closest page that does.
 - **Gaussian curvature**: how strongly a surface curves at a spot, in a way bending without stretching can't
   change. → [Helicoid ↔ Catenoid: in plain English](sketches/helicoidCatenoid.md)
 - **gamma**: the curve that converts the light a program works out into the numbers a screen is sent, because screens do not show brightness evenly; in code, raising to the power 1 ÷ 2.2. → [Path tracing: light that bounces](path-tracing.md)
+- **Gaussian mixture model**: a description of data as several overlapping bell-shaped clouds; k-means is its special case with round, equal clouds and no sharing. → [Clustering: finding groups nobody labelled](clustering.md)
 - **gene**: in a genetic algorithm, one number of a candidate's recipe (a size, a timing, a grip) that its
   children inherit, slightly changed. → [Silly Walks, Evolved: in plain
   English](sketches/sillyWalksEvolved.md)
@@ -440,6 +443,7 @@ don't exist yet; until then the link goes to the closest page that does.
   and clusters. → [Sounds of Space: in plain English](sketches/soundsOfSpace.md)
 - **Klein bottle**: a bottle whose inside is its outside; in three dimensions it must pass through itself. →
   [Klein Bottle: in plain English](sketches/kleinBottle.md)
+- **k-means++**: a way to place k-means' starting centres far apart, each next one chosen with a chance growing with its squared distance from the others. → [Clustering: finding groups nobody labelled](clustering.md)
 - **Kuramoto–Sivashinsky equation**: the classic equation for a wrinkling flame front that never settles. →
   [Kuramoto–Sivashinsky: in plain English](sketches/kuramotoSivashinsky.md)
 - **light curve**: a chart of a star's brightness over time. → [Transits and light curves](transits-and-light-curves.md)
@@ -891,6 +895,7 @@ don't exist yet; until then the link goes to the closest page that does.
 - **update**: the step that runs on every frame. → [The frame loop: setup, update, dispose](frame-loop.md)
 - **uTime, uResolution**: the two uniforms every `shader` sketch gets for free: the time and the screen size.
   → [Uniforms: knobs passed in from JavaScript](uniforms.md)
+- **variance explained**: the share of the data's total spread that a model accounts for; 1 − J(k groups) ÷ J(one group) for k-means. → [Clustering: finding groups nobody labelled](clustering.md)
 - **vec2, vec3, vec4**: GLSL bundles of 2, 3 or 4 numbers (positions, colours). → [GLSL basics: reading a
   shader](glsl-basics.md)
 - **vector**: an arrow with a direction and a length, stored as numbers (x, y, z). → [Boids Flock: in plain
