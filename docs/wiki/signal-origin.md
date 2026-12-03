@@ -17,10 +17,12 @@ invented and marked so.
 
 On the right, the star's **signature panel**: a chart of what telescopes actually measured (blue dots or bars)
 and, on top, an orange line showing what the alien structures would produce. Click a part of the chart (a dip,
-a bar, a bump) and the camera flies to the structure that causes it in the story. Below the chart, three tabs:
+a bar, a bump) and the camera flies to the structure that causes it in the story. Below the chart, four tabs:
 **What we measured** (the real facts and the leading natural explanation), **The story** (the alien
-civilization's history, and where that story strains against the data), and **Who are they?** (their bodies,
-what they eat, how many there are, and how much power they use).
+civilization's history, and where that story strains against the data), **Who are they?** (what they think
+with, what their power is for, how hot it is where they build, what they build with, how they coordinate, and
+numbers worked out from their power), and **Other possibilities** (rival explanations for the same
+measurements, each with the observation that would tell it apart).
 
 Underneath the 3D view: the **construction** slider, which scrubs through thousands to hundreds of millions
 of years and builds the structures up as you go; **watch speed**, which runs the orbits faster; **What we see
@@ -164,7 +166,61 @@ for (let k = 0; k < 6; k++) E -= (E - e * Math.sin(E) - Mn) / (1 - e * Math.cos(
 Their fins are radiators: in space nothing carries heat away except glowing, so every machine has them, kept
 edge-on to the star so they don't soak up its light.
 
-### 4. Every frame
+### 4. Who are they? the numbers
+
+Owner's ruling (2 December 2026): a civilization using billions of times humanity's power cannot be described
+with a 1 kg brain and a favourite soup. So the tab works its numbers out from the power, live, in
+`src/games/signalOrigin/index.js` and `physics.js`.
+
+How hot it is where they build. From `src/games/signalOrigin/physics.js`:
+
+```js
+export const darkTempK = (L, au) => (278.6 * L ** 0.25) / Math.sqrt(au);
+```
+
+A dark object near a star soaks up light on one side and gives off heat from all over, and settles where the
+two balance. At Earth's distance from the Sun that is 278.6 K, about 5 °C. `L` is the star's brightness in Suns
+and `au` the distance in Earth–Sun distances. Twice as far, it is cooler by √2 (about 1.41 times); a star 16
+times brighter heats it twice as much (16 to the power ¼ is 2). For Tabby's Star, 4.7 times brighter than the
+Sun, the mining world at 1.6 times Earth's distance comes out at about 52 °C, the collector swarm at about
+−36 °C, and the computers far out at 60 times Earth's distance at about −220 °C. Przybylski's lifting stations,
+unshielded, would reach about 1,552 °C: hence the shields.
+
+How much thinking the power buys, from `src/games/signalOrigin/physics.js`:
+
+```js
+export const J_PER_OP = 1e-18;
+```
+
+A computer spends energy on every operation. Today's spend about a trillionth of a joule each (10⁻¹²); the
+stories assume mature computers at 10⁻¹⁸, still about 300 times above the bare physical limit at room
+temperature (the *Landauer limit*: erasing one bit of information must cost at least a tiny amount of heat).
+A human brain does very roughly 10¹⁶ operations a second (estimates range a thousandfold either way). So the
+watts a civilization spends on computers, divided by 10⁻¹⁸, divided by 10¹⁶, is how many human brains' worth
+of thinking it has. Tabby's Ashkari spend 60 % of 5.4 × 10²⁵ watts on computers: about 3 × 10²⁷ human brains'
+worth, or 3 × 10¹⁵ each for their trillion minds. That is why the minds are described as grown, not copied.
+
+The Kardashev number measures power at one star only, so the tab also shows the whole civilization's power
+across all its stars (Przybylski's colonists, at 36 stars, come to about 2.08; Ostra's group of 40, about
+2.13), and how long light takes to cross their space: 14 hours for the Ashkari, 30 years for Przybylski's.
+Light delay is why no one "runs" an interstellar civilization: orders would arrive decades old.
+
+### 5. The traffic
+
+From `src/games/signalOrigin/structures.js`:
+
+```js
+const TRAFFIC_N = 24000;
+```
+
+A real industrial system would be as busy as Earth's sky. 24,000 small craft are drawn as dots: haulers (warm
+white) and drones (cyan) orbiting near the work sites, tankers (orange) easing back and forth between the inner
+and outer sites, and relays (green, blinking) around the edge. Each moves at the real orbital speed for its
+distance (Kepler's law: further out, slower). They appear as the construction slider builds the system up. The
+positions are worked out on the graphics card, one small program run for every dot at once, so tens of
+thousands cost little. Change 24000 to 6000 and the sky is a quarter as busy.
+
+### 6. Every frame
 
 From `src/games/signalOrigin/index.js`:
 
@@ -184,6 +240,10 @@ time", one second is one second; at "5 days each second", the swarm's 1,574-day 
 - **A ship's trip** from the mining world to the swarm around Tabby's Star: about 500 days each way.
 - **Ostra's stellar engine:** about 3.5 m/s gained every million years; ~0.7 km/s after 200 million.
 - **Humanity on the Kardashev scale:** 0.73. The Ashkari of Tabby's Star: 1.97.
+- **Thinking per Ashkari mind:** about 3 × 10¹⁵ human brains' worth (60 % of their power, at 10⁻¹⁸ joules per
+  operation and 10¹⁶ operations a second per human brain).
+- **The hottest place anyone builds:** Przybylski's lifting stations, about 1,552 °C unshielded and about 50 °C
+  behind mirrors that turn back 99.9 % of the light.
 
 ## Try this
 
@@ -197,4 +257,5 @@ time", one second is one second; at "5 days each second", the swarm's 1,574-day 
 [Light curve](glossary.md#light-curve) · [Transit](glossary.md#transit) · [Dyson
 sphere](glossary.md#dyson-sphere) · [Statite](glossary.md#statite) · [Shkadov
 thruster](glossary.md#shkadov-thruster) · [Hohmann transfer](glossary.md#hohmann-transfer) · [Limb
-darkening](glossary.md#limb-darkening) · [Blackbody](glossary.md#blackbody) · [Instancing](glossary.md#instancing)
+darkening](glossary.md#limb-darkening) · [Blackbody](glossary.md#blackbody) · [Instancing](glossary.md#instancing) ·
+[Landauer limit](glossary.md#landauer-limit) · [Light delay](glossary.md#light-delay)

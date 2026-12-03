@@ -64,6 +64,10 @@ don't exist yet; until then the link goes to the closest page that does.
 - **infeasible**: a linear program whose limits contradict each other, so no plan obeys them all and the feasible region is empty. → [Linear programming: the best choice under straight-line limits](linear-programming.md)
 - **Lagrange bound**: a guaranteed ceiling on how wrong a Taylor polynomial can be: the next term, taken at
   full size. → [Taylor series: a curve as a sum of powers](taylor-series.md)
+- **Landauer limit**: the least energy physics allows for erasing one bit of information, about 3 × 10⁻²¹ joules
+  at room temperature; colder computers can go lower. → [SIGNAL / ORIGIN: in plain English](signal-origin.md)
+- **light delay**: how long light (and so any message) takes to cross a distance: 8 minutes from the Sun to
+  Earth, years between stars. → [SIGNAL / ORIGIN: in plain English](signal-origin.md)
 - **Lorenz system**: three linked equations from a 1963 toy model of air heated from below; with the classic settings its point wanders for ever on a butterfly-shaped path and never repeats. → [The Lorenz system: a butterfly from three equations](lorenz-system.md)
 - **Lyapunov exponent**: the number λ that says how fast two nearly identical starts drift apart: the gap is multiplied by about e^λ per step. Positive means chaos, negative means settling. → [Lyapunov exponents: how fast neighbours part](lyapunov-exponents.md)
 - **mesh edge**: a straight line between two corners of a mesh, shared by two faces on a closed surface. → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)

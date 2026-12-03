@@ -150,3 +150,39 @@ export function rng(seed = 1) {
   let s = seed >>> 0 || 1;
   return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
 }
+
+// ---- heat, thinking and distance: the numbers behind "Who are they?" ----------------------------------------------
+// see docs/wiki/signal-origin.md ("Who are they? the numbers")
+// How hot a dark object gets at `au` from a star of luminosity `L` (in Suns): it soaks up starlight on the side
+// facing the star and radiates heat from all over, so it settles where the two balance. Earth's distance from the
+// Sun gives 278.6 K (about 5 °C). Further away it cools as 1/√distance; a brighter star heats it as L^¼.
+export const darkTempK = (L, au) => (278.6 * L ** 0.25) / Math.sqrt(au);
+// What some familiar things do at a given temperature, to make a number mean something.
+export function heatWord(K) {
+  const C = K - 273.15;
+  if (C < -100) return 'colder than any Antarctic night';
+  if (C < 0) return 'below freezing';
+  if (C < 60) return 'about room temperature to a hot desert';
+  if (C < 100) return 'hot, short of boiling water';
+  if (C < 330) return 'hotter than boiling water (lead melts at 327 °C)';
+  if (C < 660) return 'past lead’s melting point (aluminium melts at 660 °C)';
+  if (C < 1540) return 'hot enough to melt aluminium (iron melts at 1,538 °C)';
+  if (C < 3420) return 'hot enough to melt iron (only tungsten and carbon survive, to ~3,400 °C)';
+  return 'hotter than any solid material survives';
+}
+// Thinking. A human brain does very roughly 10^16 operations a second on 20 watts (estimates range from 10^13 to
+// 10^17). Today's computers spend about 10^-12 joules per operation; physics allows far less. The stories assume
+// mature computers at 10^-18 J per operation, still about 300 times above the bare physical limit at room
+// temperature (Landauer's limit, kT ln 2 ≈ 3 × 10^-21 J per bit erased). Colder computers can go lower still.
+export const J_PER_OP = 1e-18;
+export const BRAIN_OPS = 1e16;
+export const opsFromWatts = (w) => w / J_PER_OP;
+// light-years to light-travel time, as words
+export function lightTime(ly) {
+  const s = ly * 365.25 * 86400;
+  if (s < 3600) return `${Math.round(s / 60)} minutes`;
+  if (s < 86400 * 3) return `${(s / 3600).toFixed(1)} hours`;
+  if (ly < 1) return `${Math.round(s / 86400)} days`;
+  return `${ly < 10 ? ly.toFixed(1) : Math.round(ly)} years`;
+}
+export const AU_LY = 1 / 63241;   // light-years in one astronomical unit (Earth–Sun distance)

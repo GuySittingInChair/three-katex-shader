@@ -55,7 +55,13 @@ test('every system has both halves, and lore of 150–250 words', () => {
     const words = s.story.lore.join(' ').split(/\s+/).length;
     assert.ok(words >= 150 && words <= 250, `${s.id}: ${words} words`);
     assert.ok(s.story.breaks && s.story.phases.length >= 3, s.id);
-    for (const k of ['origin', 'kind', 'agents', 'body', 'brain', 'eat', 'life', 'why', 'hold', 'coord']) assert.ok(s.story.civ[k], `${s.id} civ.${k}`);
+    const c = s.story.civ;
+    for (const k of ['origin', 'kind', 'agents', 'minds', 'bodies', 'purpose', 'heat', 'materials', 'hold', 'coord']) assert.ok(c[k], `${s.id} civ.${k}`);
+    // what the power is for adds up to all of it; heat is checked at real distances; reach and population are numbers
+    assert.ok(Math.abs(c.budget.reduce((a, [f]) => a + f, 0) - 1) < 1e-9, `${s.id}: budget sums to 1`);
+    assert.ok(c.heatAt.length >= 1 && c.heatAt.every(([w, au]) => w && au > 0), `${s.id}: heatAt`);
+    assert.ok(c.population > 0 && c.reach_ly > 0 && c.stars >= 1 && c.objects.length >= 2, `${s.id}: numbers`);
+    assert.ok(s.story.alts.length >= 2 && s.story.alts.every((a) => a.title && a.idea && a.test), `${s.id}: rival explanations`);
     for (const st of s.story.structures) if (st.info) assert.ok(INFO[st.info], `${s.id}: INFO.${st.info}`);
     assert.ok(s.story.now <= s.story.span);
     for (const h of hotspots(s)) if (h.focus !== 'star') assert.ok(s.story.structures.some((x) => x.type === h.focus), `${s.id}: hotspot → ${h.focus}`);

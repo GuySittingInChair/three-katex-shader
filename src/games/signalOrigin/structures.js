@@ -608,7 +608,76 @@ function mirror(spec, ctx) {
   };
 }
 
-const BUILDERS = { swarm, ships, factory, ring, lifter, injector, statites, shell, seeders, rafts, cloak, mirror };
+// ---- traffic: the everyday craft of a busy system --------------------------------------------------------------------
+// A real industrial system would be swarming with small craft the way Earth's sky has planes and drones. Four kinds,
+// as points (cheap enough for tens of thousands): haulers (warm white) and drones (cyan) orbiting near the work
+// sites, tankers (orange) streaming back and forth between the inner and outer sites, and relays (green, blinking)
+// in a lattice around the edge, passing messages by laser. Everything moves at its real orbital speed for its
+// distance (Kepler's law), worked out on the graphics card. see docs/wiki/signal-origin.md ("The traffic")
+const TRAFFIC_N = 24000;
+const KIND_RGB = [[1, 0.92, 0.8], [0.5, 0.85, 1], [1, 0.6, 0.25], [0.55, 1, 0.6]];
+function traffic(spec, ctx) {
+  const r = rng(ctx.seed + 11), n = TRAFFIC_N;
+  const [inner, outer] = ctx.routes;
+  const A = (k) => new Float32Array(n * k);
+  const pos = A(3), r1 = A(1), r2 = A(1), a0 = A(1), w = A(1), trip = A(1), tilt = A(1), kind = A(1), idx = A(1);
+  for (let i = 0; i < n; i++) {
+    const u = r(), k = u < 0.4 ? 0 : u < 0.75 ? 1 : u < 0.93 ? 2 : 3;
+    let ra, rb;
+    if (k === 2) { ra = inner * (0.9 + 0.2 * r()); rb = outer * (0.9 + 0.2 * r()); }          // tankers: between sites
+    else if (k === 3) { ra = rb = outer * (1.25 + 0.1 * r()); }                                // relays: the outer edge
+    else { const at = r() < 0.5 ? inner : outer; ra = rb = at * (0.85 + 0.3 * r()); }           // near a work site
+    r1[i] = ra; r2[i] = rb; a0[i] = r() * Math.PI * 2; idx[i] = (i + 0.5) / n; kind[i] = k;
+    w[i] = (Math.PI * 2) / ctx.periodAt((ra + rb) / 2);                                        // radians per day
+    trip[i] = k === 2 ? 2 * ctx.periodAt((ra + rb) / 2) * (0.5 + r()) : 0;                     // days per round trip
+    tilt[i] = (r() - 0.5) * (k === 3 ? 0.6 : 0.12);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  for (const [name, arr] of Object.entries({ aR1: r1, aR2: r2, aA0: a0, aW: w, aTrip: trip, aTilt: tilt, aKind: kind, aIdx: idx })) g.setAttribute(name, new THREE.BufferAttribute(arr, 1));
+  const mat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uDays: { value: 0 }, uShare: { value: 0 }, uIR: { value: 0 }, uColors: { value: KIND_RGB.map((c) => new THREE.Vector3(...c)) } },
+    vertexShader: `
+      attribute float aR1, aR2, aA0, aW, aTrip, aTilt, aKind, aIdx;
+      uniform float uDays, uShare; uniform vec3 uColors[4];
+      varying vec3 vCol; varying float vOn;
+      void main() {
+        // tankers ease out and back between their two radii; everyone else keeps one radius
+        float f = aTrip > 0.0 ? 0.5 - 0.5 * cos(6.2831853 * fract(uDays / aTrip + aIdx * 7.0)) : 0.0;
+        float rr = mix(aR1, aR2, f), ang = aA0 + aW * uDays;
+        vec3 p = vec3(cos(ang) * rr, sin(ang) * rr * aTilt, sin(ang) * rr);
+        vec4 mv = modelViewMatrix * vec4(p, 1.0);
+        gl_Position = projectionMatrix * mv;
+        vOn = aIdx < uShare ? 1.0 : 0.0;
+        int k = int(aKind + 0.5);
+        vCol = uColors[k];
+        if (k == 3) vCol *= 0.35 + 0.65 * step(0.85, fract(uDays * 0.37 + aIdx * 13.0));   // relays blink
+        gl_PointSize = vOn * (k == 2 ? 1.3 : 0.9) * (30.0 / max(1.0, -mv.z));
+      }`,
+    fragmentShader: `
+      uniform float uIR; varying vec3 vCol; varying float vOn;
+      void main() {
+        if (vOn < 0.5) discard;
+        float d = length(gl_PointCoord - 0.5); if (d > 0.5) discard;
+        vec3 c = mix(vCol, vec3(1.0, 0.45, 0.15), uIR);
+        gl_FragColor = vec4(c, (1.0 - 2.0 * d) * 0.45);
+      }`,
+  });
+  const pts = new THREE.Points(g, mat);
+  pts.frustumCulled = false;
+  const group = new THREE.Group(); group.add(pts);
+  return {
+    group,
+    update(days, era) {
+      mat.uniforms.uDays.value = days % 1e6;
+      mat.uniforms.uShare.value = builtShare(era, spec.era);
+    },
+    setIR(on) { mat.uniforms.uIR.value = on ? 1 : 0; },
+  };
+}
+
+const BUILDERS = { swarm, ships, factory, ring, lifter, injector, statites, shell, seeders, rafts, cloak, mirror, traffic };
 
 export function buildStructures(sys, models) {
   const kinds = sys.story.structures.map((s) => s.type);
@@ -622,5 +691,9 @@ export function buildStructures(sys, models) {
     sys, models, seed: sys.id.length * 97, routes: [inner, outer], auPerUnit,
     periodAt: (rUnits) => Math.sqrt((rUnits * auPerUnit) ** 3 / sys.star.M) * 365.25,
   };
-  return sys.story.structures.map((spec) => ({ spec, ...BUILDERS[spec.type](spec, ctx) }));
+  const built = sys.story.structures.map((spec) => ({ spec, ...BUILDERS[spec.type](spec, ctx) }));
+  // everyday traffic builds up over the whole story
+  const tspec = { type: 'traffic', era: [0, sys.story.span] };
+  built.push({ spec: tspec, ...traffic(tspec, ctx) });
+  return built;
 }

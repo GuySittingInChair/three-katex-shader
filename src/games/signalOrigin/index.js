@@ -9,7 +9,7 @@ import { buildStructures } from './structures.js';
 import { createChart } from './charts.js';
 import { createSound } from './sound.js';
 import { makeSwarm, observedTabby, makeRafts, observedRandom, observedSED, sedCurve, hotspots, builtShare } from './models.js';
-import { kardashev, L_SUN, blackbodyRGB, shellTemp, peakMicrons } from './physics.js';
+import { kardashev, L_SUN, blackbodyRGB, shellTemp, peakMicrons, darkTempK, heatWord, opsFromWatts, BRAIN_OPS, lightTime } from './physics.js';
 
 // the share of the star's light each civilization catches and uses, for its Kardashev number
 // see docs/wiki/technosignatures.md
@@ -19,7 +19,7 @@ const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 
 const CSS = `
-.so{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 400px;height:calc(100svh - 24px);min-height:560px;max-height:1100px;background:#05070b;color:#dfe7f2;border-radius:14px;overflow:hidden;font:14px/1.45 var(--font, system-ui, sans-serif)}
+.so{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,34vw,440px);height:calc(100svh - 24px);min-height:560px;max-height:1100px;background:#05070b;color:#dfe7f2;border-radius:14px;overflow:hidden;font:14px/1.45 var(--font, system-ui, sans-serif)}
 .so:fullscreen{height:100vh;border-radius:0}
 .so-stage{position:relative;min-width:0;min-height:0}
 .so-stage canvas{display:block;width:100%;height:100%;touch-action:none}
@@ -82,6 +82,16 @@ const CSS = `
 .so-fiction{border-left:3px solid #ffad5a;padding-left:10px}
 .so-breaks{background:#1a1208;border:1px solid #4a3112;border-radius:8px;padding:8px 10px;margin-top:10px}
 .so-civ{display:grid;grid-template-columns:92px 1fr;gap:5px 10px;font-size:13px}
+.so-nums{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:12.5px;margin:4px 0 12px}
+.so-nums b{color:#ffd7a8;font-weight:600;white-space:nowrap}
+.so-budget{display:flex;height:12px;border-radius:4px;overflow:hidden;margin:4px 0 4px}
+.so-budget i{display:block;height:100%}
+.so-blist{font-size:12px;color:#b8c6d8;margin:0 0 12px;padding:0;list-style:none}
+.so-blist li{display:flex;gap:6px;align-items:center}.so-blist li i{width:9px;height:9px;border-radius:2px;flex:none}
+.so-heat{width:100%;border-collapse:collapse;font-size:12.5px;margin:4px 0 6px}
+.so-heat td{padding:3px 4px;border-top:1px solid #17212f;vertical-align:top}.so-heat td:nth-child(2){color:#ffd7a8;white-space:nowrap}
+.so-alt{border:1px solid #22304a;border-radius:10px;padding:9px 11px;margin:0 0 10px}
+.so-alt b{color:#cfe0f5}.so-alt .t{color:#9fd0a8;font-size:12.5px;margin-top:5px}
 .so-civ dt{color:#ffad5a}
 .so-civ dd{margin:0}
 .so-k{display:flex;align-items:baseline;gap:8px;margin:4px 0 10px}
@@ -184,7 +194,7 @@ export function createSignalOrigin(container) {
   sig.append(sigTitle, chartCanvas, key, tip);
   const tabs = el('div', 'so-tabs');
   const body = el('div', 'so-body');
-  const TABS = [['measured', 'What we measured'], ['story', 'The story'], ['who', 'Who are they?']];
+  const TABS = [['measured', 'What we measured'], ['story', 'The story'], ['who', 'Who are they?'], ['alts', 'Other possibilities']];
   let tab = 'measured';
   for (const [id, t] of TABS) {
     const b = el('button', id === tab ? 'on' : '', t); b.dataset.tab = id;
@@ -258,15 +268,29 @@ export function createSignalOrigin(container) {
         <div class="so-fiction" style="margin-top:8px">${st.lore.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
         <div class="so-breaks"><b>Where the story strains against the data.</b> ${esc(st.breaks)}</div>
         <h5>Timeline</h5><ul>${st.phases.map(([y, t]) => `<li><b>${yearsText(y)}</b>: ${esc(t)}</li>`).join('')}</ul>`;
+    } else if (tab === 'alts') {
+      // rival explanations for the same measurements, and what would tell them apart. see docs/wiki/signal-origin.md
+      body.innerHTML = `<p style="font-size:13px;color:#b8c6d8">The same measurements, explained other ways. The last one is this page's story. Each says what observation would tell it apart.</p>
+        ${st.alts.map((a) => `<div class="so-alt"><b>${esc(a.title)}</b><div>${esc(a.idea)}</div><div class="t">How to tell: ${esc(a.test)}</div></div>`).join('')}`;
     } else {
+      const BCOL = ['#ffad5a', '#7fb8ff', '#9fd0a8', '#d3a6ff', '#e6d28a'];
       body.innerHTML = `<div><span class="so-badge story">story</span><b>${esc(st.title)}</b></div>
         <h5>Kardashev number (how much power they use)</h5><div class="so-k"><b data-k></b><span data-kw style="color:#9fb2c9"></span></div>
         <div class="so-kbar"><i style="left:${(0.73 / 3) * 100}%;background:#9cc8ff" title="humanity today"></i><i data-kmark style="background:#ffad5a"></i></div>
-        <p style="font-size:12.5px;color:#9fb2c9;margin-top:-6px">Blue: humanity today (0.73). 1 = all the sunlight reaching a planet; 2 = all of a star; 3 = a whole galaxy.</p>
+        <p style="font-size:12.5px;color:#9fb2c9;margin-top:-6px">Blue: humanity today (0.73). 1 = all the sunlight reaching a planet; 2 = all of a star; 3 = a whole galaxy. It measures power only, at this one star: how far a civilization reaches and how much it thinks are separate, below.</p>
+        <h5>What the numbers say (worked out from the power, live)</h5><div class="so-nums" data-nums></div>
+        <h5>Where the power goes</h5>
+        <div class="so-budget">${c.budget.map(([f], i) => `<i style="width:${f * 100}%;background:${BCOL[i % BCOL.length]}"></i>`).join('')}</div>
+        <ul class="so-blist">${c.budget.map(([f, what], i) => `<li><i style="background:${BCOL[i % BCOL.length]}"></i>${Math.round(f * 100)} % ${esc(what)}</li>`).join('')}</ul>
+        <h5>Heat check: how hot a dark object gets there</h5>
+        <table class="so-heat">${c.heatAt.map(([what, au]) => { const K = darkTempK(sys.star.L, au); return `<tr><td>${esc(what)} (${au < 0.1 ? au.toFixed(2) : au < 10 ? au.toFixed(1) : Math.round(au)} × Earth’s distance from the Sun)</td><td>${Math.round(K - 273.15).toLocaleString('en')} °C</td><td>${esc(heatWord(K))}</td></tr>`; }).join('')}</table>
+        <p style="font-size:13px">${esc(c.heat)}</p>
         <dl class="so-civ">
           <dt>Where from</dt><dd>${esc(c.origin)}</dd><dt>What kind</dt><dd>${esc(c.kind)}</dd><dt>How many</dt><dd>${esc(c.agents)}</dd>
-          <dt>Body</dt><dd>${esc(c.body)}</dd><dt>Brain</dt><dd>${esc(c.brain)}</dd><dt>They eat</dt><dd>${esc(c.eat)}</dd><dt>They live</dt><dd>${esc(c.life)}</dd>
-          <dt>Why here</dt><dd>${esc(c.why)}</dd><dt>What holds it up</dt><dd>${esc(c.hold)}</dd><dt>Who's in charge</dt><dd>${esc(c.coord)}</dd>
+          <dt>Minds</dt><dd>${esc(c.minds)}</dd><dt>Bodies</dt><dd>${esc(c.bodies)}</dd>
+          <dt>What for</dt><dd>${esc(c.purpose)}</dd><dt>Made of</dt><dd>${esc(c.materials)}</dd>
+          <dt>What holds it up</dt><dd>${esc(c.hold)}</dd><dt>Who decides</dt><dd>${esc(c.coord)}</dd>
+          <dt>What's out there</dt><dd>${c.objects.map(([n, what]) => `${n >= 1e4 ? `~10<sup>${Math.round(Math.log10(n))}</sup>` : n.toLocaleString('en')} ${esc(what)}`).join('; ')}</dd>
         </dl>`;
       updateK();
     }
@@ -274,12 +298,23 @@ export function createSignalOrigin(container) {
   function updateK() {
     const kEl = body.querySelector('[data-k]');
     if (!kEl) return;
-    const share = Math.max(...structs.map((s) => builtShare(eraYrs, s.spec.era)), 0);
+    const share = Math.max(...structs.filter((s) => s.spec.type !== 'traffic').map((s) => builtShare(eraYrs, s.spec.era)), 0);
     const watts = Math.max(1e7, CAPTURE[sys.id] * share * sys.star.L * L_SUN);
     const k = kardashev(watts);
     kEl.textContent = k.toFixed(2);
     body.querySelector('[data-kw]').textContent = `${watts.toExponential(1).replace('e+', ' × 10^')} watts, ${(watts / 1.9e13).toExponential(0).replace('e+', ' × 10^')} times humanity's use`;
     body.querySelector('[data-kmark]').style.left = `${Math.min(100, (k / 3) * 100)}%`;
+    // the numbers that follow from the power: thinking it buys, per mind, across all their stars, and light delay
+    const c = sys.story.civ, nums = body.querySelector('[data-nums]');
+    if (!nums) return;
+    const sci = (x) => { const e = Math.floor(Math.log10(x)); const m = x / 10 ** e; return e < 4 ? Math.round(x).toLocaleString('en') : `${m >= 9.95 ? '' : `${m.toFixed(1)} × `}10<sup>${m >= 9.95 ? e + 1 : e}</sup>`; };
+    const compute = c.budget.filter(([, w]) => /computer|mind/.test(w)).reduce((a, [f]) => a + f, 0);
+    const brains = opsFromWatts(compute * watts) / BRAIN_OPS, all = watts * c.stars;
+    nums.innerHTML = `<span>Thinking it buys</span><b>${sci(brains)} human brains’ worth</b>
+      <span>Per mind (${sci(c.population)} of them)</span><b>${sci(Math.max(brains / c.population, 0))} human brains each</b>
+      <span>Power per mind</span><b>${sci(watts / c.population)} watts (a human body: ~100)</b>
+      ${c.stars > 1 ? `<span>All ${c.stars} of their stars</span><b>${sci(all)} watts: Kardashev ${kardashev(all).toFixed(2)}</b>` : ''}
+      <span>Light across their space</span><b>${lightTime(c.reach_ly)}</b>`;
   }
 
   // ---- timeline ----
