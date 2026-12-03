@@ -58,6 +58,8 @@ don't exist yet; until then the link goes to the closest page that does.
 - **Gauss–Bonnet theorem**: the fact that the curvature of a closed smooth surface, added up over all of it, is 2π times its Euler characteristic. → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
 - **Gaussian elimination**: solving a linear system by row operations that make zeros, left to right, until the last row has one unknown. → [Linear systems: equations that must all be true at once](linear-systems.md)
 - **genus**: the number of holes (handles) of a closed surface: a ball has 0, a doughnut or a coffee mug 1. → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
+- **glTF**: the standard file format for 3D models on the web (shape, materials, and sometimes animation), often
+  saved as a single .glb file. → [SIGNAL / ORIGIN: in plain English](signal-origin.md)
 - **growth rate (per step)**: the natural logarithm of the factor a quantity is multiplied by each step: 0.693 means doubling, 0 means no change, −0.223 means shrinking by a fifth. A Lyapunov exponent is one. → [Exponential growth and logarithms: the maths of "times, times, times"](exponential-growth-and-logs.md)
 - **inconsistent**: a system of equations with no solution; elimination ends in a false row such as 0 = −3. → [Linear systems: equations that must all be true at once](linear-systems.md)
 - **inequality**: a rule that one side must be at most (≤) or at least (≥) the other, such as 6x + 4y ≤ 24; its picture is one side of a line. → [Linear programming: the best choice under straight-line limits](linear-programming.md)
@@ -72,6 +74,11 @@ don't exist yet; until then the link goes to the closest page that does.
 - **Lyapunov exponent**: the number λ that says how fast two nearly identical starts drift apart: the gap is multiplied by about e^λ per step. Positive means chaos, negative means settling. → [Lyapunov exponents: how fast neighbours part](lyapunov-exponents.md)
 - **mesh edge**: a straight line between two corners of a mesh, shared by two faces on a closed surface. → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
 - **mesh face**: one flat piece of a mesh, such as a triangle or a square, bounded by edges. → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
+- **physically based material**: a surface described by a few real-world numbers (colour, how metal-like, how
+  rough, whether it glows), so any program lights it the same way. → [SIGNAL / ORIGIN: in plain
+  English](signal-origin.md)
+- **truss**: a lattice beam of struts and diagonal braces, like a crane's arm: stiff and light, the backbone of
+  large spacecraft. → [SIGNAL / ORIGIN: in plain English](signal-origin.md)
 - **ångström** (Å): a ten-billionth of a metre, the usual unit for distances between atoms; table salt's repeating cube is 5.64 Å across. → [Lattices and mirrors: crystals and folded paper](lattices-and-mirrors.md)
 - **arcsecond**: a 3,600th of a degree; a milliarcsecond (mas) is a thousandth of that. → [Parallax: measuring
   the distance to the stars](parallax-and-distance.md)

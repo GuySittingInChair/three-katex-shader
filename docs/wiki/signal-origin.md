@@ -220,7 +220,49 @@ distance (Kepler's law: further out, slower). They appear as the construction sl
 positions are worked out on the graphics card, one small program run for every dot at once, so tens of
 thousands cost little. Change 24000 to 6000 and the sky is a quarter as busy.
 
-### 6. Every frame
+### 6. The models
+
+Owner's ruling (2 December 2026): the scene looked like a child's toy, so the spacecraft and structures are now
+modelled in Blender, the free 3D modelling program, and loaded into the page. They are built by a script, not by
+hand, so they can be remade and improved at any time:
+
+```python
+MODELS = dict(hauler=hauler, tanker=tanker, relay=relay, statite=statite, lifter=lifter, collector=collector)
+```
+
+That line, in `tools/signalOrigin/make_models.py`, lists the six. Each is put together the way real spacecraft
+are: a lattice beam (a *truss*) as the backbone; tanks; an engine bell with a glowing throat; foil blankets (the
+crinkly gold or silver wrap on real probes, which keeps their insides at a steady temperature); thruster clusters
+for turning; and big black radiator wings with heat-pipe ribs, because in space the only way to get rid of heat is
+to glow it away. Every part gets one honest material: how much it is like metal, how rough or shiny, what colour,
+and whether it glows. That set of three or four numbers per surface is called *physically based* material, and the
+web page uses the same numbers to light the models.
+
+- **hauler** (about 70 m): six gold-wrapped cargo pods, two tanks, an engine, two 16 by 30 m radiators.
+- **tanker** (about 90 m): four 14 m spherical tanks on a truss.
+- **relay** (about 17 m across its solar wings): four laser terminals that glow green.
+- **statite** (80 m across): a mirror thinner than foil, stiffened by twelve ribs.
+- **lifter**: a 60 m superconducting magnet ring, a mirror shield facing the star, sixteen radiator fins.
+- **collector**: a 20 m hexagon of dark solar film in a frame.
+
+Run `blender-gpu -b --factory-startup -P tools/signalOrigin/make_models.py -- --preview` to rebuild them; it
+writes `public/games/signal-origin/*.glb` (*glTF*, the standard file format for 3D models on the web) and, with
+`--preview`, a test render of each into `tools/signalOrigin/preview/`.
+
+On the page, `src/games/signalOrigin/models3d.js` loads them. The scene starts with simple stand-in shapes and
+swaps the models in when they arrive, so it never waits. Three more things make them look real:
+- **Reflections.** Metal and foil need something to reflect. The page builds a dim sky for them to mirror, near
+  black with a faint band where a galaxy's stars would be. (A studio sky was tried first: every mirror showed
+  square ceiling lights.)
+- **Glow (bloom),** kept for things far brighter than white, like the star and engine throats.
+- **Up close, real craft.** The 24,000 traffic dots stay small and fade out near the camera, and 400 modelled
+  haulers, tankers and relays fly the same kinds of orbits, so zooming in shows ships, not blobs.
+
+One fix worth knowing: the models first had every surface smoothed, which bent the light on flat faces (a mirror's
+face against its rim) and made big square glares. Now only gentle curves are smoothed (`shade_auto_smooth` at
+35°) and hard edges stay sharp.
+
+### 7. Every frame
 
 From `src/games/signalOrigin/index.js`:
 
@@ -258,4 +300,5 @@ time", one second is one second; at "5 days each second", the swarm's 1,574-day 
 sphere](glossary.md#dyson-sphere) · [Statite](glossary.md#statite) · [Shkadov
 thruster](glossary.md#shkadov-thruster) · [Hohmann transfer](glossary.md#hohmann-transfer) · [Limb
 darkening](glossary.md#limb-darkening) · [Blackbody](glossary.md#blackbody) · [Instancing](glossary.md#instancing) ·
-[Landauer limit](glossary.md#landauer-limit) · [Light delay](glossary.md#light-delay)
+[Landauer limit](glossary.md#landauer-limit) · [Light delay](glossary.md#light-delay) · [glTF](glossary.md#gltf) · [Physically based material](glossary.md#physically-based-material) ·
+[Truss](glossary.md#truss) · [Bloom](glossary.md#bloom)

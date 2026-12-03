@@ -2,6 +2,10 @@
 // The page: a 3D view of one star system on the left, its signature chart and story on the right, and a timeline
 // underneath. see docs/wiki/signal-origin.md for a plain-English tour of this file and its neighbours.
 import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { SYSTEMS, INFO } from './systems.js';
 import { createStar } from './star.js';
@@ -138,7 +142,32 @@ export function createSignalOrigin(container) {
   scene.background = new THREE.Color(0x020306);
   const camera = new THREE.PerspectiveCamera(45, 1, 0.01, 2000);
   camera.position.set(0, 3.5, 15);
+  // Lighting for the Blender models. Metal and foil need something to reflect, so a soft studio environment is
+  // blurred into a reflection map, but kept dim (0.18): in space nearly all light comes straight from the star.
+  // Then bloom: bright things (the star, engine throats, laser terminals) bleed a little light around them, the
+  // way a camera lens does. see docs/wiki/signal-origin.md ("The models")
+  // The reflection map is a dim space sky made here: near-black, with a faint band where a galaxy's stars would be.
+  // (A studio map put square ceiling lights in every mirror.)
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const skyScene = new THREE.Scene();
+  const skyGeo = new THREE.SphereGeometry(10, 64, 32), sc = [];
+  const sp = skyGeo.attributes.position;
+  for (let i = 0; i < sp.count; i++) {
+    const y = sp.getY(i) / 10, x = sp.getX(i) / 10, band = Math.exp(-((y - 0.25 * x) ** 2) / 0.02);
+    sc.push(0.012 + 0.10 * band, 0.014 + 0.09 * band, 0.022 + 0.08 * band);
+  }
+  skyGeo.setAttribute('color', new THREE.Float32BufferAttribute(sc, 3));
+  skyScene.add(new THREE.Mesh(skyGeo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide })));
+  scene.environment = pmrem.fromScene(skyScene, 0.02).texture;
+  scene.environmentIntensity = 1.0;
+  const composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.3, 0.3, 2.2);   // only truly blazing things (well past white) bloom
+  composer.addPass(bloom);
+  composer.addPass(new OutputPass());
   const controls = new OrbitControls(camera, renderer.domElement);
+  // a read-mostly handle for automated checks (puppeteer screenshots): where the camera is and what is built
+  if (typeof window !== 'undefined') window.__signalOrigin = { camera, controls, get structs() { return structs; } };
   controls.enableDamping = true; controls.minDistance = 1.25; controls.maxDistance = 60;
   scene.add(new THREE.AmbientLight(0x8899bb, 0.12));
   scene.add(starfield());
@@ -446,6 +475,7 @@ export function createSignalOrigin(container) {
   function resize() {
     const r = stage.getBoundingClientRect();
     renderer.setSize(r.width, r.height, false);
+    composer.setSize(r.width, r.height);
     camera.aspect = r.width / Math.max(1, r.height); camera.updateProjectionMatrix();
     chart.resize();
   }
@@ -491,7 +521,7 @@ export function createSignalOrigin(container) {
     const r = stage.getBoundingClientRect();
     earthTag.style.display = v.z < 1 && Math.abs(v.x) < 1 && Math.abs(v.y) < 1 ? 'block' : 'none';
     earthTag.style.left = `${((v.x + 1) / 2) * r.width}px`; earthTag.style.top = `${((1 - v.y) / 2) * r.height}px`;
-    renderer.render(scene, camera);
+    composer.render();
     if ((chartTick += dt) > 0.12) { chartTick = 0; chart.draw(chartState()); }
   }
 

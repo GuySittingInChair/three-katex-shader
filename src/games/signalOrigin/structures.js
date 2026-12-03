@@ -9,6 +9,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { builtShare } from './models.js';
 import { rng, hohmannDays } from './physics.js';
 
+import { loadModels, modelGeometry, irMaterials } from './models3d.js';
 const TAU = Math.PI * 2;
 const tmpM = new THREE.Matrix4(), tmpQ = new THREE.Quaternion(), tmpS = new THREE.Vector3(), tmpP = new THREE.Vector3();
 const ORIGIN = new THREE.Vector3();
@@ -28,6 +29,16 @@ function irSwap(mat, irColor) {
     if (on) { mat.color.set(0x050505); mat.emissive.set(irColor); mat.emissiveIntensity = 1.4; }
     else { mat.color.copy(base.color); mat.emissive.copy(base.emissive); mat.emissiveIntensity = base.ei; }
   };
+}
+
+// Swap an InstancedMesh's stand-in shape for a Blender model, keeping every copy where it is. Returns the new
+// infrared switch (see irMaterials in models3d.js).
+function swapIn(mesh, model, size) {
+  mesh.geometry.dispose();
+  mesh.geometry = modelGeometry(model, size);
+  mesh.material = model.materials;
+  const store = [];
+  return (on) => irMaterials(model.materials, on, store);
 }
 
 // ---- collector swarm (Tabby's Star) -----------------------------------------------------------------------------
@@ -94,6 +105,7 @@ function swarm(spec, ctx) {
       return { time: c.t - c.shift, view: 'earth', target: new THREE.Vector3(0, 0, 0), dist: 13, note: `Clump ${index + 1}: ${(c.depth * 100).toFixed(c.depth < 0.01 ? 1 : 0)} % dip` };
     },
     setIR: irSwap(mat, 0x6a2a10),
+    useModel(ms) { return swapIn(mesh, ms.collector, 0.046); },
     pick: mesh,
   };
 }
@@ -171,6 +183,7 @@ function ships(spec, ctx) {
       return { follow: () => { mesh.getMatrixAt(i % n, tmpM); return at.setFromMatrixPosition(tmpM); }, dist: 0.9, note: `A builder ship: ${Math.round(s.trip)} days each way` };
     },
     setIR: irSwap(mat, 0xff7a2a),
+    useModel(ms) { return swapIn(mesh, ms.hauler, 0.34); },
     pick: mesh,
     list,
   };
@@ -303,6 +316,7 @@ function ring(spec, ctx) {
 function lifter(spec, ctx) {
   const group = new THREE.Group();
   const STATIONS = 16;
+  let modelled = false;
   const st = new THREE.InstancedMesh(new THREE.TorusGeometry(0.06, 0.018, 8, 20), new THREE.MeshStandardMaterial({ color: 0xb8c4d6, metalness: 0.8, roughness: 0.3, emissive: 0x112244 }), STATIONS);
   st.userData.info = 'lifter';
   group.add(st);
@@ -330,7 +344,8 @@ function lifter(spec, ctx) {
         const on = i / STATIONS < share;
         const a = (i / STATIONS) * TAU + days * 0.6;
         tmpP.set(Math.cos(a) * 1.32, 0, Math.sin(a) * 1.32);
-        tmpQ.setFromAxisAngle(UP, -a);
+        // the model faces the star, heat shield first; the old stand-in ring sat side-on
+        tmpQ.setFromAxisAngle(UP, modelled ? Math.PI / 2 - a : -a);
         tmpM.compose(tmpP, tmpQ, tmpS.setScalar(on ? 1 : 0));
         st.setMatrixAt(i, tmpM);
       }
@@ -350,6 +365,7 @@ function lifter(spec, ctx) {
     },
     focus() { return { target: new THREE.Vector3(0, 1.3, 0), dist: 6.5, dir: new THREE.Vector3(1, 0.25, 0.7), note: 'Star-lifting: plasma pulled off the poles' }; },
     setIR(on) { mat.color.set(on ? 0xffb060 : 0xff5a7a); },
+    useModel(ms) { modelled = true; const ir = swapIn(st, ms.lifter, 0.2); return (on) => { ir(on); mat.color.set(on ? 0xffb060 : 0xff5a7a); }; },
     pick: st,
   };
 }
@@ -417,6 +433,7 @@ function statites(spec, ctx) {
     },
     focus() { return { target: spots[0].clone(), dist: 1.4, note: 'A statite: it hovers, it does not orbit' }; },
     setIR: irSwap(mat, 0x803010),
+    useModel(ms) { return swapIn(mesh, ms.statite, 0.36); },
     pick: mesh,
   };
 }
@@ -653,7 +670,10 @@ function traffic(spec, ctx) {
         int k = int(aKind + 0.5);
         vCol = uColors[k];
         if (k == 3) vCol *= 0.35 + 0.65 * step(0.85, fract(uDays * 0.37 + aIdx * 13.0));   // relays blink
-        gl_PointSize = vOn * (k == 2 ? 1.3 : 0.9) * (30.0 / max(1.0, -mv.z));
+        // small and capped, and fading out close to the camera, where the Blender-modelled craft take over
+        float dist = -mv.z;
+        vOn *= smoothstep(0.35, 1.2, dist);
+        gl_PointSize = vOn * min(2.6, (k == 2 ? 1.3 : 0.9) * (30.0 / max(1.0, dist)));
       }`,
     fragmentShader: `
       uniform float uIR; varying vec3 vCol; varying float vOn;
@@ -667,13 +687,52 @@ function traffic(spec, ctx) {
   const pts = new THREE.Points(g, mat);
   pts.frustumCulled = false;
   const group = new THREE.Group(); group.add(pts);
+  // Up close the dots become real craft: a few hundred haulers, tankers and relays drawn with the Blender models,
+  // on the same kinds of orbits (worked out here on the processor, since there are only a few hundred).
+  const NEAR = { hauler: 160, tanker: 90, relay: 150 };
+  const near = [];
+  const obj = new THREE.Object3D(), p = new THREE.Vector3(), ahead = new THREE.Vector3();
+  const place = (c, days, out) => {
+    const f = c.trip > 0 ? 0.5 - 0.5 * Math.cos(TAU * (((days / c.trip + c.idx * 7) % 1) + 1)) : 0;
+    const rr = c.r1 + (c.r2 - c.r1) * f, ang = c.a0 + c.w * days;
+    return out.set(Math.cos(ang) * rr, Math.sin(ang) * rr * c.tilt, Math.sin(ang) * rr);
+  };
+  let irNear = () => {};
   return {
     group,
     update(days, era) {
+      const share = builtShare(era, spec.era);
       mat.uniforms.uDays.value = days % 1e6;
-      mat.uniforms.uShare.value = builtShare(era, spec.era);
+      mat.uniforms.uShare.value = share;
+      for (const { mesh, list } of near) {
+        list.forEach((c, i) => {
+          place(c, days, p); place(c, days + 0.5, ahead);
+          obj.position.copy(p); obj.up.copy(p).normalize();   // fins edge-on to the star, nose along the path
+          obj.lookAt(ahead.distanceToSquared(p) > 1e-12 ? ahead : ahead.add(UP));
+          obj.scale.setScalar(c.idx < share ? 1 : 0); obj.updateMatrix(); mesh.setMatrixAt(i, obj.matrix);
+        });
+        mesh.instanceMatrix.needsUpdate = true;
+      }
     },
-    setIR(on) { mat.uniforms.uIR.value = on ? 1 : 0; },
+    setIR(on) { mat.uniforms.uIR.value = on ? 1 : 0; irNear(on); },
+    useModel(ms) {
+      const rn = rng(ctx.seed + 23), irs = [];
+      for (const [name, count] of Object.entries(NEAR)) {
+        const m = ms[name], mesh = new THREE.InstancedMesh(modelGeometry(m, name === 'relay' ? 0.05 : name === 'tanker' ? 0.2 : 0.16), m.materials, count);
+        mesh.frustumCulled = false; mesh.userData.info = 'ship';
+        const list = Array.from({ length: count }, () => {
+          const tank = name === 'tanker', rel = name === 'relay';
+          const ra = tank ? inner * (0.9 + 0.2 * rn()) : rel ? outer * (1.25 + 0.1 * rn()) : (rn() < 0.5 ? inner : outer) * (0.85 + 0.3 * rn());
+          const rb = tank ? outer * (0.9 + 0.2 * rn()) : ra;
+          return { r1: ra, r2: rb, a0: rn() * TAU, w: TAU / ctx.periodAt((ra + rb) / 2), trip: tank ? 2 * ctx.periodAt((ra + rb) / 2) * (0.5 + rn()) : 0,
+            tilt: (rn() - 0.5) * (rel ? 0.6 : 0.12), idx: rn() };
+        });
+        near.push({ mesh, list }); group.add(mesh);
+        const store = []; irs.push((on) => irMaterials(m.materials, on, store));
+      }
+      irNear = (on) => irs.forEach((f) => f(on));
+      return null;   // (the dots' own infrared switch stays as it is)
+    },
   };
 }
 
@@ -695,5 +754,10 @@ export function buildStructures(sys, models) {
   // everyday traffic builds up over the whole story
   const tspec = { type: 'traffic', era: [0, sys.story.span] };
   built.push({ spec: tspec, ...traffic(tspec, ctx) });
+  // the Blender models arrive a moment later and replace the stand-ins (see models3d.js)
+  loadModels().then((ms) => {
+    if (!ms) return;
+    for (const b of built) { const ir = b.useModel?.(ms); if (ir) b.setIR = ir; }
+  });
   return built;
 }
