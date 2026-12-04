@@ -630,6 +630,7 @@ don't exist yet; until then the link goes to the closest page that does.
   [Simulating on the graphics chip: render targets and ping-pong](render-targets.md)
 - **pivot**: the number in a row that is used to cancel the numbers beneath it during elimination. → [Linear systems: equations that must all be true at once](linear-systems.md)
 - **pixel**: one tiny dot of the screen. → [Shaders: two questions](shaders.md)
+- **Plain Steps**: the way code on this site is written so it reads in English: a plan at the top, then a line of English starting with a fixed verb (DECLARE, LOOP, IF, …) above every line of code, checked by a program. → [Plain Steps: code you can read in English](plain-steps.md)
 - **Platonic solid**: one of the five solids whose faces are all the same flat shape and whose corners all look alike: tetrahedron, cube, octahedron, dodecahedron, icosahedron. → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
 - **plurality voting**: the candidate with the most first choices wins, even without a majority ("first past the
   post"). → [Voting systems: same ballots, different counts](voting-systems.md)

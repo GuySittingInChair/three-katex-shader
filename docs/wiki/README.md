@@ -66,6 +66,7 @@ There's also an expert guide, `docs/guide.md`, written for programmers. It shows
 - [Sketch sound: sounds made in code](sketch-sound.md)
 
 ## 3. Reading JavaScript
+- [Plain Steps: code you can read in English](plain-steps.md): the plan-then-English format new code is written in
 - [1. Values, names and comments](js-values-and-variables.md)
 - [2. Functions and arrows](js-functions.md)
 - [3. Decisions and loops](js-decisions-and-loops.md)

@@ -15,6 +15,15 @@ are the expert field guide shown in the Explain panel: keep them, the wiki sits 
    wiki page by file name, e.g. `// see docs/wiki/shaders.md`.
 4. End your reply with a list of the wiki pages you added or changed.
 
+**Plain Steps (owner's ruling, 2026-12-03).** Every new sketch or tool, and any sketch you change substantially,
+is written in Plain Steps (`docs/wiki/plain-steps.md`; model files: `src/sketches/cayleyGraphs.js` and
+`tools/plainSteps.mjs`): a `/* PLAN */` block (WHAT, SOURCES with `[S1]` tags, numbered STEPS, NAMES), a
+`// ── STEP n: title ──` header per step, and a `// VERB …` English line above every line of code, one statement
+per line. Write the plan and the English lines first, then the code under each. Every top-level number says where
+it comes from (`[Sn]` or `(chosen: why)`). `node tools/plainSteps.mjs <file>` must pass (tests check every file
+that has a PLAN block). When converting an existing sketch, prove the drawing is unchanged (record its drawing
+calls at fixed times before and after) and update any wiki quotes of the old lines.
+
 **How to write every page:**
 - Reader: a curious adult with no programming, math or physics background. Never make them feel slow.
 - Short sentences, everyday words. Explain every technical term in plain words the first time it appears

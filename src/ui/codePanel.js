@@ -39,7 +39,13 @@ export function createCodePanel(container, manager, { onShared, onShowSymbol = (
         <button type="button" class="code-view-btn" data-view="edit">Edit</button>
       </div>
       <a class="code-view-walk hidden" data-link>Plain-English walkthrough →</a>
+      <div class="code-view-tools">
+        <button type="button" class="code-view-opt code-view-english hidden" aria-pressed="false" title="Show only the English lines: the whole file as a list of steps (Plain Steps files)">English only</button>
+        <button type="button" class="code-view-opt code-view-wrap" aria-pressed="false" title="Wrap long lines instead of scrolling sideways">Wrap</button>
+        <button type="button" class="code-view-opt code-view-wide" aria-pressed="false" title="Make the code panel nearly as wide as the screen">⤢ Wide</button>
+      </div>
     </div>
+    <div class="code-panel-grip" title="Drag to resize" aria-hidden="true"></div>
     <div class="code-read" tabindex="0"></div>
     <div class="code-term-card hidden" role="dialog" aria-label="What this code does"></div>
     <textarea class="code-panel-editor hidden" spellcheck="false"></textarea>
@@ -60,6 +66,48 @@ export function createCodePanel(container, manager, { onShared, onShowSymbol = (
   const readEl = container.querySelector('.code-read');
   const card = container.querySelector('.code-term-card');
   const walkLink = container.querySelector('.code-view-walk');
+  // --- Reading room: Wide, Wrap and English only, remembered per browser; the right edge drags to resize ---
+  const englishBtn = container.querySelector('.code-view-english');
+  const pref = (k, v) => {
+    try {
+      if (v === undefined) return localStorage.getItem(`codePanel.${k}`);
+      localStorage.setItem(`codePanel.${k}`, v);
+    } catch {
+      return null;
+    }
+  };
+  const toggles = [
+    ['wide', container.querySelector('.code-view-wide'), (on) => container.classList.toggle('code-panel-wide', on)],
+    ['wrap', container.querySelector('.code-view-wrap'), (on) => readEl.classList.toggle('code-read-wrap', on)],
+    ['english', englishBtn, (on) => readEl.classList.toggle('code-read-english', on)],
+  ];
+  for (const [key, btn, apply] of toggles) {
+    const set = (on) => {
+      btn.setAttribute('aria-pressed', String(on));
+      btn.classList.toggle('active', on);
+      apply(on);
+    };
+    set(pref(key) === '1');
+    btn.addEventListener('click', () => {
+      const on = btn.getAttribute('aria-pressed') !== 'true';
+      pref(key, on ? '1' : '0');
+      set(on);
+    });
+  }
+  const savedWidth = +pref('width');
+  if (savedWidth) container.style.setProperty('--code-panel-w', `${savedWidth}px`);
+  container.querySelector('.code-panel-grip').addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    const grip = e.currentTarget;
+    grip.setPointerCapture(e.pointerId);
+    const move = (ev) => {
+      const w = Math.max(320, Math.min(window.innerWidth - 40, ev.clientX));
+      container.style.setProperty('--code-panel-w', `${w}px`);
+      pref('width', String(Math.round(w)));
+    };
+    grip.addEventListener('pointermove', move);
+    grip.addEventListener('pointerup', () => grip.removeEventListener('pointermove', move), { once: true });
+  });
   const viewBtns = container.querySelectorAll('.code-view-btn');
   let view = 'read';
 
@@ -149,6 +197,19 @@ export function createCodePanel(container, manager, { onShared, onShowSymbol = (
       const concepts = lineTerms(l).filter((t) => !pieces.some((p) => t.start < p.end && p.start < t.end));
       return [...pieces, ...concepts].sort((a, b) => a.start - b.start);
     });
+    // Plain Steps (docs/wiki/plain-steps.md): the PLAN block, step headers and "// VERB …" English lines get
+    // their own look, and "English only" hides everything else.
+    const plainSteps = /^\s*\/\*\s*PLAN\b/.test(editor.value);
+    englishBtn.classList.toggle('hidden', !plainSteps);
+    const kinds = [];
+    let inPlan = false;
+    for (const l of lines) {
+      if (plainSteps && /^\s*\/\*\s*PLAN\b/.test(l)) inPlan = true;
+      const step = plainSteps && /^\s*\/\/\s*──\s*STEP\s+\d+:/.test(l);
+      const say = plainSteps && !inPlan && /^\s*\/\/\s+([A-Z]{2,})\b/.exec(l);
+      kinds.push(inPlan ? { kind: 'plan' } : step ? { kind: 'step' } : say ? { kind: 'say', verb: say[1] } : { kind: 'code' });
+      if (inPlan && /\*\/\s*$/.test(l)) inPlan = false;
+    }
     const fileNums = fileLineNumbers(currentId, editor.value);
     const wikiRefs = wikiRefsFor(currentId, editor.value);
     const explained = new Set(wikiRefs.flatMap((r) => r.lines));
@@ -180,7 +241,15 @@ export function createCodePanel(container, manager, { onShared, onShowSymbol = (
           .map((r) => `<a class="code-wiki-ref" data-link href="${esc(r.href)}">📖 Explained in “${esc(r.title)}” →</a>`)
           .join('');
         const pl = notesAt.get(n);
-        const cls = `code-line${explained.has(n) ? ' code-line-wiki' : ''}${pl ? ' code-line-note' : ''}`;
+        const k = kinds[i];
+        if (k.kind === 'say') {
+          // an English line: indentation kept, the verb as a tag, the words in ordinary type
+          const m = /^(\s*)\/\/\s+([A-Z]+)\b:?\s*(.*)$/.exec(line);
+          html = `${esc(m[1])}<span class="ps-verb ps-${esc(m[2])}">${esc(m[2])}</span> <span class="ps-text">${esc(m[3])}</span>`;
+        } else if (k.kind === 'step') {
+          html = `<span class="ps-step">${esc(line.replace(/^\s*\/\/\s*──\s*|\s*──\s*$/g, ''))}</span>`;
+        }
+        const cls = `code-line${explained.has(n) ? ' code-line-wiki' : ''}${pl ? ' code-line-note' : ''}${plainSteps ? ` ps-${k.kind}` : ''}`;
         // data-n: position in the panel; data-ln: the file's own line number
         // (as on GitHub), shown in the margin. They differ by the hidden import lines.
         const ln = fileNums ? fileNums[i] : n;

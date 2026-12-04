@@ -27,8 +27,8 @@ body {
   top: 0;
   left: 0;
   bottom: 0;
-  width: 46%;
-  max-width: 640px;
+  width: var(--code-panel-w, 46%);
+  max-width: var(--code-panel-max, 640px);
   min-width: 340px;
   background: rgb(var(--panel-rgb) / 0.94);
   border-right: 1px solid rgb(var(--ink-rgb) / 0.15);
@@ -3956,3 +3956,35 @@ body.is-recording.rec-panel-open #rec-indicator {
 .wiki-embed canvas { display: block; width: 100%; aspect-ratio: 16 / 9; }
 .wiki-embed-caption { margin-top: 6px; font-size: 0.85rem; color: var(--muted); }
 .wiki-appears ul { columns: 2 220px; padding-left: 20px; }
+
+/* --- Code panel reading room: Wide, Wrap, a resize grip, and Plain Steps lines (docs/wiki/plain-steps.md) --- */
+.code-panel { --code-panel-max: calc(100vw - 40px); }
+.code-panel:not(.code-panel-wide) { max-width: max(640px, var(--code-panel-w, 0px)); }
+.code-panel.code-panel-wide { width: min(1400px, calc(100vw - 40px)); max-width: none; }
+.code-panel.code-panel-wide .code-panel-tabs,
+.code-panel.code-panel-wide .code-panel-list,
+.code-panel.code-panel-wide .code-panel-header { display: none; }
+.code-panel-grip { position: absolute; top: 0; right: -4px; bottom: 0; width: 8px; cursor: ew-resize; touch-action: none; }
+.code-panel-grip:hover { background: rgb(var(--accent-rgb) / 0.25); }
+.code-view-tools { display: inline-flex; gap: 6px; margin-left: auto; }
+.code-view-opt { background: transparent; color: rgb(var(--ink-rgb) / 0.75); border: 1px solid rgb(var(--ink-rgb) / 0.18); border-radius: 999px; padding: 4px 11px; font: inherit; font-size: 0.78rem; cursor: pointer; }
+.code-view-opt.active { background: rgb(var(--accent-rgb) / 0.18); border-color: var(--accent); color: rgb(var(--ink-rgb)); }
+.code-view-opt.hidden { display: none; }
+.code-read.code-read-wrap .code-line { white-space: pre-wrap; overflow-wrap: anywhere; position: relative; padding-left: 4.1em; }
+.code-read.code-read-wrap .code-line::before { position: absolute; left: 0; top: 0; }
+.code-read .ps-say .ps-text { font-family: system-ui, sans-serif; font-size: 0.86rem; color: rgb(var(--ink-rgb) / 0.92); }
+.code-read .ps-verb { display: inline-block; font-family: system-ui, sans-serif; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.04em; padding: 0 5px; border-radius: 4px; background: rgb(var(--ink-rgb) / 0.1); color: rgb(var(--ink-rgb) / 0.85); vertical-align: 1px; }
+.code-read .ps-verb.ps-DECLARE, .code-read .ps-verb.ps-SET, .code-read .ps-verb.ps-ITEM { background: rgb(var(--accent-rgb) / 0.2); }
+.code-read .ps-verb.ps-LOOP, .code-read .ps-verb.ps-IF, .code-read .ps-verb.ps-ELSE, .code-read .ps-verb.ps-SKIP, .code-read .ps-verb.ps-STOP { background: rgb(232 163 61 / 0.25); }
+.code-read .ps-verb.ps-FUNCTION, .code-read .ps-verb.ps-RETURN { background: rgb(180 140 242 / 0.28); }
+.code-read .ps-verb.ps-DRAW, .code-read .ps-verb.ps-CALL, .code-read .ps-verb.ps-ADD, .code-read .ps-verb.ps-USE { background: rgb(76 183 130 / 0.25); }
+.code-read .ps-step { display: inline-block; font-family: system-ui, sans-serif; font-weight: 700; font-size: 0.9rem; color: rgb(var(--ink-rgb)); margin-top: 10px; padding-bottom: 2px; border-bottom: 1px solid rgb(var(--accent-rgb) / 0.5); }
+.code-read .ps-plan { color: rgb(var(--ink-rgb) / 0.85); font-family: system-ui, sans-serif; font-size: 0.84rem; }
+.code-read.code-read-english .code-line.ps-code { display: none; }
+@media (max-width: 720px) {
+  .code-panel-grip, .code-view-wide { display: none; }
+  .code-panel.code-panel-wide { width: 100%; }
+}
+/* English lines are sentences: they always wrap, with the line number kept in the margin */
+.code-read .code-line.ps-say, .code-read .code-line.ps-plan { white-space: pre-wrap; overflow-wrap: anywhere; position: relative; padding-left: 4.1em; }
+.code-read .code-line.ps-say::before, .code-read .code-line.ps-plan::before { position: absolute; left: 0; top: 0; }

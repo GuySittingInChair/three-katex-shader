@@ -76,10 +76,16 @@ const edges = group.gens.map((g) => els.map((x) => index.get(key(mul(x, g))))); 
 Walking a word, in `walk()`:
 
 ```js
-for (const ch of word) path.push(C.edges[group.letters.indexOf(ch)][path[path.length - 1]]);
+for (const ch of word) {
+  // ADD the element that letter's generator takes the last element to
+  path.push(C.edges[group.letters.indexOf(ch)][path[path.length - 1]]);
+}
 ```
 
 - For each letter, follow that generator's arrow from wherever the token is now.
+- The line starting `// ADD` is the file's own English for the line under it. This sketch is written in
+  [Plain Steps](../plain-steps.md): every line of code has a line like that above it, so you can read the whole
+  file in English.
 
 ## Numbers worth knowing
 
