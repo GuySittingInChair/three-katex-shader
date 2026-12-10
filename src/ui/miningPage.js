@@ -296,7 +296,9 @@ export function createMiningPage(el) {
           <h2>Ten years at home: the totals</h2>
           <p>Running the best home machine each week from <span id="mine-first"></span> to <span id="mine-last"></span>.
             "Sold every week" turns the coins into dollars straight away. "Kept until now" holds every coin and values it at today's price.
-            Neither counts the price of the machines (see the calculator below for that).</p>
+            "Best week" keeps every coin, then stops mining and sells them all in the single week that would have paid the most.
+            Nobody can know that week while it is happening, so treat it as the best anyone could possibly have done, not a plan.
+            None of these count the price of the machines (the calculator below does).</p>
           <div class="mine-table-wrap"><table class="mine-table" id="mine-totals"></table></div>
         </section>
 
@@ -315,7 +317,7 @@ export function createMiningPage(el) {
             <label>Bought on <input type="date" id="mine-calc-start"></label>
           </div>
           <p id="mine-calc-summary" class="mine-now"></p>
-          <div class="mine-legend mine-legend-static"><span><i style="background:#338ced"></i>Sold every week: money in hand</span><span><i style="background:#e76624"></i>Kept the coins: what they're worth that week, minus costs so far</span></div>
+          <div class="mine-legend mine-legend-static"><span><i style="background:#338ced"></i>Sold every week: money in hand</span><span><i style="background:#e76624"></i>Kept the coins: what they're worth that week, minus costs so far</span><span><i style="background:#00a888"></i>Bought the coin instead with the same money</span></div>
           <div class="mine-chart" id="mine-c-calc"></div>
         </section>
 
@@ -501,7 +503,7 @@ export function createMiningPage(el) {
     // DECLARE totals: ten-year totals for every kind of mining
     const totals = fams.map((f) => ({ f, t: tenYears(f, data.rigs, data.weeks, opts) }));
     // SET the totals table
-    E.totals.innerHTML = `<thead><tr><th>Coin</th><th>Weeks running</th><th>Coins mined</th><th>Money earned</th><th>Electricity</th><th>Profit, sold every week</th><th>Profit, kept until now</th></tr></thead><tbody>${totals.map(({ f, t }) => `<tr><th><i style="background:${COLORS[f.id]}"></i>${esc(f.name)}</th><td>${t.weeksOn} of ${t.weeksData}</td><td>${num(t.coins)} ${f.symbol}${f.symbol2 ? `<br>+ ${num(t.coins2)} ${f.symbol2}` : ''}</td><td>${money(t.revenue)}</td><td>${money(t.power)}</td><td class="${t.profit < 0 ? 'neg' : 'pos'}">${money(t.profit)}</td><td class="${t.heldProfit < 0 ? 'neg' : 'pos'}">${money(t.heldProfit)}</td></tr>`).join('')}</tbody>`;
+    E.totals.innerHTML = `<thead><tr><th>Coin</th><th>Weeks running</th><th>Coins mined</th><th>Money earned</th><th>Electricity</th><th>Profit, sold every week</th><th>Profit, kept until now</th><th>Profit, all sold at the best week <small>(hindsight)</small></th></tr></thead><tbody>${totals.map(({ f, t }) => `<tr><th><i style="background:${COLORS[f.id]}"></i>${esc(f.name)}</th><td>${t.weeksOn} of ${t.weeksData}</td><td>${num(t.coins)} ${f.symbol}${f.symbol2 ? `<br>+ ${num(t.coins2)} ${f.symbol2}` : ''}</td><td>${money(t.revenue)}</td><td>${money(t.power)}</td><td class="${t.profit < 0 ? 'neg' : 'pos'}">${money(t.profit)}</td><td class="${t.heldProfit < 0 ? 'neg' : 'pos'}">${money(t.heldProfit)}</td><td class="${t.peak.value < 0 ? 'neg' : 'pos'}">${t.peak.week == null ? '–' : `${money(t.peak.value)}<small>week of ${esc(data.weeks[t.peak.week])}</small>`}</td></tr>`).join('')}</tbody>`;
     // SET the machines table: one row per machine and coin it can mine
     E.rigs.innerHTML = `<thead><tr><th>Machine</th><th>Coin</th><th>Speed</th><th>Watts</th><th>Fit</th><th>Out</th><th>Rough price</th><th>This week, one machine, per day</th><th>Solo block</th></tr></thead><tbody>${data.rigs.flatMap((rig) => rig.algos.map((id) => { const f = data.families[id]; const ok = available(rig, data.weeks[last]); const r = ok ? rigWeek(f, rig, last, { ...opts, fill: false, smart: false }) : null; return `<tr><th>${esc(rig.name)}</th><td><i style="background:${COLORS[id]}"></i>${esc(f.name)}</td><td>${esc(rig.shown)}</td><td>${num(rig.watts)}</td><td>${Math.floor(opts.outletWatts / rig.watts)}</td><td>${rig.from.slice(0, 7)}${rig.to ? ` to ${rig.to.slice(0, 7)}` : ''}</td><td>${money(rig.price)}</td><td class="${r ? (r.profit < 0 ? 'neg' : 'pos') : ''}">${r ? `${money(r.profit)}<small> (${money(r.revenue)} in, ${money(r.power)} power)</small>` : (rig.to ? 'can no longer mine it' : 'no longer mineable')}</td><td>${r ? days(r.soloDays) : '–'}</td></tr>`; })).join('')}</tbody>`;
     // DECLARE rig: the calculator's machine
@@ -531,9 +533,12 @@ export function createMiningPage(el) {
     // DECLARE endHeld: result now, keeping the coins
     const endHeld = run.held.at(-1);
     // SET the calculator's summary sentence
-    E.calcSummary.innerHTML = `${run.units} × ${esc(rig.name)} cost about <strong>${money(run.cost)}</strong>. Mining ${esc(fam.name)} from ${esc(data.weeks[s])}: selling the coins every week, you'd be at <strong class="${endSold < 0 ? 'neg' : 'pos'}">${money(endSold)}</strong> now (${run.payback == null ? 'it never paid for itself' : `paid for itself in the week of ${esc(data.weeks[run.payback])}`}). Keeping all ${num(run.coins)} ${fam.symbol}${fam.symbol2 ? ` and ${num(run.coins2)} ${fam.symbol2}` : ''} instead: <strong class="${endHeld < 0 ? 'neg' : 'pos'}">${money(endHeld)}</strong>.`;
+    E.calcSummary.innerHTML = `${run.units} × ${esc(rig.name)} cost about <strong>${money(run.cost)}</strong>. Mining ${esc(fam.name)} from ${esc(data.weeks[s])}: selling the coins every week, you'd be at <strong class="${endSold < 0 ? 'neg' : 'pos'}">${money(endSold)}</strong> now (${run.payback == null ? 'it never paid for itself' : `paid for itself in the week of ${esc(data.weeks[run.payback])}`}). Keeping all ${num(run.coins)} ${fam.symbol}${fam.symbol2 ? ` and ${num(run.coins2)} ${fam.symbol2}` : ''} instead: <strong class="${endHeld < 0 ? 'neg' : 'pos'}">${money(endHeld)}</strong>.
+      With hindsight, selling them all in the best week (${esc(data.weeks[run.peak.week])}) would have left <strong class="${run.peak.value < 0 ? 'neg' : 'pos'}">${money(run.peak.value)}</strong>.<br>
+      Or skip mining: spend the same ${money(run.cost)} up front, and each week's electricity bill, buying ${esc(fam.symbol)} instead. That's <strong class="${run.instead.at(-1) < 0 ? 'neg' : 'pos'}">${money(run.instead.at(-1))}</strong> now
+      (${num(run.bought)} ${esc(fam.symbol)}), and <strong>${money(Math.max(...run.instead))}</strong> at its best week. ${run.instead.at(-1) > endHeld ? 'Buying beat mining.' : 'Mining beat buying.'}`;
     // DRAW the calculator's chart: two lines, money in hand and value if kept
-    lineChart(E.cCalc, { xs: data.weeks.slice(s), zero: true, fmt: money, series: [{ name: 'Sold every week', color: '#338ced', values: run.sold }, { name: 'Kept the coins', color: '#e76624', values: run.held }] });
+    lineChart(E.cCalc, { xs: data.weeks.slice(s), zero: true, fmt: money, series: [{ name: 'Sold every week', color: '#338ced', values: run.sold }, { name: 'Kept the coins', color: '#e76624', values: run.held }, { name: `Bought ${fam.symbol} instead`, color: '#00a888', values: run.instead }] });
   }
 
   // FUNCTION show() → loads the data the first time, builds the page, and draws it

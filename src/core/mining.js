@@ -10,6 +10,9 @@
  *   [S2] Electricity cost = watts × 24 hours ÷ 1,000 = kilowatt-hours per day, × price per kilowatt-hour.
  *   [S3] One 120-volt, 15-amp outlet may run 1,440 watts all day (US electrical code, 80% of 1,800 W).
  *   [S4] Pool fee: a mining pool shares the coins out steadily and keeps a cut, typically 1–3% (chosen default 2%).
+ *   [S6] "Sell at the best week" looks back from today: it is the single week when all the coins mined so far,
+ *        sold at that week's price, minus everything spent so far, came to the most. Nobody knows that week at
+ *        the time, so the page labels it hindsight: an upper limit, not a plan.
  *   [S5] Expected days for one machine to find a block alone ("solo mining") = network speed ÷ (machine speed ×
  *        blocks per day): from [S1], the machine wins that share of each day's blocks.
  * STEPS:
@@ -17,13 +20,15 @@
  *   2. One machine, one week: coins, dollars, electricity, profit.
  *   3. Best machine: the most profitable machine you could buy that week.
  *   4. Ten years: totals for each kind of mining.
- *   5. Buy and run: one machine from a chosen week to now.
+ *   5. Buy and run: one machine from a chosen week to now, against selling at the best week (hindsight) and
+ *      against spending the same dollars buying the coin instead.
  * NAMES:
  *   DEFAULTS      the page's starting settings
  *   available     function: whether a machine could be bought and used on a date
  *   rigWeek       function: one machine's numbers for one week, per day
  *   bestRig       function: the most profitable available machine for a kind of mining in a week
- *   tenYears      function: ten-year totals for one kind of mining
+ *   tenYears      function: ten-year totals for one kind of mining, including the best week to have sold everything
+ *   priceAt       function: a coin's price in a week (its newest price once the weekly data ends)
  *   buyAndRun     function: week-by-week running totals for one machine bought on a chosen week
  */
 
@@ -112,30 +117,55 @@ export function bestRig(fam, rigs, weeks, i, opts = DEFAULTS) {
 }
 
 // ── STEP 4: Ten years ──
+// FUNCTION priceAt(fam, key, i) → the price list key ('price' or 'price2') at week i, else the newest known price, else 0
+export function priceAt(fam, key, i) {
+  // DECLARE list: the weekly prices
+  const list = fam[key];
+  // IF the family has no such coin, its price is 0
+  if (!list) {
+    // RETURN 0
+    return 0;
+  }
+  // IF the week has a price, use it
+  if (list[i] != null) {
+    // RETURN that week's price
+    return list[i];
+  }
+  // RETURN the newest price after the data ends, 0 before the coin existed
+  return i >= list.length - 1 || list.slice(0, i).some((v) => v != null) ? (key === 'price' ? fam.lastPrice : fam.lastPrice2) || 0 : 0;
+}
+
 // FUNCTION tenYears(fam, rigs, weeks, opts) → totals with the best machine each week: coins, dollars, electricity, profit, coins' value today
 export function tenYears(fam, rigs, weeks, opts = DEFAULTS) {
   // DECLARE t: running totals
   const t = { coins: 0, coins2: 0, revenue: 0, power: 0, profit: 0, weeksOn: 0, weeksData: 0 };
+  // SET t.peak: the best week to stop and sell everything (hindsight) [S6]; starts with nothing
+  t.peak = { value: -Infinity, week: null };
   // LOOP over every week
   for (let i = 0; i < weeks.length; i++) {
     // DECLARE b: the best machine that week
     const b = bestRig(fam, rigs, weeks, i, opts);
-    // IF no machine or no data, skip the week
-    if (!b || !b.r) {
-      // SKIP to the next week
-      continue;
+    // IF there was a machine and data, add its week
+    if (b && b.r) {
+      // SET t.weeksData: one more week with data
+      t.weeksData++;
+      // IF the machine ran, count the week as on
+      if (b.r.on) {
+        // SET t.weeksOn: one more week running
+        t.weeksOn++;
+      }
+      // LOOP over the measures to add: each is per day, so × 7 for the week
+      for (const k of ['coins', 'coins2', 'revenue', 'power', 'profit']) {
+        // SET t[k]: add the week
+        t[k] += b.r[k] * 7;
+      }
     }
-    // SET t.weeksData: one more week with data
-    t.weeksData++;
-    // IF the machine ran, count the week as on
-    if (b.r.on) {
-      // SET t.weeksOn: one more week running
-      t.weeksOn++;
-    }
-    // LOOP over the measures to add: each is per day, so × 7 for the week
-    for (const k of ['coins', 'coins2', 'revenue', 'power', 'profit']) {
-      // SET t[k]: add the week
-      t[k] += b.r[k] * 7;
+    // DECLARE value: selling every coin mined so far at this week's price, minus all electricity so far [S6]
+    const value = t.coins * priceAt(fam, 'price', i) + t.coins2 * priceAt(fam, 'price2', i) - t.power;
+    // IF any coins have been mined and this beats the best week so far, remember it
+    if (t.coins > 0 && value > t.peak.value) {
+      // SET t.peak: this week
+      t.peak = { value, week: i };
     }
   }
   // SET t.heldValue: what all the coins would be worth today if never sold
@@ -161,8 +191,12 @@ export function buyAndRun(fam, rig, start, opts = DEFAULTS) {
   let coins2 = 0;
   // DECLARE power: electricity paid so far
   let power = 0;
+  // DECLARE bought: coins bought instead, spending the machine's price up front and each week's electricity on the coin
+  let bought = 0;
+  // DECLARE waiting: dollars set aside to buy coins but not spent yet (weeks with no price)
+  let waiting = cost;
   // DECLARE out: one record per week
-  const out = { cost, units, sold: [], held: [], payback: null, coins: 0, coins2: 0 };
+  const out = { cost, units, sold: [], held: [], instead: [], payback: null, peak: { value: -Infinity, week: null }, coins: 0, coins2: 0, bought: 0 };
   // LOOP over the weeks from the start
   for (let i = start; i < fam.usdPerUnit.length; i++) {
     // DECLARE r: the machine's numbers that week (null once its coin can't be mined with it)
@@ -178,14 +212,33 @@ export function buyAndRun(fam, rig, start, opts = DEFAULTS) {
       // SET power: add a week of electricity
       power += r.power * 7;
     }
-    // DECLARE price: that week's coin price (the newest one once mining ended)
-    const price = fam.price[i] ?? fam.lastPrice;
+    // DECLARE price: that week's coin price (the newest one once the data ends)
+    const price = priceAt(fam, 'price', i);
     // DECLARE price2: the second coin's price that week
-    const price2 = fam.price2 ? (fam.price2[i] ?? fam.lastPrice2) : 0;
+    const price2 = priceAt(fam, 'price2', i);
+    // IF the machine ran, the same week's electricity money goes to buying coins instead
+    if (r) {
+      // SET waiting: add the week's electricity money
+      waiting += r.power * 7;
+    }
+    // IF the coin has a price this week, spend what is waiting
+    if (price > 0) {
+      // SET bought: add the coins those dollars buy
+      bought += waiting / price;
+      // SET waiting: all spent
+      waiting = 0;
+    }
+    // ADD the "bought instead" value = coins bought × this week's price + unspent dollars − everything spent
+    out.instead.push(bought * price + waiting - cost - power);
     // ADD money in hand if sold weekly
     out.sold.push(sold);
     // ADD value if never sold = coins × that week's price − electricity − cost
     out.held.push(coins * price + coins2 * price2 - power - cost);
+    // IF keeping the coins and selling them all this week beats every earlier week, remember it (hindsight) [S6]
+    if (out.held.at(-1) > out.peak.value) {
+      // SET out.peak: this week
+      out.peak = { value: out.held.at(-1), week: i };
+    }
     // IF this is the first week the money in hand reached zero, that's the payback week
     if (out.payback == null && sold >= 0) {
       // SET out.payback: this week's number
@@ -196,6 +249,8 @@ export function buyAndRun(fam, rig, start, opts = DEFAULTS) {
   out.coins = coins;
   // SET out.coins2: second coin kept at the end
   out.coins2 = coins2;
+  // SET out.bought: coins bought instead, at the end
+  out.bought = bought;
   // RETURN the weekly lists
   return out;
 }

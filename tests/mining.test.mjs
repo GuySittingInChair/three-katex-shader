@@ -63,3 +63,18 @@ test('best machine, ten-year totals and buy-and-run hang together', () => {
   assert.equal(run.sold.length, data.weeks.length);
   assert.equal(run.sold[0] < 0, true); // starts in the hole by the machine's price
 });
+
+test('best week to sell (hindsight) and buying the coin instead', () => {
+  // Hindsight can never do worse than keeping until now: "now" is one of the weeks it looks at.
+  for (const id of Object.keys(data.families)) {
+    const t = tenYears(fam(id), data.rigs, data.weeks, DEFAULTS);
+    assert.ok(t.peak.value >= t.heldProfit - 1e-6, id);
+  }
+  // Buy-instead: spending only the machine's price on day one (no electricity at all) is plain buy-and-hold.
+  const f = fam('btc');
+  const rig = { ...data.rigs.find((r) => r.id === 's9'), watts: 1323 };
+  const run = buyAndRun(f, rig, 0, { ...DEFAULTS, kwh: 0, fill: false });
+  const plain = (rig.price / f.price[0]) * f.price.at(-1) - rig.price;
+  assert.ok(Math.abs(run.instead.at(-1) - plain) < 1e-6 * Math.abs(plain));
+  assert.ok(run.peak.value >= run.held.at(-1));
+});
