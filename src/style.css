@@ -3988,3 +3988,65 @@ body.is-recording.rec-panel-open #rec-indicator {
 /* English lines are sentences: they always wrap, with the line number kept in the margin */
 .code-read .code-line.ps-say, .code-read .code-line.ps-plan { white-space: pre-wrap; overflow-wrap: anywhere; position: relative; padding-left: 4.1em; }
 .code-read .code-line.ps-say::before, .code-read .code-line.ps-plan::before { position: absolute; left: 0; top: 0; }
+
+/* ── /mining: home crypto mining over ten years (src/ui/miningPage.js) ── */
+.mine-inner { max-width: 1100px; }
+.mine-controls {
+  display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center;
+  margin: 18px 0 10px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--card);
+}
+.mine-controls label { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.mine-controls input[type='range'] { width: 140px; accent-color: var(--accent); }
+.mine-controls output { min-width: 86px; font-variant-numeric: tabular-nums; color: var(--text-soft); }
+.mine-check input { accent-color: var(--accent); }
+.mine-ranges { display: flex; gap: 4px; margin-left: auto; }
+.mine-ranges button, .mine-legend button {
+  font: inherit; font-size: 13px; color: var(--text); background: transparent;
+  border: 1px solid var(--border); border-radius: 999px; padding: 4px 11px; cursor: pointer;
+}
+.mine-ranges button[aria-pressed='true'] { background: rgb(var(--accent-rgb) / 0.18); border-color: rgb(var(--accent-rgb) / 0.55); }
+.mine-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 14px; }
+.mine-legend button[aria-pressed='false'] { opacity: 0.4; text-decoration: line-through; }
+.mine-legend small { color: var(--muted); }
+.mine-legend i, .mine-tip i, .mine-table i {
+  display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px;
+}
+.mine-now { font-size: 15px; color: var(--text-soft); margin: 6px 0 16px; line-height: 1.5; }
+.mine-chart-card, .mine-section { margin: 26px 0; }
+.mine-chart-card h2, .mine-section h2 { font-size: 18px; margin: 0 0 4px; }
+.mine-chart-card > p, .mine-section > p { color: var(--muted); font-size: 14px; margin: 0 0 8px; line-height: 1.5; max-width: 78ch; }
+.mine-chart { position: relative; width: 100%; min-height: 260px; }
+.mine-chart svg { display: block; touch-action: pan-y; }
+.mine-chart text { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.mine-grid { stroke: rgb(var(--ink-rgb) / 0.09); stroke-width: 1; }
+.mine-zero { stroke: rgb(var(--ink-rgb) / 0.45); stroke-width: 1; }
+.mine-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.mine-cross { stroke: rgb(var(--ink-rgb) / 0.4); stroke-width: 1; }
+.mine-tip {
+  position: absolute; top: 6px; z-index: 2; pointer-events: none; min-width: 190px;
+  background: var(--dialog); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+  font-size: 12px; line-height: 1.55; box-shadow: 0 6px 20px rgb(var(--shade-rgb) / 0.5);
+}
+.mine-tip strong { display: block; margin-bottom: 2px; }
+.mine-tip b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.mine-tip span { display: block; padding-left: 16px; color: var(--muted); }
+.mine-empty { color: var(--muted); padding: 40px 0; }
+.mine-table-wrap { overflow-x: auto; }
+.mine-table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+.mine-table th, .mine-table td { text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.mine-table th:first-child, .mine-table td:nth-child(2), .mine-table thead th:nth-child(2) { text-align: left; white-space: nowrap; }
+.mine-legend-static span { font-size: 13px; color: var(--text-soft); margin-right: 14px; }
+.mine-table thead th { color: var(--muted); font-weight: 500; }
+.mine-table small { display: block; color: var(--muted); }
+.mine-inner .pos { color: var(--success); }
+.mine-inner .neg { color: var(--danger); }
+.mine-calc { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 6px 0 10px; }
+.mine-calc label { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.mine-calc select, .mine-calc input {
+  font: inherit; color: var(--text); background: var(--form); border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px;
+}
+.mine-notes li { margin: 6px 0; color: var(--text-soft); line-height: 1.5; font-size: 14px; }
+@media (max-width: 640px) {
+  .mine-ranges { margin-left: 0; }
+  .mine-controls input[type='range'] { width: 110px; }
+}

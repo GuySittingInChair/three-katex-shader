@@ -53,6 +53,7 @@ export function createAstronomyPage(el) {
           <nav class="page-nav">
             <a href="/sketches" data-link>Sketches</a>
             <a href="/astronomy" data-link aria-current="page">Astronomy</a>
+            <a href="/mining" data-link>Mining</a>
             <a href="/wiki" data-link>Wiki</a>
             <a href="/games" data-link>Games</a>
           </nav>

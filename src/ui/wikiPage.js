@@ -15,6 +15,7 @@ export function createWikiPage(el) {
           <a href="/wiki/glossary" data-link>Glossary</a>
           <a href="/sketches" data-link>Sketches</a>
           <a href="/astronomy" data-link>Astronomy</a>
+          <a href="/mining" data-link>Mining</a>
         </nav>
       </header>
       <div class="wiki-open hidden"></div>

@@ -17,6 +17,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/mining",
+      "destination": "/index.html"
+    },
+    {
       "source": "/games",
       "destination": "/index.html"
     },

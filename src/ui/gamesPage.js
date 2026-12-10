@@ -119,6 +119,7 @@ export function createGamesPage(container) {
         <nav class="page-nav">
           <a href="/sketches" data-link>Sketches</a>
           <a href="/astronomy" data-link>Astronomy</a>
+          <a href="/mining" data-link>Mining</a>
           <a href="/games" data-link>Games</a>
         </nav>
       </header>

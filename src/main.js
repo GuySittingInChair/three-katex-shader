@@ -33,6 +33,7 @@ import { createFeed } from './ui/feed.js';
 import { createProfilePage } from './ui/profilePage.js';
 import { createGamesPage } from './ui/gamesPage.js';
 import { createAstronomyPage } from './ui/astronomyPage.js';
+import { createMiningPage } from './ui/miningPage.js';
 import { createWikiPage } from './ui/wikiPage.js';
 import { createToast, createViewMode } from './ui/viewMode.js';
 import { createRecorder } from './core/recorder.js';
@@ -60,6 +61,7 @@ function parseRoute() {
   if (u) return { page: 'profile', name: decodeURIComponent(u[1]) };
   if (/^\/sketches\/?$/.test(location.pathname)) return { page: 'sketches' };
   if (/^\/astronomy\/?$/.test(location.pathname)) return { page: 'astronomy' };
+  if (/^\/mining\/?$/.test(location.pathname)) return { page: 'mining' };
   const g = /^\/games(?:\/([^/]+))?\/?$/.exec(location.pathname);
   if (g) return { page: 'games', game: g[1] ? decodeURIComponent(g[1]) : null };
   const w = /^\/wiki(?:\/([\w/-]+?))?\/?$/.exec(location.pathname);
@@ -492,6 +494,8 @@ const gamesEl = $('games-page');
 const gamesPage = createGamesPage(gamesEl);
 const astronomyEl = $('astronomy-page');
 const astronomyPage = createAstronomyPage(astronomyEl);
+const miningEl = $('mining-page');
+const miningPage = createMiningPage(miningEl);
 const wikiEl = $('wiki-page');
 const wikiPage = createWikiPage(wikiEl);
 let page = 'viewer';
@@ -507,6 +511,7 @@ function showPage(next) {
   gamesEl.hidden = next !== 'games';
   wikiEl.hidden = next !== 'wiki';
   astronomyEl.hidden = next !== 'astronomy';
+  miningEl.hidden = next !== 'mining';
   if (next !== 'viewer') {
     closeAllPanels();
     closeMenu();
@@ -560,6 +565,10 @@ function applyRoute() {
   } else if (route.page === 'astronomy') {
     showPage('astronomy');
     astronomyPage.show();
+  } else if (route.page === 'mining') {
+    showPage('mining');
+    miningEl.scrollTop = 0;
+    miningPage.show();
   } else if (route.page === 'wiki') {
     showPage('wiki');
     wikiPage.show(route.slug, decodeURIComponent(location.hash.slice(1)));
