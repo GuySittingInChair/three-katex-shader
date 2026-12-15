@@ -182,6 +182,7 @@ sketches, with which ones are done, is at the end of [Survey of the project](_su
 | [Audio-Reactive Julia Set](sketches/audioReactiveJulia.md) | a fractal whose shape follows the music |
 | [Audio-Reactive Mesh](sketches/audioReactiveMesh.md) | a ball that bulges with the sound's spectrum |
 | [Belousov–Zhabotinsky](sketches/belousovZhabotinsky.md) | a chemical reaction making rings and spirals |
+| [Bristol Specimen](sketches/bristolSpecimen.md) | a stool on the Bristol scale: firmness, corn, bacteria, and an MLG aimbot |
 | [De Casteljau Bézier](sketches/bezierDeCasteljau.md) | how a smooth curve is built from a zig-zag |
 | [Bifurcation Diagram](sketches/bifurcationDiagram.md) | a population rule tipping into chaos |
 | [Boids Flock](sketches/boidsFlock.md) | birds flocking from three simple rules |

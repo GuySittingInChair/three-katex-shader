@@ -374,7 +374,7 @@ day. "Walkthrough" links to the plain-English page where one exists.
 | 2026-10-19 | `mandelbox.js` | Mandelbox | shader | Fractals |  |
 | 2026-10-19 | `perturbationDive.js` | Perturbation Dive | shader | Fractals | [walkthrough](sketches/perturbationDive.md) |
 | 2026-10-19 | `pseudoKleinian.js` | Pseudo-Kleinian | shader | Fractals |  |
-| 2026-10-21 | `bristolSpecimen.js` | Bristol Specimen | 3d | Biology |  |
+| 2026-10-21 | `bristolSpecimen.js` | Bristol Specimen | 3d | Biology | [walkthrough](sketches/bristolSpecimen.md) |
 | 2026-11-10 | `asteroidBelt.js` | Every Asteroid We've Numbered | 3d | Astronomy |  |
 | 2026-11-10 | `cepheids.js` | The Cosmic Yardstick | 3d | Astronomy |  |
 | 2026-11-10 | `cmbPlanck.js` | The Oldest Light | 3d | Astronomy |  |

@@ -23,6 +23,7 @@ don't exist yet; until then the link goes to the closest page that does.
   see what the crowd does. → [Agent-based models: simple rules, surprising crowds](agent-based-models.md)
 - **aggregation**: things clumping together and sticking. → [Diffusion-Limited Aggregation: in plain
   English](sketches/diffusionLimitedAggregation.md)
+- **aimbot**: a video-game cheat that aims for you. The Bristol Specimen has a joke one that shoots the corn out. → [Bristol Specimen: in plain English](sketches/bristolSpecimen.md)
 - **albedo**: the share of sunlight a surface or planet reflects straight back; fresh snow about 0.8, ocean
   about 0.06, Earth as a whole about 0.3. → [Climate: the energy balance](climate-energy-balance.md). In a path tracer, how much of each colour of light a wall sends on at each bounce (white walls 0.75). → [Path tracing: light that bounces](path-tracing.md)
 - **aliasing**: something fast, recorded in snapshots too far apart, showing up disguised as something slower or
@@ -33,6 +34,7 @@ don't exist yet; until then the link goes to the closest page that does.
 - **attractor**: a state, or set of states, that a system settles onto or keeps circling whatever its start; the Lorenz butterfly is one. → [The Lorenz system: a butterfly from three equations](lorenz-system.md)
 - **augmented matrix**: a table of numbers for a linear system: one row per equation, the numbers in front of the unknowns, then the right-hand side after a bar. → [Linear systems: equations that must all be true at once](linear-systems.md)
 - **back-substitution**: once the table is a staircase, solving the last row first and putting each answer back into the rows above it. → [Linear systems: equations that must all be true at once](linear-systems.md)
+- **Bristol Stool Form Scale**: a 7-type chart of stool shapes, from hard lumps to liquid, that doctors use to judge how long food took to pass through. → [Bristol Specimen: in plain English](sketches/bristolSpecimen.md)
 - **butterfly effect**: the idea that a tiny change at the start, such as a butterfly's wingbeat, can grow into a large difference later; another name for sensitive dependence. → [Lyapunov exponents: how fast neighbours part](lyapunov-exponents.md)
 - **classification of surfaces**: the standard theorem that every closed, connected, two-sided surface is a ball with some number of handles, so its Euler characteristic 2 − 2g tells you which one it is. → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
 - **closed surface**: a surface with no rim: every edge of its mesh is shared by exactly two faces, as on a ball or a doughnut. → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
@@ -49,7 +51,9 @@ don't exist yet; until then the link goes to the closest page that does.
 - **dependent**: a consistent system with infinitely many solutions, because at least one equation says nothing the others do not. → [Linear systems: equations that must all be true at once](linear-systems.md)
 - **differential equation**: a rule saying how fast something is changing, based on where it is now; the Lorenz system is three of them. → [The Lorenz system: a butterfly from three equations](lorenz-system.md)
 - **disc (topology)**: a flat patch with no hole in it, like a coin; the counting rule V − E + F needs every face to be one. → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
+- **divergence theorem**: a rule that gets the volume inside a closed skin by adding up something over the skin alone. → [Bristol Specimen: in plain English](sketches/bristolSpecimen.md) *(concept page planned)*
 - **e (Euler's number)**: a fixed constant, about 2.718, which lets "multiplied by the same factor every step" be written as a rate that adds up: a factor of 2 is e to the power 0.693. → [Exponential growth and logarithms: the maths of "times, times, times"](exponential-growth-and-logs.md)
+- **easing**: a curve that shapes a movement over time: starting slow, ending slow, or overshooting and settling back. → [Bristol Specimen: in plain English](sketches/bristolSpecimen.md) *(concept page planned)*
 - **Euler characteristic**: the number (corners) − (edges) + (faces) of a mesh on a surface; it is the same for every mesh of that surface: 2 for a ball, 0 for a doughnut, 2 − 2g for g holes. Written χ. → [Euler characteristic and genus: a number that survives every cut](euler-characteristic.md)
 - **exponential growth**: growth by multiplying by the same factor again and again, so the quantity changes faster the bigger it already is (and shrinks the same way if the factor is below 1). → [Exponential growth and logarithms: the maths of "times, times, times"](exponential-growth-and-logs.md)
 - **factor (multiplier)**: the number you multiply by at each step; above 1 grows, below 1 shrinks, exactly 1 changes nothing. → [Exponential growth and logarithms: the maths of "times, times, times"](exponential-growth-and-logs.md)
@@ -79,6 +83,7 @@ don't exist yet; until then the link goes to the closest page that does.
   English](signal-origin.md)
 - **truss**: a lattice beam of struts and diagonal braces, like a crane's arm: stiff and light, the backbone of
   large spacecraft. → [SIGNAL / ORIGIN: in plain English](signal-origin.md)
+- **yield stress**: how hard you must push a soft solid (toothpaste, mayonnaise, stool) before it flows instead of holding its shape. → [Bristol Specimen: in plain English](sketches/bristolSpecimen.md) *(concept page planned)*
 - **ångström** (Å): a ten-billionth of a metre, the usual unit for distances between atoms; table salt's repeating cube is 5.64 Å across. → [Lattices and mirrors: crystals and folded paper](lattices-and-mirrors.md)
 - **arcsecond**: a 3,600th of a degree; a milliarcsecond (mas) is a thousandth of that. → [Parallax: measuring
   the distance to the stars](parallax-and-distance.md)

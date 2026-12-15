@@ -3,6 +3,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { createGlow } from '../lib/glow.js';
 import { caption, beat } from '../lib/bit.js';
+import { createMlg } from '../lib/bristolMlg.js';
 
 // A stool specimen, built to the Bristol Stool Form Scale (Lewis & Heaton,
 // Scand. J. Gastroenterol. 1997), with sweet-corn kernels in it that you can
@@ -3031,6 +3032,7 @@ export default {
   mode: '3d',
   controls: 'orbit',
   wheelZoom: true,
+  sound: 'live', // only the MLG aimbot makes sound (src/lib/bristolMlg.js); this shows the Sound button
 
   motion() {
     return {
@@ -3137,6 +3139,7 @@ export default {
     skip: { label: 'Skip to the landing', run: (ctx, st) => st.w.skip() },
     pin: { label: 'Pin as A / unpin (compare)', run: (ctx, st) => st.w.pin() },
     pluckAll: { label: 'Remove all corn', run: (ctx, st) => st.w.pluckAll() },
+    mlg: { label: 'MLG pro certified epic aimbot (on/off)', run: (ctx, st) => st.mlg.toggle() },
     overview: { label: 'Back to overview', run: (ctx, st) => st.w.overview() },
   },
 
@@ -3707,6 +3710,7 @@ export default {
           <button class="bs-btn" data-act="cut">Cutaway</button>
           <button class="bs-btn" data-act="heat">Heat</button>
           <button class="bs-btn" data-act="pin">Pin as A</button>
+          <button class="bs-btn" data-act="mlg" title="MLG pro certified epic aimbot: shoots the corn out (turn Sound on for the air horns)">MLG aimbot</button>
         </div>
         <div class="bs-row">
           <button class="bs-btn" data-act="replay" title="Watch it leave again">⏮</button>
@@ -3753,6 +3757,7 @@ export default {
       fwd: () => w.step(1),
       skip: () => w.skip(),
       save: () => w.saveView(),
+      mlg: () => mlg.toggle(),
     };
     hud.addEventListener('click', (e) => {
       const b = e.target.closest('[data-act]');
@@ -3779,6 +3784,9 @@ export default {
       }
     });
 
+    // A joke mode: an aimbot that shoots the corn out (see src/lib/bristolMlg.js and docs/wiki/sketches/bristolSpecimen.md).
+    const mlg = createMlg({ THREE, camera, controls, canvas: el, w, pluck, fresh: () => w.fresh(true), ready: () => w.mlgReady });
+
     build(ctx.params);
     rebuildFloor(Math.round(ctx.params.surface));
     const o = exitPose();
@@ -3788,7 +3796,7 @@ export default {
     controls.update();
 
     return {
-      w, glow, pmrem, envTarget, style, card, loupe, dot, tagA, tagB, hud, out, loupeCanvas, kernelShapes, steam, strand, key, fill, rim,
+      w, mlg, glow, pmrem, envTarget, style, card, loupe, dot, tagA, tagB, hud, out, loupeCanvas, kernelShapes, steam, strand, key, fill, rim,
       onDown, onUp, onMove, onStart, build, rebuildFloor, flyTo, overviewPose, exitPose, focusKernel, pluck, openLoupe, closeLoupe, disposeView, placePinned,
     };
   },
@@ -4072,6 +4080,11 @@ export default {
     }
     strand.visible = strandOn;
 
+    // ---- MLG aimbot: keeps the autopilot off while it plays (see src/lib/bristolMlg.js and docs/wiki/sketches/bristolSpecimen.md) ----
+    w.mlgReady = P.rise >= 30 && !play.paused && !w.fly;
+    if (state.mlg.isOn()) w.lastUser = w.clock;
+    state.mlg.update(dt);
+
     // ---- autopilot: examine, pull, step back; a fresh one when it's done ----
     const idle = w.clock - w.lastUser > IDLE;
     if (idle && P.rise >= 30 && !w.fly && w.clock > w.auto.next && !play.paused) {
@@ -4173,6 +4186,7 @@ export default {
     if (ctx.controls) ctx.controls.autoRotate = false;
     el.style.cursor = '';
     for (const x of [state.card, state.loupe, state.dot, state.tagA, state.tagB, state.hud, state.style]) x.remove();
+    state.mlg.dispose();
     state.disposeView(state.w.live);
     state.disposeView(state.w.pinned);
     state.w.floor?.dispose();
