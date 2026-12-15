@@ -1,11 +1,12 @@
 ---
-summary: A stool built to the Bristol scale, with corn in it, watched as it leaves; its firmness decides whether it tears, slumps or stands, and an MLG aimbot can shoot the corn out.
+summary: A stool built to the Bristol scale, with corn in it, watched as it leaves; its firmness decides whether it tears, slumps or stands, and an MLG aimbot can shoot the corn out for blocky chickens to eat.
 added: 2026-12-15
 ---
 
 # Bristol Specimen: in plain English
 
-File: `src/sketches/bristolSpecimen.js` (the aimbot is in `src/lib/bristolMlg.js`) · Mode: 3d · Category: Biology
+File: `src/sketches/bristolSpecimen.js` (the aimbot is in `src/lib/bristolMlg.js`, the splatter in
+`src/lib/bristolMess.js`, the chickens in `src/lib/blockChicken.js`) · Mode: 3d · Category: Biology
 
 **What you see:** a lifelike stool comes out of a point above a floor, hangs, maybe tears off in pieces, and
 lands. Yellow sweet-corn kernels sit in it. Once it has landed you can tap a kernel to look at it and tap it
@@ -15,8 +16,11 @@ bacteria count, firmness and temperature. Leave it alone for 10 seconds and it s
 
 There is also a joke button, **MLG aimbot**. It hands the corn over to a game-style "aimbot": a red crosshair
 snaps onto each kernel and shoots it out, with hitmarkers, floating meme words, a kill feed and a score. Every
-third shot the camera spins all the way round first ("360 NO SCOPE"). When the last kernel is out, "GG EZ"
-appears, pixel sunglasses drop onto the specimen, and a fresh one is made.
+third shot the camera spins all the way round first ("360 NO SCOPE"). Each shot blows a crater in the stool and
+sprays what was in it across the floor: soft stool splats flat, firm stool bounces. Then little blocky chickens
+wander in, walk round the stool to the kernels that landed, and peck them up. When the last kernel is out,
+"GG EZ" appears and pixel sunglasses drop onto the specimen. Once the chickens have eaten everything, a fresh
+specimen is made.
 
 **The idea behind it:** the Bristol Stool Form Scale (Lewis and Heaton, 1997) sorts stools into seven types,
 from hard separate lumps (type 1) to liquid (type 7). Doctors use it because the type tracks how long food took
@@ -54,8 +58,8 @@ literature).
 - The sliders are [Params](../params.md), and the live equation is [Motion and LaTeX](../motion-and-latex.md).
 - The work happens in three places, `setup`, `update` and `dispose`: [The frame loop](../frame-loop.md).
 - The aimbot's sounds follow the site's sound rule: [Sketch sound](../sketch-sound.md).
-- The aimbot file is written in [Plain Steps](../plain-steps.md): every line of code has a plain-English line
-  above it.
+- The aimbot, splatter and chicken files are written in [Plain Steps](../plain-steps.md): every line of code
+  has a plain-English line above it.
 
 ## A tour of the file
 
@@ -181,6 +185,78 @@ if (!isSoundOn() || Tone.getContext().state !== 'running') {
 That's why the Bristol Specimen now shows a Sound button. The aimbot is the only thing in it that makes a
 noise.
 
+**The mess a shot makes.** `src/lib/bristolMess.js` runs when the aimbot fires. First it dents the stool's
+skin round the kernel: every corner of the skin within 1.6 cm of the hit is pushed inward, by up to 1.0 cm at
+the middle and less towards the rim, so the dent is bowl-shaped. Then it works out how much stool that removed:
+
+```js
+return 0.5 * Math.PI * CRATER_R * CRATER_R * CRATER_D;
+```
+
+That is the volume of a bowl-shaped dent (a paraboloid, as Archimedes worked out): half of π × radius² ×
+depth, about 4.02 cm³ here. The lumps that fly out are given random sizes, many small and a few big, then all
+scaled together so they add up to exactly that volume:
+
+```js
+const k = Math.cbrt(volume / total);
+```
+
+`Math.cbrt` is the cube root. Volume goes as size cubed, so to make the total volume `volume / total` times
+bigger, every lump's size is scaled by the cube root of that. No stool is invented or lost.
+
+Each lump flies under gravity and air drag. When it hits the floor, the file asks one question: did it land
+hard enough to make the stool flow? The landing's energy, per cubic centimetre of lump, is ½ × density ×
+speed². If that's less than the yield stress, the lump stays solid and bounces (keeping 35% of its downward
+speed), then rolls to a stop. If it's more, the lump flows and sticks. The extra energy is used up squashing
+it, so the harder it lands, the flatter it ends up:
+
+```js
+const strain = energy / tau;
+```
+
+```js
+const h = Math.max(0.15 * d, Math.min(d * Math.exp(-strain), hmax));
+```
+
+In words: the lump's new height is its size shrunk by e to the power of minus the strain. Twice the strain
+means it ends up e (2.7) times flatter. It can be no taller than the pile limit from the tour above, and no
+thinner than 15% of its size, because stool is sticky and holds together. As it flattens, it spreads sideways
+so its volume stays the same, and it stretches out along the way it was sliding. This is a simple model of
+how a soft solid splats, and the file says so. What it gets right is the trend: wetter stool splats at lower
+speeds and ends up thinner. `tests/bristolMess.test.mjs` checks that.
+
+**The chickens.** `src/lib/blockChicken.js` builds each chicken out of boxes: a body, a head with a beak,
+a wattle and two one-pixel eyes, two wings and two legs. Each box turns about its own joint, the way a puppet's
+limbs do. The feathers are tiny 8 × 8 pictures with lighter and darker specks, kept blocky when enlarged, which
+gives the pixel-art look. One "pixel" of the model is
+
+```js
+const PX = 0.4;
+```
+
+centimetres, so the 16-pixel-tall chicken stands about 6.4 cm, about as tall as a chick a couple of weeks
+old. Change it to `0.8` and the chickens come in twice as tall, about 12.8 cm.
+
+A chicken arrives from 60 cm away whenever a kernel is lying on the floor that no chicken has claimed, up to 4
+at a time. Each walks to the nearest free kernel, turning at most 5 radians a second. It steers outward and
+round when it gets near the stool, and away from any other chicken closer than 5 cm. Its legs swing, and its
+head drifts back and then snaps forward once a step, the head-bob real birds use to keep their view steady.
+Close enough, it pecks three times, and on the second peck the kernel is gone:
+
+```js
+h.k.state = 'eaten';
+```
+
+When there's nothing left to eat, the chickens walk away from the stool and disappear 75 cm out. The aimbot's
+celebration waits for them:
+
+```js
+if ((m.t >= GG_S && !flock.busy(w.kernels || [])) || m.t >= GG_MAX) {
+```
+
+That means: move on to a fresh specimen once 4 seconds have passed *and* no kernel is left lying on the floor,
+or after 30 seconds whatever happens, so one stuck chicken can't hold up the show.
+
 ## Numbers worth knowing
 
 With the default 3% gas, the stool's density is 1.07 × (1 − 0.03) = 1.038 g/cm³, so it sinks. Above about
@@ -201,7 +277,12 @@ hangs at once, and type 5 can't hang more than about the width of a thumb before
 matches the scale's description of type 5, "soft blobs".
 
 For the aimbot: one full camera turn takes 0.7 s, the crosshair snap 0.14 s, the pause after each shot 0.3 s,
-and the celebration 4 s.
+and the celebration at least 4 s.
+
+For the splatter: each shot's crater holds about 4.02 cm³ of stool. The landing speed at which a lump stops
+bouncing and starts to splat is √(2 × yield stress ÷ density). For type 3 that is about 462 cm/s, faster
+than almost any lump flies, so type 3 mostly bounces. For type 4 it is about 170 cm/s, so some lumps splat and
+some bounce. For type 5 it is about 45 cm/s, so nearly every lump splats.
 
 ## Words on this page
 
@@ -220,5 +301,7 @@ and the celebration 4 s.
 - **Aimbot, hitmarker, 360 no scope**: video-game slang. An aimbot is a cheat that aims for you; a hitmarker is
   the little × that flashes when a shot lands; a 360 no scope is spinning all the way round before a shot,
   to show off.
+- **Air drag**: the push of the air against something moving through it; it grows with the square of the speed.
+- **Strain**: how much something has been squashed or stretched, compared with its size.
 - **Plain Steps**: the site's way of writing code with an English line above every line. See
   [Plain Steps](../plain-steps.md).

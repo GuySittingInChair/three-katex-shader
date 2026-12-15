@@ -3785,7 +3785,7 @@ export default {
     });
 
     // A joke mode: an aimbot that shoots the corn out (see src/lib/bristolMlg.js and docs/wiki/sketches/bristolSpecimen.md).
-    const mlg = createMlg({ THREE, camera, controls, canvas: el, w, pluck, fresh: () => w.fresh(true), ready: () => w.mlgReady });
+    const mlg = createMlg({ THREE, scene, camera, controls, canvas: el, w, pluck, fresh: () => w.fresh(true), ready: () => w.mlgReady });
 
     build(ctx.params);
     rebuildFloor(Math.round(ctx.params.surface));

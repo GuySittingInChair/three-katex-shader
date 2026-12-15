@@ -4,6 +4,9 @@
  *       pluck), with a hitmarker, a click, floating meme text, a kill feed and a score. Every third shot the
  *       camera spins a full turn first ("360 NO SCOPE"). When the last kernel is out, air horns play, pixel
  *       sunglasses drop onto the specimen, and a fresh one is made so it can go again.
+ *       Each shot also blows a crater in the stool and sprays it across the floor (src/lib/bristolMess.js), and
+ *       blocky chickens come and eat the kernels that land (src/lib/blockChicken.js). The celebration waits
+ *       until they have eaten everything.
  * SOURCES:
  *   [S1] Screen position of a 3D point: project it with the camera to -1…1 on each axis, then scale to the
  *        canvas's box on the page (three.js Vector3.project; the same sum the sketch uses for its labels).
@@ -24,7 +27,8 @@
  *   SPIN_S        seconds for one full camera turn
  *   SNAP_S        seconds for the crosshair to snap onto a kernel
  *   GAP_S         seconds of pause after a shot
- *   GG_S          seconds of celebration before a fresh specimen
+ *   GG_S          seconds of celebration before a fresh specimen (at least; longer while chickens are still eating)
+ *   GG_MAX        the longest the celebration waits for the chickens, seconds
  *   COMBO_S       seconds between kills that still count as a combo
  *   SHOUTS        words for an ordinary shot
  *   STREAKS       words for a combo of 2 or more
@@ -39,6 +43,10 @@
 import * as Tone from 'tone';
 // USE isSoundOn: whether the site's Sound button is on
 import { isSoundOn } from '../core/audioEngine.js';
+// USE createMess: the crater and the flying, splatting stool
+import { createMess } from './bristolMess.js';
+// USE createFlock: the chickens that eat the corn
+import { createFlock } from './blockChicken.js';
 
 // DECLARE SPIN_S: one full camera turn takes 0.7 s (chosen: fast enough to be silly, slow enough to see)
 const SPIN_S = 0.7;
@@ -48,6 +56,8 @@ const SNAP_S = 0.14;
 const GAP_S = 0.3;
 // DECLARE GG_S: the celebration lasts 4 s before a fresh specimen is made (chosen: long enough for the horns)
 const GG_S = 4;
+// DECLARE GG_MAX: the celebration waits at most 30 s for the chickens (chosen: a stuck chicken can't stop the show)
+const GG_MAX = 30;
 // DECLARE COMBO_S: kills less than 1.5 s apart count as one combo (chosen: covers a spin plus a shot)
 const COMBO_S = 1.5;
 // DECLARE SHOUTS: words for an ordinary shot
@@ -105,7 +115,7 @@ function makeOverlay() {
 }
 
 // ── STEP 3: Sounds ──
-// FUNCTION makeSounds() → { shot, hit, horn, close }: plays the sounds [S3]
+// FUNCTION makeSounds() → { shot, hit, horn, cluck, close }: plays the sounds [S3]
 function makeSounds() {
   // DECLARE ac: the audio context, once Sound is on and the browser has allowed it
   let ac = null;
@@ -249,18 +259,45 @@ function makeSounds() {
       }
     }
   };
+  // FUNCTION cluck() → a chicken's "bok": a short buzzy note that drops in pitch, twice
+  const cluck = () => {
+    // IF sound may not play, stay silent
+    if (!ready()) {
+      // RETURN nothing
+      return;
+    }
+    // LOOP over the two "boks", 0.12 s apart (chosen rhythm)
+    for (const at of [0, 0.12]) {
+      // DECLARE t: when this one starts
+      const t = ac.currentTime + at;
+      // DECLARE o: a square-wave tone (buzzy, like a cluck)
+      const o = ac.createOscillator();
+      // SET its shape
+      o.type = 'square';
+      // CALL start at 700 Hz
+      o.frequency.setValueAtTime(700, t);
+      // CALL drop to 380 Hz in 0.07 s
+      o.frequency.exponentialRampToValueAtTime(380, t + 0.07);
+      // CALL tone → a quiet, short gain
+      o.connect(env(t, 0.12, 0.08));
+      // CALL play it
+      o.start(t);
+      // CALL stop it after 0.09 s
+      o.stop(t + 0.09);
+    }
+  };
   // FUNCTION close() → unplugs the volume control (the site's audio context stays open for other sketches)
   const close = () => {
     // CALL unplug it, if there is one
     master?.disconnect();
   };
   // RETURN the sounds
-  return { shot, hit, horn, close };
+  return { shot, hit, horn, cluck, close };
 }
 
 // ── STEP 4: The aimbot ──
-// FUNCTION createMlg({ THREE, camera, controls, canvas, w, pluck, fresh, ready }) → { isOn, toggle, update, dispose }
-export function createMlg({ THREE, camera, controls, canvas, w, pluck, fresh, ready }) {
+// FUNCTION createMlg({ THREE, scene, camera, controls, canvas, w, pluck, fresh, ready }) → { isOn, toggle, update, dispose }
+export function createMlg({ THREE, scene, camera, controls, canvas, w, pluck, fresh, ready }) {
   // DECLARE m: the mode's state: on or off, what it is doing, its target, timers and score
   const m = { on: false, phase: 'hunt', t: 0, k: null, from: null, at: { x: 0, y: 0 }, shots: 0, score: 0, combo: 0, lastKill: -99, clock: 0, spun: false, pops: [], killed: 0 };
   // DECLARE ui: the overlay (made when first switched on)
@@ -271,6 +308,12 @@ export function createMlg({ THREE, camera, controls, canvas, w, pluck, fresh, re
   const tmp = new THREE.Vector3();
   // DECLARE up: the vertical axis the camera spins round
   const up = new THREE.Vector3(0, 1, 0);
+  // DECLARE mess: the craters and flying stool
+  const mess = createMess({ THREE, scene });
+  // DECLARE flock: the chickens; when one eats a kernel, cluck and say so
+  const flock = createFlock({ THREE, scene, onEat: (k, p) => ate(k, p) });
+  // DECLARE seen: the specimen the mess belongs to (a new specimen clears it)
+  let seen = null;
 
   // FUNCTION screenOf(p) → where a 3D point is on the page, in pixels [S1]
   const screenOf = (p) => {
@@ -322,6 +365,19 @@ export function createMlg({ THREE, camera, controls, canvas, w, pluck, fresh, re
   // FUNCTION live() → the kernels still in the specimen and visible
   const live = () => (w.kernels || []).filter((k) => k.state === 'in' && k.mesh.visible);
 
+  // FUNCTION ate(k, p) → a chicken ate kernel k standing at p: cluck, words and a kill-feed line
+  const ate = (k, p) => {
+    // CALL cluck
+    snd?.cluck();
+    // IF the overlay is showing, say so
+    if (m.on) {
+      // CALL the words, over the chicken's head
+      pop(Math.random() < 0.5 ? 'NOM NOM' : 'BOK BOK', screenOf(p.clone().setY(12)), 34);
+      // CALL a kill-feed line
+      feed(`<b>chicken</b> ate Kernel ${k.index}${k.hull ? ' (hull)' : ''}`);
+    }
+  };
+
   // FUNCTION fire() → shoots the target: sound, hitmarker, pull the kernel, score, words
   const fire = () => {
     // DECLARE k: the kernel being shot
@@ -332,6 +388,8 @@ export function createMlg({ THREE, camera, controls, canvas, w, pluck, fresh, re
     snd.shot();
     // CALL play the hitmarker tick
     snd.hit();
+    // CALL blow a crater where the kernel is and spray the stool (before the kernel moves)
+    mess.blast(w.live, kernelAt(k), k.n.clone());
     // CALL pull the kernel out (the sketch's own pluck)
     pluck(k);
     // SET combo: one more if this kill came soon after the last, else start again at 1
@@ -361,7 +419,27 @@ export function createMlg({ THREE, camera, controls, canvas, w, pluck, fresh, re
 
   // FUNCTION update(dt) → one frame of the aimbot
   const update = (dt) => {
-    // IF the mode is off, there is nothing to do
+    // IF the specimen changed (a fresh one, or none), clear the mess and send the chickens away
+    if (w.live !== seen) {
+      // CALL clear the lumps
+      mess.clear();
+      // CALL clear the chickens
+      flock.clear();
+      // SET seen: this specimen
+      seen = w.live;
+    }
+    // IF there is a specimen, the mess and the chickens carry on (even with the aimbot off)
+    if (w.live) {
+      // DECLARE box: the specimen's outline
+      const box = w.live.spec.box.clone().translate(w.live.group.position);
+      // DECLARE size: its width, height and depth
+      const size = box.getSize(new THREE.Vector3());
+      // CALL fly and land the lumps
+      mess.update(dt, w.live);
+      // CALL walk and feed the chickens, keeping them round the stool's outline
+      flock.update(dt, w.kernels || [], box.getCenter(new THREE.Vector3()), Math.max(size.x, size.z) / 2);
+    }
+    // IF the mode is off, there is nothing more to do
     if (!m.on) {
       // RETURN nothing
       return;
@@ -460,8 +538,8 @@ export function createMlg({ THREE, camera, controls, canvas, w, pluck, fresh, re
       place(ui.shades, { x: c.x, y: -40 + (c.y - 30 + 40) * u });
       // SET at: the crosshair circles the specimen while it celebrates
       m.at = { x: c.x + Math.cos(m.clock * 6) * 120, y: c.y + Math.sin(m.clock * 6) * 60 };
-      // IF the celebration is over, make a fresh specimen and hunt again
-      if (m.t >= GG_S) {
+      // IF the celebration is over (and the chickens have eaten, or it has waited long enough), make a fresh specimen and hunt again
+      if ((m.t >= GG_S && !flock.busy(w.kernels || [])) || m.t >= GG_MAX) {
         // SET the banner hidden
         ui.gg.style.display = 'none';
         // SET the sunglasses hidden
@@ -528,6 +606,10 @@ export function createMlg({ THREE, camera, controls, canvas, w, pluck, fresh, re
   const dispose = () => {
     // CALL take the overlay off the page
     ui?.root.remove();
+    // CALL remove the lumps
+    mess.dispose();
+    // CALL remove the chickens and free their materials
+    flock.dispose();
     // CALL shut the audio engine down
     snd?.close();
   };
